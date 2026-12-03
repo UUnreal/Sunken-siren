@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; worker-src 'self'; manifest-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Relic of the Sunken Siren</title>
-<meta name="description" content="Gratis gåte-eventyr i nettleseren. 100 kapitler. Ingen konto, ingen sporing, ingen reklame.">
+<meta name="description" content="Gratis gåte-eventyr i nettleseren (beta): 6 land, 100 kapitler, 531 gåter. Ingen konto, ingen sporing, ingen reklame.">
 <meta name="theme-color" content="#0a1a2f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikoner/ikon-192.png">
@@ -94,9 +94,9 @@ background:linear-gradient(var(--o1),var(--o2));border:1px solid #b84a00;text-sh
 
 <div class="site">
 <header>
-<div class="burst"><div><b>100</b>KAPITLER<br>GRATIS!</div></div>
+<div class="burst"><div><b>531</b>GÅTER<br>GRATIS!</div></div>
 <h1 class="logo">Relic of the<span>Sunken Siren</span></h1>
-<p class="tag">Et gåte-eventyr fra Karibia, 1934. Ikke et idle-spill.</p>
+<p class="tag">Gratis beta: 6 land, 100 kapitler og 531 gåter. Norge, Karibia, Sahara, Skottland, Japan og Kina. Ikke et idle-spill.</p>
 </header>
 <nav><a href="#spill">▶ Spill</a><a href="#fremgang">💾 Fremgang</a><a href="#hvorfor">⚡ Hvorfor</a><a href="#personvern">🔒 Personvern</a></nav>
 
@@ -183,7 +183,11 @@ background:linear-gradient(var(--o1),var(--o2));border:1px solid #b84a00;text-sh
 <script>
 // Forsiden leser bare spillets lagring (localStorage 'siren') og viser den. Den sender ingenting.
 // All tekst settes med textContent, aldri innerHTML med lagringsdata, så en endret lagring kan ikke kjøre kode.
+// Tallene på forsiden må stemme med betaen i spillet (BETA_HID og goalN() i spillfilen):
+// 100 spillbare kapitler (1-55 og 101-145), 531 gåter. Oppdater når nye land åpnes.
 const TOTAL=100,$=id=>document.getElementById(id);
+// Antall fullførte kapitler i betaen. Nye spill går Norge 26-40, så Karibia 1-25 (S.nf), så Sahara 41-55 og videre til 101-145.
+const doneCh=(ch,nf)=>{if(nf&&ch>=26&&ch<=40)return ch-26;if(nf&&ch<=25)return 15+ch-1;return ch<=56?ch-1:ch<=101?55:Math.min(TOTAL,55+ch-101)};
 const ckL=(c,j,s)=>String.fromCharCode(65+(c*7+j*13+s*31+11)%26);
 const EM=/*ITEMS*/{};
 const IDLE='Ingen innlogging, ingen nedlasting. Trykk og spill. Ha på lyd for stemmer og musikk!';
@@ -193,7 +197,7 @@ function read(){let S=null;try{S=JSON.parse(localStorage.getItem('siren'))}catch
  $('none').hidden=true;$('some').hidden=false;$('codebox').hidden=false;
  const m=/^c(\d+)$/.exec(S.room),ch=int(Math.max(int(S.ch,1,9999,1),m?+m[1]:1),1,9999,1),hl=int(S.hl??5,0,5,5),st=int(S.st,0,99999,0);
  $('ctr').textContent=String(ch).padStart(3,'0');
- const done=Math.min(ch-1,TOTAL),bar=$('bar');bar.replaceChildren();for(let i=0;i<Math.round(done/TOTAL*24);i++)bar.appendChild(document.createElement('b'));
+ const done=doneCh(ch,!!S.nf),bar=$('bar');bar.replaceChildren();for(let i=0;i<Math.round(done/TOTAL*24);i++)bar.appendChild(document.createElement('b'));
  $('pct').textContent=done+'/'+TOTAL+' FULLFØRT ('+Math.round(done/TOTAL*100)+'%)';
  $('st').textContent=st;$('hl').textContent=hl+'/5';
  const inv=$('inv');inv.replaceChildren();const items=Array.isArray(S.inv)?S.inv.slice(0,60):[];

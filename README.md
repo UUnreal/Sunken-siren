@@ -13,7 +13,7 @@ Dette dokumentet er skrevet slik at en person som aldri har sett prosjektet før
 
 | Del | Hva det er |
 |---|---|
-| Spillet | Ett point-and-click eventyr med 100 kapitler, laget med HTML og Canvas 2D. Ingen biblioteker, ingen server. Norsk tekst (nordnorsk dialekt). |
+| Spillet | Ett point-and-click eventyr. **Beta:** 6 land (Norge, Karibia, Sahara, Skottland, Japan, Kina), 100 kapitler, 531 gåter og 35 typer minispill. Sju land til finnes i koden, men er skjult til de er gode nok (`BETA_HID` i spillfilen). Tallet 531 er spillets egen teller `goalN()`. Spillet er laget med HTML og Canvas 2D. Ingen biblioteker, ingen server. Norsk tekst (nordnorsk dialekt). |
 | Forsiden | En spillportal i 2000-tallsstil som starter spillet og viser spillerens egen fremgang. |
 | Lyd | Stemmer laget med Piper (talesyntese, `no-talesyntese-medium`) og musikk laget med MusicGen. |
 | Hosting | GitHub Pages: gratis, statisk, ingen backend. |
