@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.17.15 beta · 4. des 2026
+- Norge: gåtene i kapittel 26–40 handler nå om Norge. Spørsmål om andre land (som Egypt og Pompeii) er tatt ut og byttet med norske spørsmål.
+- Samme type gåte kommer ikke lenger to ganger i samme kapittel.
+- Norske ting i rommene svarer riktig: sjøkartet og reinskinnet beskrives som det de er, ikke som «maleri» og «teppe».
+
 ## 0.17.14 beta · 24. nov 2026
 - Alle stemmer i spillet har nå samme kvalitet: professoren og alle figurene snakker med den samme nordnorske stemmen som fortelleren (969 nye opptak).
 - Troll og andre skapninger har bare et svakt ekko, ingen kunstig tonehøyde.
