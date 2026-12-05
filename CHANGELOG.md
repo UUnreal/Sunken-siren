@@ -5,6 +5,7 @@ Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon>
 ## 0.18.1 beta · 5. des 2026
 - Alle de nye replikkene i Norges tre akter har nå stemme: 432 opptak med den samme nordnorske stemmen som resten av spillet.
 - Hele Norge-historien er oversatt til engelsk.
+- Rivalen heter nå Dr. Krone, i tekst, på engelsk og i stemmeopptakene.
 
 ## 0.18.0 beta · 5. des 2026
 - Norge er bygd om til én sammenhengende historie i tre akter, i samme ånd som eventyrspillene fra 90-tallet: figurer som vil noe, gåter som henger sammen og tre tråder du kan løse i den rekkefølgen du vil.
