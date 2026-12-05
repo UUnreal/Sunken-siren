@@ -30,7 +30,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.1 beta · 5 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.2 beta · 5 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -1052,6 +1052,69 @@ function profPix(walk,talk){const ph=walk*7.5,st=walk?Math.sin(ph):0,gu=gustW()*
  Rr(PC.must,1,hy+7,5,1);Pp(PC.must,0,hy+8);Pp(PC.must,6,hy+8);if(talk&&Math.sin(T*16)>0)Rr('#5a1a1a',2,hy+8,3,1);else{Rr('#8a3a2a',2,hy+8,3,1);Pp('#8a3a2a',5,hy+7)}
  const ty=hy-1;[[-8,0,18],[-6,1,14]].forEach(([x0,y,w])=>Rr(PC.o,x0-1,ty+y-1,w+2,3));Rr(PC.hel2,-8,ty,18,1);Rr(PC.hel3,-6,ty+1,14,1);DOME.forEach(([x0,y,w])=>Rr(PC.o,x0-1,ty+y-1,w+2,2));DOME.forEach(([x0,y,w])=>{Rr(PC.hel,x0,ty+y,w,1);Rr(PC.hel3,x0+w-3,ty+y,3,1)});Rr('#fff8e0',-2,ty-5,3,1);Rr(PC.band,-5,ty-1,12,1);
  Rr(PC.gl,-4,ty-3,9,1);Rr(PC.gl,-3,ty-4,3,2);Rr(PC.gl,1,ty-4,3,2);Pp(PC.gog,-2,ty-4);Pp(PC.gog,2,ty-4);X.restore()}
+// ---------- Professor Julian Vance i full oppløsning (forhistorien og introen) ----------
+// Ekte menneskeproporsjoner for en mann på 175 cm (7,5 hodehøyder): ankel 8, kne 49, hofte 90, midje 104, skulder 144, hake 152, isse 175 cm.
+// Alt tegnes i centimeter og skaleres til høyden H (uten hjelm). dir 1 = ser mot høyre. Armene styres med to-ledds IK (overarm 30, underarm 27 cm).
+// o: {walk: tid i sek (0 = står), pose: ''|'lupe'|'lykt', wind: -1..1 (vind mot +x i verden), t: tid, dir, sj: 1 = sjømann i oljehyre, sh: 0 = uten skygge}
+function profR(g,x,y,H,o={}){const k=H/175,t=o.t||0,wk=o.walk||0,ph=wk*7.5,dir=o.dir||1,wl=(o.wind==null?.3:o.wind)*dir,aw=Math.abs(wl),sj=o.sj;
+ const C=sj?{co:'#d8a824',co2:'#9a7414',co3:'#f0cc5a',pa:'#c89a20',pa2:'#8a6a14',bo:'#1a1a1a'}:{co:'#6e5a36',co2:'#4a3c22',co3:'#94804e',pa:'#4a3a28',pa2:'#33281a',bo:'#3a2214'};
+ g.save();g.translate(x,y);g.scale(dir*k,k);g.lineCap=g.lineJoin='round';
+ const P=(c,p)=>{g.fillStyle=c;g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fill()},
+  LG=(x0,y0,x1,y1,s)=>{const G=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>G.addColorStop(i/(s.length-1),c));return G},
+  seg=(a,b,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()},
+  E=(c,x,y,rx,ry,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx,ry,r,0,6.2832);g.fill()},
+  ik=(s,h,l1,l2,bd)=>{let dx=h[0]-s[0],dy=h[1]-s[1],d=Math.hypot(dx,dy);const m=l1+l2-.01;if(d>m){h=[s[0]+dx/d*m,s[1]+dy/d*m];dx=h[0]-s[0];dy=h[1]-s[1];d=m}
+   const a=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))),b0=Math.atan2(dy,dx)+a*bd;return[[s[0]+Math.cos(b0)*l1,s[1]+Math.sin(b0)*l1],h]};
+ if(o.sh!==0)E('rgba(0,0,0,.3)',0,0,26,3.5);
+ // bein: lårets vinkel svinger ±24° når han går, kneet bøyer seg mest i svingfasen
+ const LGS=[1,0].map(i=>{const p=ph+(i?Math.PI:0),th=wk?.42*Math.sin(p):(i?-.05:.06),fl=wk?.1+1.05*Math.max(0,Math.sin(p+1.9))**2:0,hip=[i?-3:3,-90],kn=[hip[0]+Math.sin(th)*41,hip[1]+Math.cos(th)*41],sa=th-fl,an=[kn[0]+Math.sin(sa)*41,kn[1]+Math.cos(sa)*41],fa=wk?Math.max(-.7,Math.min(.45,(Math.cos(p)>0?.25:0)-(sa<-.15?(-sa-.15)*1.6:0))):0;return{i,hip,kn,an,fa}});
+ const bob=-8-Math.max(LGS[0].an[1],LGS[1].an[1]);g.translate(0,bob);
+ const sw=wk?Math.sin(ph):0,sh0=[-4,-142],sh1=[2,-141];
+ // armmål: hånda som posen vil ha den
+ const tgt=(near)=>{if(o.pose=='lupe'&&near)return[30,-100];if(o.pose=='lykt'&&near)return[30,-118+Math.sin(t*1.3)*2];if(o.pose=='lykt')return[-14,-92];
+  const a=(near?.42:-.42)*-sw+(near?.1:.02);return[(near?sh1:sh0)[0]+Math.sin(a)*56,(near?sh1:sh0)[1]+Math.cos(a)*55]};
+ const arm=(near)=>{const s=near?sh1:sh0,[e,h]=ik(s,tgt(near),30,27,1),c=near?C.co:C.co2;seg(s,e,12,'#1a120a');seg(e,h,10.5,'#1a120a');seg(s,e,10.5,c);seg(e,h,9,c);seg([h[0]-(h[0]-e[0])*.12,h[1]-(h[1]-e[1])*.12],h,9.6,near?C.co2:'#2e2414');
+  E(near?(sj?'#e0b088':'#f0c49a'):'#c8946c',h[0]+(h[0]-e[0])*.12,h[1]+(h[1]-e[1])*.12,4.6,4.2);return h};
+ arm(0);
+ LGS.forEach(({i,hip,kn,an,fa})=>{const c=i?C.pa2:C.pa,toe=[an[0]+Math.cos(fa)*21,an[1]+5-Math.sin(fa)*21];seg(hip,kn,17,'#1a120a');seg(kn,an,13,'#1a120a');seg(hip,kn,15,c);seg(kn,an,11.5,c);
+  seg([an[0],an[1]-6],[an[0],an[1]+2],12,i?'#1e1208':C.bo);seg([an[0]-4,an[1]+5],toe,8.5,i?'#1e1208':C.bo);seg([an[0]-5,an[1]+8],[toe[0]+1,toe[1]+3],2.2,'#120a06')});
+ // frakk til knærne, blafrer med vinden
+ const fw=wl*7+Math.sin(t*7)*aw*2.4+sw*3,f2=Math.sin(t*7+1)*aw*1.5;
+ g.fillStyle=LG(-16,0,16,0,[C.co2,C.co,C.co3]);g.beginPath();g.moveTo(-11,-145);g.quadraticCurveTo(-5,-151,3,-150);g.quadraticCurveTo(10,-147,11,-142);g.quadraticCurveTo(14,-126,12,-106);
+ g.quadraticCurveTo(14+fw*.3,-78,16+fw*.5,-52+f2);g.quadraticCurveTo(0+fw*.6,-49,-17+fw,-51-f2);g.quadraticCurveTo(-15+fw*.4,-80,-12,-106);g.quadraticCurveTo(-15,-128,-11,-145);g.fill();
+ g.strokeStyle='rgba(20,12,6,.55)';g.lineWidth=1;g.beginPath();g.moveTo(9,-136);g.quadraticCurveTo(12,-100,13+fw*.45,-56);g.stroke();
+ g.beginPath();g.moveTo(-1+fw*.3,-62);g.lineTo(0+fw*.55,-50);g.stroke();for(const by of[-127,-117])E('#2a1c0e',10,by,1.3,1.3);
+ P(C.co2,[[4,-149],[11,-139],[9.5,-126],[6,-139]]);if(!sj)P('#efe6cc',[[3,-149.5],[8,-149],[6.5,-140]]);
+ P(sj?'#7a5a10':'#4a3418',[[-12.5,-106.5],[11.8,-107],[11.6,-101],[-12.8,-100.5]]);g.strokeStyle='#c8a048';g.lineWidth=1;g.strokeRect(5,-106,4,4.6);
+ P(C.co2,[[2,-94],[11,-94.5],[10.5,-89],[2.5,-89]]);
+ if(!sj){// veske på hofta med reim over brystet
+  seg([-8,-144],[9,-100],2.6,'#5a3418');g.fillStyle=LG(4,-100,4,-82,['#8a5a2a','#5a3418']);g.beginPath();g.roundRect?g.roundRect(5,-100,13,17,2.5):g.rect(5,-100,13,17);g.fill();P('#6a4020',[[5,-100],[18,-100],[18,-93],[11.5,-91],[5,-93]]);E('#c8a048',11.5,-92.5,1,1)}
+ // hals, skjerf som blafrer
+ seg([2.5,-151],[3,-143],8,'#d09a70');
+ if(!sj){g.strokeStyle='#8a1e1a';g.lineWidth=5.5;g.beginPath();g.moveTo(-6,-146);for(let j=1;j<=7;j++){const q=j/7;g.lineTo(-6+j*(-1.2*(1-aw)+wl*4.2),-146+j*(4.2*(1-aw)+.5)+Math.sin(t*9-j*.9)*aw*q*4)}g.stroke();
+  g.strokeStyle='#c8302a';g.lineWidth=3.6;g.stroke();E('#c8302a',2,-146.5,8.5,3.2,-.08);E('#a82420',2,-145.2,7.5,1.3,-.08)}
+ // hode i trekvart profil
+ g.fillStyle=LG(-8,0,12,0,['#c8946c','#f0c49a','#f6d0aa']);g.beginPath();g.ellipse(1.5,-163.5,9,11.6,0,0,6.2832);g.fill();
+ P('#f0c49a',[[-4,-156],[2.5,-151.4],[8.5,-152.4],[10.4,-156.4],[9.6,-161]]);P('#eab890',[[9.4,-166],[13.2,-159.6],[12.6,-158.6],[10,-158.4]]);E('#d09a70',-2.6,-162.2,2.2,3.4);E('#b07a58',-2.4,-162,1,1.8);
+ if(!sj){P('#a49e92',[[-8.6,-169],[-2.4,-169],[-3.4,-160],[-6.4,-155.6],[-9.4,-160.4]]);P('#c8c2b4',[[3.8,-169],[6,-169],[4.6,-165]]);
+  const bl=(t%4.1)<.12;if(bl)seg([5.6,-164],[8.2,-164],.8,'#8a5a40');else{E('#fff',7,-164,1.5,1.1);E('#2a4a6a',7.5,-164,.85,.95);E('#000',7.6,-164,.4,.45)}
+  g.strokeStyle='#7a6838';g.lineWidth=.75;g.beginPath();g.arc(7,-164,2.9,0,6.2832);g.stroke();seg([9.9,-164.4],[11.4,-164.8],.7,'#7a6838');seg([4.1,-164.3],[-1.4,-163.8],.6,'#7a6838');
+  seg([4.6,-168],[9.4,-167.6],1,'#8a8478');P('#8a7a68',[[5.4,-157.8],[10,-158.4],[11,-156.4],[8.2,-157],[6,-155.8]]);
+  if(o.talk&&Math.sin(t*16)>0)E('#5a1a1a',8.6,-155.2,1.6,.9);else seg([7,-155.4],[9.8,-155.5],.8,'#8a3a2a');
+  // tropehjelm med band og flygebriller
+  g.fillStyle=LG(0,-174,0,-167,['#e8dcb4','#a89870']);g.beginPath();g.ellipse(2,-170.2,17,3.3,-.04,0,6.2832);g.fill();
+  g.fillStyle=LG(-10,-184,12,-170,['#c2b088','#efe4c0','#968458']);g.beginPath();g.ellipse(1.6,-171,12.2,13.4,0,Math.PI,6.2832);g.closePath();g.fill();
+  P('#6a4a24',[[-10.6,-174.2],[13.8,-174.6],[13.8,-171.4],[-10.8,-171.2]]);E('#efe4c0',1.6,-184.2,1.6,.9);
+  seg([-10,-176],[13,-176.6],1.4,'#2a2a30');for(const gx of[6.6,11.2]){E('#2a2a30',gx,-177,2.6,2.4);E('#b8d8e8',gx,-177,1.7,1.5);E('#fff',gx-.5,-177.6,.5,.5)}}
+ else{// sydvest (oljehatt) og skjegg
+  E('#3a2a1a',6.5,-164,1,1);P('#5a4a3a',[[3,-157],[10.6,-157.6],[10,-152.4],[4,-152]]);
+  g.fillStyle=LG(0,-182,0,-166,['#f0cc5a','#a07a14']);g.beginPath();g.moveTo(-14,-163);g.quadraticCurveTo(-12,-182,2,-182);g.quadraticCurveTo(13,-181,13,-170);g.lineTo(16,-168);g.lineTo(-17,-158);g.closePath();g.fill()}
+ arm(1);
+ if(o.pose=='lupe'){const h=tgt(1);seg([h[0]+3,h[1]+1],[h[0]+11,h[1]+6],2.4,'#5a3a1a');g.fillStyle='rgba(200,230,255,.3)';g.beginPath();g.arc(h[0]+16,h[1]+9,6.5,0,6.2832);g.fill();g.strokeStyle='#c8a048';g.lineWidth=1.6;g.stroke();E('#fff',h[0]+14,h[1]+6.5,1.2,.8)}
+ if(o.pose=='lykt'){const h=tgt(1),sv=Math.sin(t*2.1)*.25,lx=h[0]+Math.sin(sv)*9,ly=h[1]+Math.cos(sv)*9;seg(h,[lx,ly-4],.8,'#2a2a2a');
+  const G=g.createRadialGradient(lx,ly,1,lx,ly,60);G.addColorStop(0,'rgba(255,210,120,.45)');G.addColorStop(1,'rgba(255,170,70,0)');g.fillStyle=G;g.fillRect(lx-60,ly-60,120,120);
+  P('#2a2420',[[lx-3.4,ly-4.5],[lx+3.4,ly-4.5],[lx+2,ly-6.5],[lx-2,ly-6.5]]);g.fillStyle=LG(0,ly-4,0,ly+4,['#fff4c0','#ffb040']);g.fillRect(lx-3,ly-4.5,6,8.5);g.strokeStyle='#2a2420';g.lineWidth=.8;g.strokeRect(lx-3,ly-4.5,6,8.5);P('#2a2420',[[lx-3.6,ly+4],[lx+3.6,ly+4],[lx+3,ly+5.6],[lx-3,ly+5.6]])}
+ g.restore()}
 // professoren tegnes i spillets koordinater: 1 piksel = 2 enheter, skarpt
 function drawProf(x,y,walk,dir,talk){X.save();X.translate(Math.round(x/2)*2,Math.round(y/2)*2);X.scale(2*dir,2);X.imageSmoothingEnabled=false;profPix(walk,talk);X.restore()}
 // tuaregen Amastan (pikselfigur i indigo)
@@ -2885,7 +2948,7 @@ if(sv&&sv.room){$('bCont').style.display='inline-block';$('bCont').onclick=()=>s
  const wv=(x,T,a)=>a*(5*Math.sin(x*.045+T*1.3)+2.6*Math.sin(x*.12-T*2+1)+1.2*Math.sin(x*.29+T*3.2));
  const WL=[[90,.3,'#0a1222','#1a2a44','#121c32'],[99,.55,'#0c1a30','#22405e','#132440'],[111,.85,'#0e2038','#2c5070','#16304c'],[128,1.25,'#10243e','#3c6c92','#1a3a5a'],[152,1.7,'#12284a','#4e80a8','#1e4468']];
  // stormhavet i introen kommer fra havmotoren (HV): bakre rekker, så skipet, så de fremste rekkene foran skroget
- let HV=null;function waves(w,h,T,a,i0,i1,fl){if(i0==0)HV=havInit({x0:0,x1:w,y0:86,y1:h,t:T,st:1,wd:1,pal:'storm',sky:fl?'#5a6488':'#2a3450',px:1,step:1,lk:.7,mag:.8});havTegn(b,{...HV,rows:i0==0?[0,6]:[6,HV.N],base:i0==0?1:0})}
+ let HV=null;function waves(w,h,T,a,i0,i1,fl){if(i0==0)HV=havInit({x0:0,x1:w,y0:86,y1:h,t:T,st:1,wd:1,pal:'storm',sky:fl?'#5a6488':'#2a3450',px:.5,step:1,lk:1.4,mag:.65});havTegn(b,{...HV,rows:i0==0?[0,6]:[6,HV.N],base:i0==0?1:0})}
  // ---- Scene 1: natt over Karibia. Stjerner, måne, fyrtårn med lyskjegle, palmer. Fire lag med parallakse. ----
  function palm(x,y,s,T,col){b.save();b.translate(x,y);b.scale(s,s);b.strokeStyle=col;b.lineWidth=3;b.beginPath();b.moveTo(0,0);b.quadraticCurveTo(6,-30,2,-58);b.stroke();
   for(let i=0;i<7;i++){const a=-2.9+i*.5+Math.sin(T*1.1+i)*.06,L=24+(i%3)*5;b.lineWidth=1.6;b.beginPath();b.moveTo(2,-58);const ex=2+Math.cos(a)*L,ey=-58+Math.sin(a)*L*.55+L*.25;b.quadraticCurveTo(2+Math.cos(a)*L*.5,-62+Math.sin(a)*L*.35,ex,ey);b.stroke();
@@ -2919,6 +2982,77 @@ if(sv&&sv.room){$('bCont').style.display='inline-block';$('bCont').onclick=()=>s
   if(!sil){pg('#5a1610',[[-33,-1],[30,-1],[27,2],[-28,2]]);b.strokeStyle='#8a6a40';b.lineWidth=1;ln([[-38,-13],[-30,-12],[0,-9],[28,-11],[40,-16]]);r('#4a3020',-12,-15,14,5);r(Math.sin(T*4)>-.6?'#ffd27a':'#5a3a20',-8,-14,3,2);for(let i=0;i<6;i++)r(Math.sin(T*2.7+i*1.9)>-.3?'#ffcc66':'#3a2814',-24+i*9,-6,2,2);
    const fl=Math.sin(T*9);pg('#a82820',[[0,-68],[7,-67+fl],[7,-64+fl],[0,-65]]);const lg=.6+.4*Math.sin(T*7);b.fillStyle=`rgba(255,200,90,${.35*lg})`;b.beginPath();b.arc(-37,-14,4,0,7);b.fill();r('#ffd890',-38,-15,2,2)}
   b.restore();if(!sil&&sl>.06){for(let i=0;i<14;i++){const k=(T*3+i*.37)%1;r('rgba(230,240,250,'+(1-k)+')',x+36+i%4*3+k*10,yy-8-k*14+((i*5)%7),2,1)}}}
+ // oppløsning for de realistiske scenene: starter skarpt (3x) og senkes til minst 2x hvis telefonen ikke klarer 40 bilder i sekundet
+ let QA=3,QF=1/60;
+ // ---- Scene 2: skonnerten i stormen, i full oppløsning (v0.18.2) ----
+ // Skipet flyter på havmotoren (HV): løft og stamping regnes fra bølgeflaten under skroget, med treghet (fjær + demping), så det henger litt etter bølgen som et ekte skrog.
+ // Målestokk 2 enheter = 1 m: skonnerten er 38 m lang, mastene 21–25 m over dekk, professoren 1,75 m. Baugen peker mot venstre, rett mot sjøen og vinden.
+ // Når baugen stuper inn i en bølge, spruter sjøsprøyt opp og blåser bakover over dekk; grønn sjø skyller over baugen ved de største bølgene.
+ const SHP={t:-1,y:0,v:0,a:0,w:0,sp:[],gw:0,cd:0,im:0},SL=38;let SPRM=null;
+ function mist(){if(SPRM)return SPRM;SPRM=document.createElement('canvas');SPRM.width=SPRM.height=32;const q=SPRM.getContext('2d'),G=q.createRadialGradient(16,16,0,16,16,16);G.addColorStop(0,'rgba(232,240,246,1)');G.addColorStop(.5,'rgba(232,240,246,.45)');G.addColorStop(1,'rgba(232,240,246,0)');q.fillStyle=G;q.fillRect(0,0,32,32);return SPRM}
+ function shipR(cx,T,dt,fl){const sy=x=>havY(HV,x,.545),L=SL;
+  let m=0;for(let i=-2;i<=2;i++)m+=sy(cx+i*L*.45);m/=5;const ang=Math.atan((sy(cx+L*.8)-sy(cx-L*.8))/(1.6*L))*.85;
+  if(!dt){SHP.y=m;SHP.a=ang;SHP.v=SHP.w=0;SHP.sp.length=0}else for(let n=0,h=dt/2;n<2;n++){SHP.v+=((m-SHP.y)*26-SHP.v*5.5)*h;SHP.y+=SHP.v*h;SHP.w+=((ang-SHP.a)*20-SHP.w*4.6)*h;SHP.a+=SHP.w*h}
+  const A=SHP.a,ca=Math.cos(A),sa=Math.sin(A),W=(lx,ly)=>[cx+lx*ca-ly*sa,SHP.y+1.4+lx*sa+ly*ca],bw=W(-L-1,0),im=bw[1]-sy(bw[0]);
+  // sjøsprøyt: baugen slår ned i sjøen (dypere og raskere = mer sprut)
+  SHP.cd-=dt;if(dt&&im>.6&&im>SHP.im&&SHP.cd<=0){const n=Math.min(70,10+im*14);for(let i=0;i<n;i++){const q=Math.random();SHP.sp.push({x:bw[0]+(Math.random()-.5)*5,y:sy(bw[0])-.5,vx:-6-Math.random()*22,vy:-(14+Math.random()*30)*(.6+Math.min(1.4,im*.25)),l:0,ml:1.1+Math.random()*1.3,s:q<.08?2+Math.random()*2.5:.25+Math.random()*.45,m:q<.08})}SHP.cd=.45;if(im>3.5)SHP.gw=1}
+  SHP.im=im;SHP.gw=Math.max(0,SHP.gw-dt*.8);
+  // skroget klippes langs vannflaten, så det ligger NEDE i sjøen og ikke oppå
+  b.save();b.beginPath();b.moveTo(cx-L-30,0);for(let x=cx-L-30;x<=cx+L+30;x+=1.5)b.lineTo(x,sy(x)+.6);b.lineTo(cx+L+30,0);b.closePath();b.clip();
+  b.translate(cx,SHP.y+1.4);b.rotate(A);b.lineCap=b.lineJoin='round';
+  const P=(c,p)=>{b.fillStyle=c;b.beginPath();p.forEach((q,i)=>i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1]));b.closePath();b.fill()},ln=(c,w,p)=>{b.strokeStyle=c;b.lineWidth=w;b.beginPath();p.forEach((q,i)=>i?b.lineTo(q[0],q[1]):b.moveTo(q[0],q[1]));b.stroke()},
+   LG=(x0,y0,x1,y1,s)=>{const G=b.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>G.addColorStop(i/(s.length-1),c));return G},lit=fl?1:0;
+  const deck=x=>-6.2-Math.pow(Math.abs(x)/L,2)*(x<0?3.2:1.6);
+  // master (skrå bakover), bommer og gafler. [x, høyde over dekk]
+  const M=[[-20,44],[2,48],[22,40]],rk=.05,top=(x,h)=>[x+rk*h,deck(x)-h];
+  const rig='rgba(14,12,12,.85)';
+  // stag og vant bak seilene
+  M.forEach(([x,h])=>{const tp=top(x,h);for(const d of[-3.2,-1.4,.6,2.2])ln(rig,.16,[tp,[x+d,deck(x+d)+.2]])});
+  ln(rig,.2,[[-L-15,-13.6],top(-20,44)]);ln(rig,.18,[[-L-9,-11.8],top(-20,36)]);ln(rig,.16,[top(-20,44),top(2,48)]);ln(rig,.16,[top(2,48),top(22,40)]);ln(rig,.16,[top(22,40),[L+1,deck(L)]]);
+  // seil: stormfokk og rebet forseil og mesan, storseilet beslått på bommen
+  const sail=(p,c0,c1)=>{b.fillStyle=LG(p[0][0],p[0][1],p[2][0],p[2][1],[c0,c1]);b.beginPath();b.moveTo(p[0][0],p[0][1]);b.quadraticCurveTo(p[1][0],p[1][1],p[2][0],p[2][1]);for(let i=3;i<p.length;i++)b.lineTo(p[i][0],p[i][1]);b.closePath();b.fill()};
+  const sc0=lit?'#e8e4d8':'#a49c86',sc1=lit?'#b8b2a0':'#6a6454',bf=Math.sin(T*3.1)*.6;
+  sail([[-L-12.5,-13],[-L-9+bf,-24],top(-20,34),[-23,deck(-23)-2.5]],sc0,sc1);
+  [[-20,26,18],[22,20,13]].forEach(([x,h,bl])=>{const g0=[x+rk*8,deck(x)-8],g1=[x+rk*h,deck(x)-h],pk=[x+bl+1.5,deck(x)-h-6],cl=[x+bl,deck(x)-3.6];
+   sail([g0,[x+bl*.62+bf,deck(x)-h*.45],cl,[x+bl*.1,deck(x)-3.4]],sc1,sc0);sail([g1,[x+bl*.5,deck(x)-h-5+bf*.4],pk,[x+bl+1.6+bf,deck(x)-h*.5],cl,g0],sc0,sc1);
+   for(let q=1;q<3;q++){const yy=deck(x)-3.6-q*2.2;ln('rgba(60,56,46,.6)',.15,[[x+.4,yy],[x+bl,yy+.3]])}
+   ln('#2a1c10',.45,[[x,deck(x)-3.4],cl]);ln('#2a1c10',.4,[g1,pk])});
+  b.fillStyle=LG(0,-12,0,-8,[sc0,sc1]);b.beginPath();b.ellipse(10,deck(10)-4.4,8,1.1,0,0,6.3);b.fill();ln('#2a1c10',.45,[[2.4,deck(2)-3.6],[18,deck(18)-3.6]]);
+  M.forEach(([x,h])=>{const tp=top(x,h);b.strokeStyle=LG(x-1,0,x+1,0,['#3a2414','#7a5432','#2a1a0e']);b.lineWidth=.9;b.beginPath();b.moveTo(x,deck(x)+1);b.lineTo(tp[0]-rk*8,tp[1]+8);b.stroke();ln('#3a2414',.5,[[tp[0]-rk*8,tp[1]+8],tp]);ln('#2a1a0e',.6,[[tp[0]-rk*9-1.2,tp[1]+9],[tp[0]-rk*9+1.2,tp[1]+9]])});
+  ln('#2a1c10',.7,[[-L-1,-9.2],[-L-15,-13.8]]);ln(rig,.16,[[-L-15,-13.8],[-L-2,-4]]);
+  // skroget: svart tjæret plankeskrog, rødt bunnstoff, hvit list, våt glans fra himmelen
+  const hull=new Path2D();hull.moveTo(L+.6,deck(L)-.4);hull.quadraticCurveTo(L+3.6,deck(L)+.4,L+2.6,-2.2);hull.quadraticCurveTo(L+1.4,1.6,L-3,2.6);hull.lineTo(-L+5,5);hull.quadraticCurveTo(-L+.5,4.4,-L-1,0);hull.quadraticCurveTo(-L-2.6,-5,-L-3.2,deck(-L)-.6);
+  for(let x=-L;x<=L;x+=2)hull.lineTo(x,deck(x)-.8);hull.closePath();
+  b.fillStyle=LG(0,-10,0,4,[lit?'#5a6688':'#2a3448','#121418','#0a0a0c','#0a0a0c']);b.fill(hull);
+  b.save();b.clip(hull);b.fillStyle='#5a1a14';b.fillRect(-L-6,-.4,2*L+12,8);b.fillStyle='rgba(0,0,0,.35)';b.fillRect(-L-6,-.4,2*L+12,.5);
+  for(let q=1;q<5;q++)ln('rgba(255,255,255,.05)',.12,[...Array(20)].map((_,i)=>{const x=-L-3+i*(2*L+6)/19;return[x,deck(x)+q*1.3]}));
+  ln(lit?'rgba(220,230,255,.8)':'rgba(150,170,200,.35)',.35,[...Array(20)].map((_,i)=>{const x=-L-2+i*(2*L+4)/19;return[x,deck(x)+.4]}));b.restore();
+  ln('#d8ccb0',.3,[...Array(20)].map((_,i)=>{const x=-L-2+i*(2*L+4)/19;return[x,deck(x)+1.5]}));ln('#4a3220',.45,[...Array(20)].map((_,i)=>{const x=-L-2.8+i*(2*L+3.2)/19;return[x,deck(x)-.9]}));
+  P('#1a1a1c',[[-L+1.6,deck(-L+2)+1.6],[-L+2.8,deck(-L+2)+1.6],[-L+2.2,deck(-L+2)+2.6]]);
+  // dekkshus akter med varme koøyer, rorhjul, lanterner
+  P('#3a2a1c',[[6,deck(6)-.8],[6,deck(6)-3.6],[17,deck(17)-3.6],[17,deck(17)-.8]]);P('#5a4028',[[5.6,deck(6)-3.6],[17.4,deck(17)-3.6],[17.4,deck(17)-4.1],[5.6,deck(6)-4.1]]);
+  for(const px of[8,11.5,15]){const fl2=.85+.15*Math.sin(T*7+px);b.fillStyle=`rgba(255,200,110,${.25*fl2})`;b.beginPath();b.arc(px,deck(px)-2.2,2.2,0,6.3);b.fill();b.fillStyle='#ffd48a';b.beginPath();b.arc(px,deck(px)-2.2,.55,0,6.3);b.fill()}
+  b.strokeStyle='#5a3a20';b.lineWidth=.22;b.beginPath();b.arc(33,deck(33)-3,1.3,0,6.3);b.stroke();for(let q=0;q<4;q++){const a=q*.785+T*.2;ln('#5a3a20',.15,[[33-Math.cos(a)*1.7,deck(33)-3-Math.sin(a)*1.7],[33+Math.cos(a)*1.7,deck(33)-3+Math.sin(a)*1.7]])}
+  const rl=.6+.4*Math.sin(T*5);b.fillStyle=`rgba(255,60,40,${.35*rl})`;b.beginPath();b.arc(-19,deck(-19)-4,2.4,0,6.3);b.fill();P('#ff4a30',[[-19.5,deck(-19)-4.6],[-18.5,deck(-19)-4.6],[-18.5,deck(-19)-3.4],[-19.5,deck(-19)-3.4]]);
+  b.fillStyle='rgba(255,240,200,.35)';b.beginPath();b.arc(-20+rk*30,deck(-20)-30,1.6,0,6.3);b.fill();b.fillStyle='#fff6d8';b.fillRect(-20.3+rk*30,deck(-20)-30.4,.6,.8);
+  // folk på dekk i riktig målestokk: rorsmann i oljehyre og professoren med stormlykt
+  profR(b,34.5,deck(34.5)-.8,3.5,{sj:1,dir:-1,t:T,wind:.9,sh:0});{const gx=-5.2,gy=deck(-6)-3.2,G=b.createRadialGradient(gx,gy,.2,gx,gy,7);G.addColorStop(0,'rgba(255,200,110,.55)');G.addColorStop(1,'rgba(255,160,60,0)');b.fillStyle=G;b.fillRect(gx-7,gy-7,14,14)}profR(b,-6,deck(-6)-.8,3.5,{pose:'lykt',dir:-1,t:T,wind:.9,sh:0});
+  // grønn sjø over baugen
+  if(SHP.gw>0){b.globalAlpha=SHP.gw*.8;b.fillStyle=LG(-L,-12,-L,-6,['rgba(220,235,240,.9)','rgba(70,110,120,.6)']);b.beginPath();b.moveTo(-L-3,deck(-L)-.6);for(let x=-L;x<=-L+26*(1.1-SHP.gw);x+=2)b.lineTo(x,deck(x)-1.2-Math.sin((x+L)*.3+T*6)*.5-SHP.gw*1.4);b.lineTo(-L+26*(1.1-SHP.gw),deck(-L+20));b.lineTo(-L-3,deck(-L)+1);b.fill();b.globalAlpha=1}
+  b.restore();
+  // skum langs vannlinja, baugbølge og kjølvann (vannet strømmer bakover langs skroget)
+  const fm=(x,y,rx,ry,a)=>{b.fillStyle=`rgba(232,240,244,${a})`;b.beginPath();b.ellipse(x,y,rx,ry,0,0,6.3);b.fill()};
+  for(let x=-L-2;x<=L+2;x+=1.4){const wx=W(x,0)[0],y=sy(wx),n=hsh(Math.round(x*3)+Math.floor(T*4));fm(wx,y+.2,1+n,.35+n*.4,.35+.4*n*(x<-L*.6?1:.6))}
+  const bh=Math.max(0,Math.min(6,im+2.5));for(let i=0;i<10;i++){const q=hsh(i*1.7+Math.floor(T*6)),x=bw[0]-2+i*.9,y=sy(x);fm(x,y-q*bh*.5,1.2+q*1.6,.6+q*.9,.5+q*.4)}
+  for(let i=0;i<26;i++){const q=((T*.35+i/26)%1),sx=W(L+2,0)[0]+q*58,y=sy(sx),wd=1.5+q*7;fm(sx+hsh(i)*3,y+.4+q*1.5,wd*(.6+hsh(i+.3)*.6),.35+q*.5,.45*(1-q))}}
+ function sprayR(dt){const p=SHP.sp;for(let i=p.length-1;i>=0;i--){const s=p[i];s.l+=dt;if(s.l>s.ml){p.splice(i,1);continue}s.vx+=(34-s.vx*.6)*dt;s.vy+=(s.m?14:46)*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;const a=1-s.l/s.ml;
+   if(s.m){b.globalAlpha=a*.32;const r=s.s*(1+s.l*.9);b.drawImage(mist(),s.x-r,s.y-r,r*2,r*2)}else{b.globalAlpha=a*.9;b.fillStyle='#eef4f8';b.beginPath();b.arc(s.x,s.y,s.s,0,6.3);b.fill()}}b.globalAlpha=1}
+ function stormR(w,h,T,fl){const dt=SHP.t<0||T<SHP.t||T-SHP.t>.2?0:T-SHP.t;SHP.t=T;const u=Math.min(1,Math.max(0,(T-S[1])/(S[2]-S[1]))),z=1+.3*(u*u*(3-2*u)),cx=w/2,fy=112;
+  b.save();b.translate(cx,fy);b.scale(z,z);b.translate(-cx,-fy);
+  storm(w,h,T,fl);
+  if(fl){const k=Math.floor(T*1.7/6.283)+7;let x=w*(.55+hsh(k)*.35),y=40;b.strokeStyle='#eef2ff';b.lineWidth=.5;b.shadowColor='#c8d4ff';b.shadowBlur=6;b.beginPath();b.moveTo(x,y);while(y<100){x+=(hsh(k+y)-.5)*12;y+=4+hsh(k+y*.3)*6;b.lineTo(x,y);if(hsh(k+y*.7)>.86){b.moveTo(x,y);b.lineTo(x+(hsh(y)-.5)*16,y+10);b.moveTo(x,y)}}b.stroke();b.shadowBlur=0}
+  shipR(cx,T,dt,fl);waves(w,h,T,1,3,5);sprayR(dt);
+  b.restore();rainFx(b,w,h,T,70,-.3,.55,fl?1:.8,118);if(fl){b.fillStyle='rgba(200,215,255,.16)';b.fillRect(0,0,w,h)}}
  function storm(w,h,T,fl){const L=b.createLinearGradient(0,0,0,h);L.addColorStop(0,fl?'#3a4260':'#070914');L.addColorStop(.55,fl?'#5a6488':'#1a2440');L.addColorStop(1,'#0a0a14');b.fillStyle=L;b.fillRect(0,0,w,h);
   const C=fl?[['#4a5274','#6a7498','#9aa4c8'],['#3a4264','#5a6488','#8a94b8']]:[['#0b0f1c','#141a2c','#1f2840'],['#10162a','#1a2236','#262f48']];
   for(let i=0;i<6;i++){const s=34+hsh(i)*16,W=w+s*4,cx=((hsh(i+.4)*W+T*3)%W)-s*2;cloud(b,cx,10+hsh(i+.8)*10,s,i+1,C[0])}
@@ -2939,14 +3073,14 @@ if(sv&&sv.room){$('bCont').style.display='inline-block';$('bCont').onclick=()=>s
   const wx=cx-78;r('#0e1424',wx,98,26,34);r('#3a2414',wx-2,96,30,2);r('#3a2414',wx-2,132,30,3);r('#3a2414',wx+12,98,2,34);r('#3a2414',wx,114,26,2);for(let i=0;i<6;i++){const y=98+((T*40+i*13)%34);r('rgba(170,190,230,.5)',wx+3+i*4,y,1,3)}
   const ux=cx-46;b.fillStyle='#b8903a';b.beginPath();b.arc(ux,110,6,0,7);b.fill();b.fillStyle='#f0e6c8';b.beginPath();b.arc(ux,110,4.6,0,7);b.fill();b.strokeStyle='#2a1a0a';b.lineWidth=.8;b.beginPath();b.moveTo(ux,110);b.lineTo(ux+Math.cos(T*6.28/4-1.57)*3.8,110+Math.sin(T*6.28/4-1.57)*3.8);b.moveTo(ux,110);b.lineTo(ux+2.4,108.6);b.stroke();
   const fl=.85+.15*Math.sin(T*9)*Math.sin(T*3.1),G=b.createRadialGradient(cx+30,132,2,cx+30,132,100);G.addColorStop(0,`rgba(255,205,120,${.5*fl})`);G.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=G;b.fillRect(-30,-30,w+60,h+60);
-  const X0=X;X=b;try{b.save();b.translate(cx-21,178);b.scale(1.9,1.9);profPix(0,0);b.restore()}finally{X=X0}
+  profR(b,cx-26,195,112,{pose:'lupe',t:T,wind:0,sh:0})
   r('#5a3418',-30,146,w+60,2);r('#3a200e',-30,148,w+60,3);r('#2a1608',-30,151,w+60,40);for(const dx of[-40,0,40]){r('#22120a',cx+dx-16,156,32,14);r('#c8a048',cx+dx-2,162,4,2)}
   pg('#d8c49a',[[cx-30,147],[cx-25,137],[cx+22,137],[cx+27,147]]);pg('#b8a070',[[cx-30,147],[cx+27,147],[cx+26,145],[cx-29,145]]);
   b.strokeStyle='#7a5a30';b.lineWidth=1;b.beginPath();b.moveTo(cx-22,139);[[-18,141],[-14,140],[-12,143],[-6,142],[-2,145]].forEach(([dx,y])=>b.lineTo(cx+dx,y));b.stroke();
   for(let i=0;i<6;i++)r('#a89060',cx-4+i*4,139+(i%2),2,1);for(let i=0;i<5;i++)r('#a8302a',cx-16+i*4,143-i*.6,2,1);r('#a8302a',cx+3,140,1,1);r('#a8302a',cx+4,141,1,1);r('#a8302a',cx+4,140,1,1);r('#a8302a',cx+3,141,1,1);
   r('#6a4a28',cx+18,141,1,4);r('#6a4a28',cx+16,143,5,1);
   const gl=.5+.5*Math.sin(T*5);r(`rgb(255,${200+gl*55|0},80)`,cx+10,139,3,3);if(gl>.5){b.fillStyle='rgba(255,240,150,.35)';b.beginPath();b.arc(cx+11.5,140.5,4,0,7);b.fill()}
-  b.strokeStyle='#5a3a1a';b.lineWidth=1.5;b.beginPath();b.moveTo(cx-19,149);b.lineTo(cx-14,144);b.stroke();b.fillStyle='rgba(200,230,255,.3)';b.beginPath();b.arc(cx-11,141,4,0,7);b.fill();b.strokeStyle='#c8a048';b.lineWidth=1;b.stroke();r('#fff',cx-13,139,1,1);
+  
   r('#b8862a',cx+26,144,12,2);r('#a87a24',cx+31,132,2,12);pg('#1e5a3a',[[cx+22,134],[cx+26,128],[cx+38,128],[cx+42,134]]);r('#3a8a5a',cx+26,128,12,1);r('#fff0b0',cx+27,134,10,1);
   r('#1a1a2a',cx+40,141,4,4);b.strokeStyle='#e8e0d0';b.beginPath();b.moveTo(cx+42,141);b.lineTo(cx+48,132);b.stroke();
   for(let i=0;i<14;i++)r(`rgba(255,232,176,${.3+.3*Math.sin(T*2+i)})`,cx+18+Math.sin(T*.3+i*1.7)*22,96+((i*13+T*3)%40),1,1);
@@ -2970,7 +3104,7 @@ if(sv&&sv.room){$('bCont').style.display='inline-block';$('bCont').onclick=()=>s
   for(const fx of[-24,24]){r('#2a1c14',fx-1,-50,2,12);const f=Math.sin(T*13+fx)*.8;pg('#ffb040',[[fx-2,-50],[fx+f,-57-Math.abs(f)*2],[fx+2,-50]]);r('#fff0a0',fx-.5,-52,1,2);const FG=b.createRadialGradient(fx,-52,1,fx,-52,24);FG.addColorStop(0,'rgba(255,170,70,.4)');FG.addColorStop(1,'rgba(255,120,40,0)');b.fillStyle=FG;b.fillRect(fx-24,-76,48,48);
    for(let i=0;i<4;i++){const q=(T*1.4+i*.25+fx)%1;r(`rgba(255,200,90,${1-q})`,fx+Math.sin(i+T*4)*2,-56-q*16,1,1)}}
   // professoren går fram mot trappa
-  const px=-78+Math.min(1,u/(S[4]-S[3]))*52,X0=X;X=b;try{b.save();b.translate(px,2);b.scale(1.15,1.15);profPix(u+.01,0);b.restore()}finally{X=X0}
+  const px=-78+Math.min(1,u/(S[4]-S[3]))*52;profR(b,px,2,24,{walk:u+.01,t:T,wind:.15})
   b.restore();
   // nær jungel: palmer og bregner i silhuett ved kantene (raskere lag)
   for(let i=0;i<3;i++){const x=((i*83-p3)%(w+120)+w+120)%(w+120)-60;palm(x,h-8,.9+hsh(i+5)*.4,T+i,'#140a16')}
@@ -3018,14 +3152,14 @@ if(sv&&sv.room){$('bCont').style.display='inline-block';$('bCont').onclick=()=>s
   const sx=x-wd/2+((performance.now()/1600)%1.6)*wd,SH=g.createLinearGradient(sx-sz,0,sx+sz,0);SH.addColorStop(0,'rgba(255,255,255,0)');SH.addColorStop(.5,'rgba(255,255,255,.7)');SH.addColorStop(1,'rgba(255,255,255,0)');g.globalCompositeOperation='source-atop';g.fillStyle=SH;g.fillText(s,x,y);g.restore()}
  let secretBox=null,tapFx=null,pzSolved=0;
  function frame(ts){if(done||!c.isConnected)return;const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(t>=0&&!paused)t+=dt;const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth*d|0,h=c.clientHeight*d|0;if(c.width!=w||c.height!=h){c.width=w;c.height=h}
-  const bar=Math.round(h*.13),vh=h-bar*2,BH=180,BW=Math.max(120,Math.round(BH*w/vh));if(B.width!=BW||B.height!=BH){B.width=BW;B.height=BH}
+  const bar=Math.round(h*.13),vh=h-bar*2,BH=180,BW=Math.max(120,Math.round(BH*w/vh));let qs=0;while(qs<5&&t>=S[qs+1])qs++;const hq=qs>=1&&qs<=3;if(hq&&dt>0&&!paused){QF=QF*.94+dt*.06;if(QF>1/40&&QA>2){QA=Math.max(2,QA-.25);QF=1/60}}const Q=hq?Math.max(1,Math.min(QA,vh/BH)):1,QW=Math.round(BW*Q),QH=Math.round(BH*Q);if(B.width!=QW||B.height!=QH){B.width=QW;B.height=QH}B.lw=BW;B.lh=BH;b.setTransform(QW/BW,0,0,QH/BH,0,0)
   g.fillStyle='#000';g.fillRect(0,0,w,h);const u=Math.min(w,h)/400;
   if(t<0){tx('Relic of the Sunken Siren',w/2,h/2-30*u,22*u,'#f2b544');const pl=`rgba(255,228,138,${.6+.4*Math.sin(ts/300)})`;if(go)tx('▶ Tap to start',w/2,h/2+10*u,16*u,pl);else{tx('Velg språk · Choose language',w/2,h/2+2*u,13*u,'#f6ead0');const lc=document.documentElement.lang||'no';[['🇳🇴 Norsk','no',w*.28],['🇬🇧 English','en',w*.72]].forEach(([s,k,x])=>{g.strokeStyle=k==lc?'#f2b544':'#8a6a3a';g.lineWidth=2*u;g.strokeRect(x-w*.2,h/2+12*u,w*.4,30*u);tx(s,x,h/2+27*u,15*u,k==lc?pl:'#d8c8a0')})}tx('Sound on 🔊',w/2,h/2+(go?40:72)*u,12*u,'#9fd3ff');requestAnimationFrame(frame);return}
   const T=t;let sc=0;while(sc<5&&T>=S[sc+1])sc++;const s0=S[sc],s1=sc==5?DUR:S[sc+1],fade=Math.min(1,Math.min(T-s0,s1-T)/.7);secretBox=null;
   if(sc==0)night(BW,BH,T);
-  else if(sc==1){const fl=Math.sin(T*1.7)>.97||(T>S[1]+3.2&&T<S[1]+3.35);storm(BW,BH,T,fl);if(fl){const k=Math.floor(T*1.7/6.283)+7;let x=BW*(.55+hsh(k)*.35),y=40;b.strokeStyle='#eef2ff';b.lineWidth=1;b.beginPath();b.moveTo(x,y);while(y<100){x+=(hsh(k+y)-.5)*12;y+=4+hsh(k+y*.3)*6;b.lineTo(x,y);if(hsh(k+y*.7)>.86){b.moveTo(x,y);b.lineTo(x+(hsh(y)-.5)*16,y+10);b.moveTo(x,y)}}b.stroke();b.fillStyle='rgba(200,215,255,.18)';b.fillRect(0,0,BW,BH)}ship(BW/2,124,T);waves(BW,BH,T,1,3,5);rainFx(b,BW,BH,T,70,-.3,1,fl?1:.8,118)}
+  else if(sc==1){const fl=Math.sin(T*1.7)>.97||(T>S[1]+3.2&&T<S[1]+3.35);stormR(BW,BH,T,fl)}
   else if(sc==2){study(BW,BH,T);secretBox=pzSolved?null:[BW/2+5,134,13,11]}else if(sc==3)temple(BW,BH,T);else if(sc==4)under(BW,BH,T);else finale(BW,BH,T);
-  g.imageSmoothingEnabled=false;g.globalAlpha=Math.max(0,fade);g.drawImage(B,0,bar,w,vh);g.globalAlpha=1;
+  g.imageSmoothingEnabled=B.width>B.lw;g.imageSmoothingQuality='low';g.globalAlpha=Math.max(0,fade);g.drawImage(B,0,bar,w,vh);g.globalAlpha=1;
   if(tapFx){const a=1-(t-tapFx.t)/2.2;if(a<=0)tapFx=null;else{g.strokeStyle='rgba(255,255,255,'+a+')';g.lineWidth=2*u;g.beginPath();g.arc(tapFx.x,tapFx.y,(1-a)*40*u+6*u,0,7);g.stroke()}}
   // filmstriper med tekst, rulletekst-kort i 90-tallsstil
   g.fillStyle='#000';g.fillRect(0,0,w,bar);g.fillRect(0,h-bar,w,bar);const tt=TXT[sc];if(tt[2]){g.globalAlpha=Math.max(0,Math.min(1,(T-tt[0])/.8,(tt[1]-T)/.8));wrap(tt[2],w/2,h-bar+bar*.42,15*u,w*.86,'#f6ead0');g.globalAlpha=1}
@@ -3037,7 +3171,7 @@ if(sv&&sv.room){$('bCont').style.display='inline-block';$('bCont').onclick=()=>s
  ov.addEventListener('click',e=>{const R=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),x=(e.clientX-R.left)*d,y=(e.clientY-R.top)*d,w=c.width,h=c.height,u=Math.min(w,h)/400;
   if(t<0){if(!go&&y>h/2+5*u&&y<h/2+50*u*1.2){const l=x<w/2?'no':'en';if(l!=(document.documentElement.lang||'no')&&document.getElementById('js-en')){try{localStorage.setItem('lang',l);sessionStorage.setItem('introGo','1')}catch(_){}if(/^https?:$/.test(location.protocol)){location.hash='lang='+l;location.reload()}else langSwap(l,null,1);return}}music();const st=()=>{fh=0;t=0;mPlay(0)};if(window.forhShow&&forhShow(st)){fh=1;mPlay(-1);return}st();try{AC&&AC.state!='running'&&AC.resume()}catch(_){}return}
   if(x>w-130*u&&y<50*u)return end();if(pz)return tapPz(x,y,w,h);
-  if(t>=S[3]&&!pzSolved&&x<60*u&&y<50*u){t=S[2];mPlay(t);return}if(pzSolved)return;{const bar=Math.round(h*.13),vh=h-bar*2,k=vh/B.height,kx=w/B.width;if(secretBox){const[sx,sy,sw,sh]=secretBox;if(x>=sx*kx-28*u&&x<=(sx+sw)*kx+28*u&&y>=bar+sy*k-28*u&&y<=bar+(sy+sh)*k+28*u)return openPz()}tapFx={x,y,t}}});
+  if(t>=S[3]&&!pzSolved&&x<60*u&&y<50*u){t=S[2];mPlay(t);return}if(pzSolved)return;{const bar=Math.round(h*.13),vh=h-bar*2,k=vh/(B.lh||B.height),kx=w/(B.lw||B.width);if(secretBox){const[sx,sy,sw,sh]=secretBox;if(x>=sx*kx-28*u&&x<=(sx+sw)*kx+28*u&&y>=bar+sy*k-28*u&&y<=bar+(sy+sh)*k+28*u)return openPz()}tapFx={x,y,t}}});
  requestAnimationFrame(frame)})();
 
 $('bNew').onclick=()=>{try{localStorage.removeItem('siren')}catch(e){}start();try{if(localStorage.getItem('sirenHemmelig')=='1'){S.st=(S.st||0)+3;localStorage.setItem('sirenHemmelig','brukt');save()}}catch(e){}};
@@ -4643,10 +4777,10 @@ window.forhShow=function(cb){let seen=0;try{seen=localStorage.getItem('forhSeen'
   ['✉️','Then one stormy night a letter comes with no sender. Inside is an old map, and on the map is the same sign as on his stone.'],
   ['🧭','And so the journey begins. It will take him around the world, and home to Norway again. But remember one word from the stone: everything repeats itself.']];
  const d=document.createElement('div');d.id='forh';d.style.cssText='position:fixed;inset:0;z-index:25;background:radial-gradient(#1e1428,#07050a);color:#f2e6c8;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;font-family:Georgia,serif';
- d.innerHTML='<canvas id="fhC" width="120" height="150" style="position:static;inset:auto;background:none;width:144px;height:180px;image-rendering:pixelated"></canvas><div id="fhI" style="font-size:44px;margin:6px"></div><p id="fhT" style="font-size:19px;line-height:1.5;max-width:520px;min-height:7.5em;margin:6px 0 14px"></p><div><button id="fhN">Next ▶</button> <button id="fhS">Skip ⏭</button></div>';
+ d.innerHTML='<canvas id="fhC" width="288" height="360" style="position:static;inset:auto;background:none;width:144px;height:180px"></canvas><div id="fhI" style="font-size:44px;margin:6px"></div><p id="fhT" style="font-size:19px;line-height:1.5;max-width:520px;min-height:7.5em;margin:6px 0 14px"></p><div><button id="fhN">Next ▶</button> <button id="fhS">Skip ⏭</button></div>';
  document.body.appendChild(d);let i=0,done=0;const show=()=>{$('fhI').textContent=F[i][0];$('fhT').textContent=F[i][1]};show();
  const end=()=>{if(done)return;done=1;try{localStorage.setItem('forhSeen','1')}catch(e){}d.remove();cb&&cb()};$('fhN').onclick=()=>{if(++i>=F.length)end();else show()};$('fhS').onclick=end;
- const c=$('fhC'),g=c.getContext('2d');(function f(){if(done)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,120,150);g.imageSmoothingEnabled=false;g.translate(60,142);g.scale(2.5,2.5);const X0=X;X=g;try{profPix(i>=3?performance.now()/1000%60+.01:0,0)}catch(e){}finally{X=X0}requestAnimationFrame(f)})();return true};
+ const c=$('fhC'),g=c.getContext('2d');(function f(){if(done)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,288,360);const tt=performance.now()/1000;try{profR(g,138,350,308,{walk:i>=3?tt%60+.01:0,t:tt,wind:.35})}catch(e){}requestAnimationFrame(f)})();return true};
 // ==== Norge i tre akter (verktoy/norge-akter.js) ====
 // ---------- Norge i tre akter (kapittel 26–40): én historie med tråder i valgfri rekkefølge ----------
 // Bygd etter LucasArts-metoden (Ron Gilbert 1989, avhengighetskart): hver figur vil noe, og det figuren vil er gåten.
