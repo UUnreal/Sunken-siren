@@ -38,10 +38,11 @@ SW_REG = ("<script>if('serviceWorker'in navigator){const h=!!navigator.serviceWo
 # får fortelleren for landet hen er i etter ca. 2 MB i stedet for hele fila. Lasterekkefølge: landet i
 # lagringen (ny spiller: norge), så «resten» (professoren og figurene), så de andre landene i spillrekkefølge.
 # Musikken hentes først når fortellerdelen er lastet, så de ikke deler båndbredden.
+# Norge er delt i to: akt 1 (kapittel 26–30) i «norge», akt 2 og 3 (31–40) i «norge2».
 # Spillet venter opptil 9 s på en fortellerreplikk mens window.VOP > 0 (filer igjen å laste).
-DELER = ['norge', 'karibia', 'sahara', 'skott', 'japan', 'kina']
+DELER = ['norge', 'norge2', 'karibia', 'sahara', 'skott', 'japan', 'kina']
 VO_LASTER = ("<script id=\"vo\">(function(){var D=%s,c=26;try{c=JSON.parse(localStorage.getItem('siren')).ch||26}catch(e){}"
-             "var r=c<=25?'karibia':c<=40?'norge':c<=55?'sahara':c<=115?'skott':c<=130?'japan':c<=145?'kina':'norge',i=D.indexOf(r),"
+             "var r=c<=25?'karibia':c<=30?'norge':c<=40?'norge2':c<=55?'sahara':c<=115?'skott':c<=130?'japan':c<=145?'kina':'norge',i=D.indexOf(r),"
              "o=[r,'resten'].concat(D.slice(i+1),D.slice(0,i));window.VO=window.VO||{};window.VOP=o.length;"
              "(function n(){var f=o.shift();if(!f){window.VOP=0;return}var s=document.createElement('script');s.src='lyd/stemmer-'+f+'.js';"
              "s.onload=s.onerror=function(){window.VOP=o.length;if(!window.MU&&!document.getElementById('mu')){var m=document.createElement('script');m.id='mu';m.src='lyd/musikk.js';document.head.appendChild(m)}n()};document.head.appendChild(s)})()})()</script>")
