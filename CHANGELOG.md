@@ -6,7 +6,8 @@ Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon>
 - Introen er tegnet på nytt i full oppløsning: stormscenen, arbeidsrommet og tempelet er skarpe på mobil i stedet for pikselerte.
 - Ny skonnert i stormen, 38 meter lang i riktig målestokk. Den flyter på det samme havet som resten av spillet, løftes og stamper med bølgene med ekte treghet, og ligger nede i sjøen i stedet for oppå.
 - Sjøsprøyt når baugen slår ned i en bølge, grønn sjø over baugen i de største bølgene, skum langs vannlinja og kjølvann bak hekken.
-- Stormbølgene i introen er lengre og rundere dønninger i stedet for spisse topper.
+- Stormen har ekte proporsjoner: full storm (Beaufort 10) med bølger på opptil 12,5 m og rundt 150 m bølgelengde, mot en skonnert på 38 m.
+- Mer dramatikk i stormen: lys som bryter gjennom skyene med lysstråler og sølvskjær på havet, lyn med torden, klippe med fyr og brenninger, og skipet som krenger i vinden.
 - Professor Vance er tegnet på nytt med ekte menneskeproporsjoner (1,75 m) i forhistorien og introen. Han står med lupe over kartet, går mot tempelet og står på dekk med stormlykt.
 - Introen senker oppløsningen litt av seg selv på trege telefoner, så den holder flyten.
 
