@@ -6,6 +6,8 @@ Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon>
 - Alle de nye replikkene i Norges tre akter har nå stemme: 432 opptak med den samme nordnorske stemmen som resten av spillet.
 - Hele Norge-historien er oversatt til engelsk.
 - Rivalen heter nå Dr. Krone, i tekst, på engelsk og i stemmeopptakene.
+- Dr. Krone forsvinner ikke lenger idet du snakker med ham: han blir stående samtalen ut og går sin vei etterpå.
+- Snøfonna ligger nå over vedstabelen i stedet for over veien, så du kommer fram til Bestemor Gunda med en gang.
 
 ## 0.18.0 beta · 5. des 2026
 - Norge er bygd om til én sammenhengende historie i tre akter, i samme ånd som eventyrspillene fra 90-tallet: figurer som vil noe, gåter som henger sammen og tre tråder du kan løse i den rekkefølgen du vil.
