@@ -2,6 +2,15 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.0 beta · 5. des 2026
+- Norge er bygd om til én sammenhengende historie i tre akter, i samme ånd som eventyrspillene fra 90-tallet: figurer som vil noe, gåter som henger sammen og tre tråder du kan løse i den rekkefølgen du vil.
+- Akt 1, bygda ved Saltstraumen: graut til fjøsnissen, kirkeklokker mot hulderen, elgen som «den største bukken» mot brutrollet, og stillestrømmen i Saltstraumen.
+- Akt 2, Lofoten (nytt område): Stamsund, rorbuer, tomme hjeller, fossegrimen som lærer bort slåtten mot fenalår, runene ved Borge kirke og høvdinghuset på Borg (83 meter, 44 favner).
+- Akt 3, Troms, Finnmark og Svalbard (nytt område): Nordlysobservatoriet i Tromsø med Birkelands terrella, Antes simle på vidda, gåteduell med trollet på Nordkapp og lyset fra Fruholmen fyr.
+- Nye minispill: kulokk, fossegrimens slått og terrellaen. Rivalen Dr. Viktor Krone dukker opp for første gang.
+- Hvert feil forsøk får sitt eget svar, og «💡 Tips» og feltdagboka viser alltid neste steg i hver tråd.
+- Nye replikker har foreløpig bare tekst. Stemmene spilles inn og kommer i neste versjon.
+
 ## 0.17.15 beta · 4. des 2026
 - Norge: gåtene i kapittel 26–40 handler nå om Norge. Spørsmål om andre land (som Egypt og Pompeii) er tatt ut og byttet med norske spørsmål.
 - Samme type gåte kommer ikke lenger to ganger i samme kapittel.

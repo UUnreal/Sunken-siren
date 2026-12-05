@@ -35,7 +35,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.17.15 beta · 4. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.0 beta · 5. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -1232,7 +1232,7 @@ function nHulder(){HU.show=Math.max(0,HU.show-.01);const a=huA();if(!vis(huX-40,
  for(let r=0;r<14;r++){const w=1.6+r*.2;Rr(r%5==4?'#4a5a78':'#5a6a8a',-w,-14+r,w*2,1)}Rr('#5a6a8a',-2,-20,4,6);Rr('#e8e0d0',-1,-20,2,2);Rr('#f0d8c0',-3,-17,1,4);Rr('#f0d8c0',2,-17,1,4);
  Rr('#e8d088',-3,-25,6,3);Rr('#f0d8c0',-2,-23,4,3);Pp('#2a3a5a',1,-22);Rr('#e8d088',-3,-22,1,12);Rr('#d8c078',2,-22,1,7);Rr('#d8c078',-2+Math.round(sw*.3),-12,1,3);Rr('#c86a5a',-1,-21,1,1)})}
 // trollet under brua (fra eventyret om de tre bukkene Bruse): tre hoder titter opp bak brurekkverket
-const nBruTroll=()=>{const k=Math.max(Math.min(1,BT.show),Math.max(0,Math.min(1,Math.sin(T*.13+2)*3-1.4)));BT.show=Math.max(0,BT.show-.012);if(k<=0)return;
+const nBruTroll=()=>{const k=Math.max(Math.min(1,BT.show),Math.max(0,Math.min(1,Math.sin(T*.13+2)*3-1.4)));BT.show=Math.max(0,BT.show-.012);if(k<=0||S.f.na_bru)return;
  [[2128,.8,0],[2150,1.1,1],[2174,.9,2]].forEach(([x,s,i])=>{const y=224-k*30*s+Math.sin(T*.9+i)*1.5;X.save();X.translate(x,y);X.scale(s,s);
   nPg('#4a4c3a',[[-12,10],[-13,-6],[-8,-16],[2,-18],[11,-12],[13,0],[12,10]]);nPg('#5e6248',[[-9,-10],[-4,-16],[4,-16],[2,-12],[-6,-8]]);
   nPg('#6a6048',[[4,-8],[14,-4],[20,4],[19,9],[14,7],[8,0]]);Rr('#2a2a20',-4,-9,9,2);const bl=Math.sin(T*.7+i*2)>.95;Rr(bl?'#3a3a2c':'#ffe070',-2,-7,2,bl?1:2);Rr(bl?'#3a3a2c':'#ffe070',3,-7,2,bl?1:2);
@@ -1582,7 +1582,7 @@ function nSpadeDraw(){if(has('spade')||S.f.fonn||!vis(262,16))return;Rr('#6a4a2a
 // Elg som vandrer i skogkanten: høye bein, pukkel over skuldrene, skovlhorn, firtakts gange.
 // Elg (okse) i riktig størrelse: skulderhøyde ca. 1,9 m. Lange lyse bein med ledd, pukkel over skuldrene, lang hengende mule, «klokke» under haken,
 // skovlformet gevir (oksene feller det i desember–januar). Rolig gange.
-function nElg(){const p=(T*.02)%1,x=1220+Math.sin(p*Math.PI*2)*30,dir=Math.cos(p*Math.PI*2)>0?1:-1,ph=T*3.4,y=222;if(!vis(x-60,120))return;X.save();X.translate(x,y);X.scale(dir*2.9,2.9);const B='#3a2a1e',D='#24180f',L='#5a4232',G='#8a7a64';
+function nElg(){const p=(T*.02)%1,x=(typeof naElgX=='function'&&naElgX())||1220+Math.sin(p*Math.PI*2)*30,dir=Math.cos(p*Math.PI*2)>0?1:-1,ph=T*3.4,y=222;if(!vis(x-60,120))return;X.save();X.translate(x,y);X.scale(dir*2.9,2.9);const B='#3a2a1e',D='#24180f',L='#5a4232',G='#8a7a64';
  const leg=(hx,o,c,front)=>{const s=Math.sin(ph+o),lift=Math.max(0,Math.cos(ph+o))*1.2,kx=hx+s*.9+(front?.3:-.5),ky=-6.4-lift*.3,fx=hx+s*1.8,fy=-lift;X.lineCap='round';X.strokeStyle=c;X.lineWidth=1.3;X.beginPath();X.moveTo(hx,-12);X.lineTo(kx,ky);X.stroke();X.strokeStyle=G;X.lineWidth=.8;X.beginPath();X.moveTo(kx,ky);X.lineTo(fx,fy);X.stroke();Rr('#1a120a',fx-.5,fy-.5,1.4,.6)};
  leg(-7.6,Math.PI*.5,D,0);leg(6.4,Math.PI*1.5,D,1);
  nPg(B,[[-10,-12],[-10.4,-15],[-8,-17],[-2,-17.6],[3,-19.8],[6,-20.6],[8.4,-19.4],[9.6,-16],[9,-12.4],[6,-11],[-2,-11.2],[-8,-11.4]]);nPg(D,[[-9.6,-12.2],[-2,-11.4],[6,-11.2],[8.8,-12.6],[0,-12.4]]);nPg(L,[[-6,-17],[2.6,-19.2],[5.8,-20.2],[3,-18.6],[-4,-16.6]]);
@@ -1632,7 +1632,7 @@ R.norge={ww:NORW*2,region:1,prof:1,polar:1,walk:[[[30,440],[NORW*2-30,440],[NORW
   nGround();nKyst();if(vis(940,90)){Rr('#5a3a20',945,212,70,7);for(let i=0;i<7;i++)Rr('#3a2414',947+i*10,219,3,9)}nBoat(DRV&&DRV.v=='boat'?P.x/2:990,186,DRV?DRV.dir:1);
   nTjern(1110,228,70);nVarde(2900);nMalstrom(3820);nFyr(4510);big(nHouse,3120,224,3.3,30,30,22,'#a8302a');big(nHouse,3420,224,3.3,30,30,22,'#c8a040');nHjell(3230,230);nHjell(3330,226);for(let x=3560;x<3720;x+=13)nSpruce(x+(x*7)%5,200,22+(x*13)%14,x,gu*.6);for(let x=4600;x<4780;x+=15)nSpruce(x,200,20+(x*13)%12,x,gu*.6);nVarde(4120);nVidda(gu);nLavvo(gu);nElv();nHulder();nNisse();nSpadeDraw();[[180,238],[505,240],[960,236],[1250,238],[2330,238],[2770,236],[2985,238]].forEach(([x,y],i)=>nBirch(x,y,26+i*3,i,gu));nElg();nDrift();
   if(!DRV||DRV.v!='car')nCar(360,236,1,0);else nCar(P.x/2,236,DRV.dir,1);nPrints();
-  const st=NOR_SITES[norSite()];if(st&&vis(st.x-20,40))gMark(st.x)
+  if(typeof naOn=='function'&&naOn()){const m0=naMark(),mx=m0&&m0.x!=null?m0.x:m0;if(mx!=null&&vis(mx-20,40))gMark(mx)}else{const st=NOR_SITES[norSite()];if(st&&vis(st.x-20,40))gMark(st.x)}
   X.restore()},
  front(){const dt=Math.min(.1,T-(NB.lt||T));NB.lt=T;if(Math.abs(P.x/2-1145)<80)NK.show=Math.max(NK.show,1.2);nWeather(dt);driveTick(dt);if(!S.f.fonn&&!DRV&&P.x>888&&P.x<1000){P.x=888;if(P.path.length){P.path=[];if(!busy)run(()=>say('P','The snowdrift is taller than me. '+(has('spade')?'Tap «⛏ Shovel».':'I need a shovel. It is by the storehouse.')))}}ui();X.save();X.scale(2,2);nSnow(gustW());const s=skyNow();if(NB.s>0){X.fillStyle=`rgba(230,238,248,${.7*NB.s})`;X.fillRect(RV[0]-2,0,RV[1]-RV[0]+4,270)}if(s.night>0){X.fillStyle=`rgba(10,18,52,${.4*s.night})`;X.fillRect(RV[0]-2,0,RV[1]-RV[0]+4,270)}X.restore()},
  hs(){const n=S.ch,si=norSite(),f=S.f,H=[];const blocked=x=>!f.fonn&&x>940&&P.x<940;
@@ -1640,7 +1640,7 @@ R.norge={ww:NORW*2,region:1,prof:1,polar:1,walk:[[[30,440],[NORW*2-30,440],[NORW
    go:()=>blocked(x)?say('P','The snowdrift blocks the road. It has to be shovelled first.'):i==si?goRoom('c'+n,'start'):say('P',i<si?'I am done here. The next trail points '+(NOR_SITES[si].x>st.x?'eastward.':'westward.'):'Not yet. I follow the trails in order.')})});
   if(!has('spade')&&!f.fonn){const tk=async()=>{add('spade');sfx('get');await say('P','A shovel! Now I can dig my way through the drift. Walk over to the drift and tap «⛏ Shovel».')};H.push({id:'spade',name:'Shovel',r:[516,370,40,100],at:[536,482],look:()=>say('P','A snow shovel leaning against the storehouse.'),take:tk,go:tk})}
   H.push({id:'nisse',name:'The barn gnome',r:[370,370,70,90],at:[440,482],look:async()=>{NI.show=4;await say('P','A tiny little man with a red stocking cap in the storehouse door. He is pretending to be a log of firewood.')},talk:async()=>{NI.show=12;await say('nisse','Shh! I\'m the barn gnome on this farm. I look after the animals an\' the house, an\' I get porridge with a pat o\' butter on Christmas Eve.');await say('nisse','Forget my porridge an\' I get grumpy. Then I tie the horses\' tails together an\' hide the farmer\'s cap.');await say('nisse','But you seem all right. '+(has('spade')||f.fonn?'':'The shovel is leaning against the storehouse wall. Take it with you. '));await say('P',hint2())},go:()=>say('P','He slips in behind the door when I come close.')});
-  H.push({id:'fonn',name:f.fonn?'Cleared path':'Snowdrift',r:[880,400,120,70],at:[870,482],look:()=>say('P',f.fonn?'Nicely shovelled, if I say so myself.':'A snowdrift taller than me. Tap «⛏ Shovel» when I am standing next to it.'),use:i=>i=='spade'&&(()=>nCtx()[2]())});
+  H.push({id:'fonn',name:f.fonn?'Cleared path':'Snowdrift',r:[880,400,120,70],at:[870,482],look:()=>say('P',f.fonn?'Nicely shovelled, if I say so myself.':'A snowdrift taller than me. Tap «⛏ Shovel» when I am standing next to it.'),use:i=>i=='spade'&&(()=>{busy=false;return nCtx()[2]()})});
   H.push({id:'bil',name:'The car',r:[620,380,200,100],at:[720,482],look:()=>say('P','A black Ford from 1931. The key is in it. Typical village: everyone trusts everyone.'),go:async()=>{if(blocked(NOR_SITES[si].x*2))return say('P','The car cannot get through the snowdrift. It has to be shovelled first.');await say('P','I am driving to the next trail!');if(!await drive('car',Math.max(160,NOR_SITES[si].x*2-80)))return;await say('P','Made it. The car gave up on the last hill, but I did not.')}});
   H.push({id:'baat',name:'The rowing boat',r:[1900,330,140,80],at:[1960,482],look:()=>say('P','A færing rowing boat by the quay. With it I can row along the fjord.'),go:async()=>{if(blocked(1500))return say('P','The snowdrift blocks the way to the quay.');const to=NOR_SITES[si].x>1000?NOR_SITES[si].x*2-80:0;if(to<=1990)return say('P','The next trail is not along the fjord.');await say('P','I row along the fjord. It is cold, but the view is free.');if(!await drive('boat',to))return;await say('P','Back on land. My arms have handed in their resignation.')}});
   H.push({id:'troll',name:'The mountain',r:[2560,180,120,110],at:[2520,482],look:async()=>{TRL.show=3;await say('P','The mountain has a nose. And... it blinked!')},talk:async()=>{TRL.show=12;await say('troll','HRRMMM. What\'s that ticklin\' my toe? A wee man with a hat.');await say('troll','I\'ve lain here since the ice went. Every winter I count the stars. I\'m not done yet.');await say('troll','You want some advice? Fine. But keep your voice down, or you\'ll wake my wife on the next mountain over. ');await say('P',hint2())},go:()=>say('P','I am not going too close. You do not make fun of a mountain that blinks.')});
@@ -2063,7 +2063,7 @@ function loop(ts){if(document.getElementById('lsf')&&document.getElementById('ls
   if(g){X.font=`bold ${fs}px Georgia`;const w=('🎯 '+g).split(' '),L=[''];w.forEach(x=>{const tt=(L[L.length-1]+' '+x).trim();if(X.measureText(tt).width>cw*.9)L.push(x);else L[L.length-1]=tt});L.forEach((l,i)=>{X.strokeText(l,cw/2,y0+fs*1.35*(i+1));X.fillStyle='#fff';X.fillText(l,cw/2,y0+fs*1.35*(i+1))})}}
  drawTravel(dt);drawPortal(dt);status();requestAnimationFrame(loop)}
 // Validerer lagret spill fra localStorage (kan være gammelt eller manipulert). Ugyldig -> null (nytt spill).
-function cleanSave(o){if(!o||typeof o!='object'||Array.isArray(o)||typeof o.room!='string'||!(Object.hasOwn(R,o.room)||/^c\d{1,4}$/.test(o.room)))return null;
+function cleanSave(o){if(!o||typeof o!='object'||Array.isArray(o)||typeof o.room!='string'||!(Object.hasOwn(R,o.room)||/^(c\d{1,4}|lofoten|finnmark)$/.test(o.room)))return null;
  o.solv=Number.isFinite(o.solv)?Math.max(0,Math.min(1e5,o.solv|0)):0;o.inv=Array.isArray(o.inv)?o.inv.filter(i=>typeof i=='string'&&Object.hasOwn(ITEMS,i)):['dagbok'];for(const k of['f','seen','pz','ans'])if(!o[k]||typeof o[k]!='object'||Array.isArray(o[k]))o[k]={};
  const num=(v,a,b,d)=>Number.isFinite(v)?Math.max(a,Math.min(b,v)):d;o.hl=num(o.hl,0,5,5);o.st=num(o.st,0,99999,0);o.seed=num(o.seed,0,1e6,0)|0;o.cs=num(o.cs,0,1e6,0)|0;o.uq=Array.isArray(o.uq)?o.uq.filter(s=>typeof s=='string'&&s.length<24).slice(-600):[];if(o.ch!=null)o.ch=num(o.ch,1,9999,1)|0;
  if(o.lo!==2){const mv=c=>c>=26&&c<=55?c+15:c>=56&&c<=70?c-30:c;if(o.ch!=null)o.ch=mv(o.ch);const mr=/^c(\d+)$/.exec(o.room);if(mr)o.room='c'+mv(+mr[1]);o.lo=2}
@@ -4652,4 +4652,468 @@ window.forhShow=function(cb){let seen=0;try{seen=localStorage.getItem('forhSeen'
  document.body.appendChild(d);let i=0,done=0;const show=()=>{$('fhI').textContent=F[i][0];$('fhT').textContent=F[i][1]};show();
  const end=()=>{if(done)return;done=1;try{localStorage.setItem('forhSeen','1')}catch(e){}d.remove();cb&&cb()};$('fhN').onclick=()=>{if(++i>=F.length)end();else show()};$('fhS').onclick=end;
  const c=$('fhC'),g=c.getContext('2d');(function f(){if(done)return;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,120,150);g.imageSmoothingEnabled=false;g.translate(60,142);g.scale(2.5,2.5);const X0=X;X=g;try{profPix(i>=3?performance.now()/1000%60+.01:0,0)}catch(e){}finally{X=X0}requestAnimationFrame(f)})();return true};
+// ==== Norge i tre akter (verktoy/norge-akter.js) ====
+// ---------- Norge i tre akter (kapittel 26–40): én historie med tråder i valgfri rekkefølge ----------
+// Bygd etter LucasArts-metoden (Ron Gilbert 1989, avhengighetskart): hver figur vil noe, og det figuren vil er gåten.
+// Akt 1 Bodø-bygda (26–30, rommet R.norge), Akt 2 Lofoten (31–35, R.lofoten), Akt 3 Troms og Finnmark (36–40, R.finnmark).
+// Kapitteltelleren går opp når en tråd er ferdig. Tilstand ligger i S.f med prefiks na_ (lagres og renses som andre flagg).
+// Sagn og fakta er kontrollert: fjøsnissen vil ha graut, kirkeklokker hjelper den som er bergtatt (SNL «hulder»),
+// De tre bukkene Bruse (Asbjørnsen og Moe), elgen beiter rogn om vinteren, Saltstraumen snur omtrent hver 6. time og 12. minutt,
+// nøkken lærer bort fela mot kjøtt tre torsdagskvelder (SNL «nøkken»). Trollgåtene er fra Heidreks gåter (Hervarar saga) og
+// fra W.F.K. Christies gåtesamling (sola). Dr. Viktor Krone er rivalen fra Karibia, som her møtes for første gang.
+const NA_ACT=[{a:26,room:'norge',th:['graut','ola','bru'],tv:['plane','Oslo','Bodø']},{a:31,room:'lofoten',th:['slatt','favn','krone'],tv:['boat','Bodø','Lofoten']},{a:36,room:'finnmark',th:['nordlys','rein','duell'],tv:['boat','Lofoten','Tromsø']}];
+const naOn=()=>S.ch>=26&&S.ch<=40,naAi=n=>n<31?0:n<36?1:2,naF=k=>!!S.f['na_'+k],naSet=k=>{S.f['na_'+k]=1},naTd=k=>naF('t_'+k);
+const NA_TT={26:'Brevet fra Gunda',27:'Nissen, hulderen og trollet',28:'Nissen, hulderen og trollet',29:'Nissen, hulderen og trollet',30:'Fyret ved Saltstraumen',31:'Stamsund i mørketida',32:'Nøkken, runene og Krone',33:'Nøkken, runene og Krone',34:'Nøkken, runene og Krone',35:'Høvdinghuset på Borg',36:'Tromsø, porten til Ishavet',37:'Nordlys, rein og troll',38:'Nordlys, rein og troll',39:'Nordlys, rein og troll',40:'Norge-fragmentet'};
+for(let n=26;n<=40;n++)if(CH[n])CH[n].t=NA_TT[n];
+Object.assign(ITEMS,{gryn:['🌾','Risgryn'],smor:['🧈','Smør'],melk:['🥛','Melk i spann'],ved:['🪵','Ved'],graut:['🥣','Risgraut'],grautsmor:['🥣','Graut med smørøye'],stein2:['🪨','Olas stein'],lue:['🧢','Olas lue'],tarnn:['🗝️','Tårnnøkkel'],rogn:['🌿','Rognekvister']});
+Object.assign(ILOOK,{gryn:'En pose risgryn fra Gundas spiskammer. Ris kom med båt fra Asia, så dette er fin juleskikk.',smor:'En klatt gult smør. Nissen sier at uten smørøye er det ikke graut, bare grøtaktig suppe.',melk:'Varm melk rett fra kua. Den lukter fjøs og heltemot.',ved:'Bjørkeved. Brenner varmt og lukter sommer.',graut:'Risgraut i en trebolle. Det mangler noe på toppen.',grautsmor:'Risgraut med en gyllen smørøye midt i. Selv jeg blir sulten.',stein2:'Olas stein. Tegnene er de samme som på steinen jeg fant som gutt. Noen hakk ligner bølger, andre ligner et fyr.',lue:'En liten rød strikkelue. Den lukter gran og bål.',tarnn:'En stor jernnøkkel til kirketårnet.',rogn:'Rognekvister med røde bær. Elgen er visst helt gal etter dem om vinteren.'});
+Object.assign(NPC,{ola:{name:'Ola',col:'#c8e0ff'},klokker:{name:'Klokker Paulsen',col:'#e0d0b0'},lars:{name:'Fisker Lars',col:'#b0d0e8'},fyrv:{name:'Fyrvokter Hansine',col:'#ffe0a0'}});
+Object.assign(VOX,{ola:[1.6,1.2],klokker:[.8,.95],lars:[.85,.95],fyrv:[1.15,1.05]});
+// ----- felles motor -----
+let naCB=null;
+function naMini(k,seed,ok,cb){CH[S.ch].mini={k,seed,hard:0,ok};S.pz=S.pz||{};delete S.pz[k];naCB=cb;mini=k}
+{const _w=pzWin;pzWin=function(){_w();if(naCB){const c=naCB;naCB=null;const go=()=>{if(busy||cur)return setTimeout(go,120);run(c)};setTimeout(go,150)}}}
+const naCard=(h,t,b)=>new Promise(r=>card(h,t,b,r));
+async function naThread(k,why){if(naTd(k))return;naSet('t_'+k);sfx('ok');S.solv=(S.solv||0)+1;const n=S.ch;save();busy=false;await naCard('Chapter '+n+' complete!',why,'Fortsett: kapittel '+(n+1));S.ch=n+1;save();ui()}
+// Når et kapittel startes med lagringskode: de første trådene i fast rekkefølge regnes som ferdige, med det de gir.
+const NA_GIVE={graut:()=>{naSet('nisse');if(!has('stein2'))add('stein2');S.f.fonn=1},ola:()=>{naSet('olafri')},bru:()=>{naSet('bru')},slatt:()=>{naSet('slatt');naSet('fs');if(!has('fele'))add('fele')},favn:()=>{naSet('run');naSet('favn')},krone:()=>{naSet('lunte')},nordlys:()=>{naSet('ring')},rein:()=>{naSet('pulk')},duell:()=>{naSet('stein')}};
+function naStart(n){ensureCh(n);const ai=naAi(n),A=NA_ACT[ai];S.ch=n;S.pz={};S.f.m=0;
+ for(let i=0;i<ai;i++)NA_ACT[i].th.forEach(k=>{if(!naTd(k)){naSet('t_'+k);NA_GIVE[k]()}});if(ai>0&&!has('stein2'))add('stein2');
+ const want=Math.min(3,n-A.a);let d=A.th.filter(naTd).length;for(const k of A.th){if(d>=want)break;if(!naTd(k)){naSet('t_'+k);NA_GIVE[k]();d++}}
+ if(n-A.a>=4)naSet('bn'+ai);
+ const first=!naF('in'+ai);save();ui();
+ (first?travel(...A.tv):Promise.resolve()).then(()=>goRoom(A.room,'start')).then(()=>{P.x=ai==0?(naF('in0')?1500:300):ai==1?320:300;P.path=[];camSnap=1}).then(()=>run(async()=>{
+  if(first){naSet('in'+ai);save();for(const [w,t] of NA_INTRO[ai])await say(w,t)}else await say('P','Chapter '+n+': '+CH[n].t+'.');await say('P',naHint())}))}
+{const _sc=startCh;startCh=function(n){if(n>=26&&n<=40)return naStart(n);return _sc(n)}}
+// Gamle lagringer som står i et gåterom (c26–c40) flyttes ut i aktens landskap.
+{const _st=start;start=function(sv){_st(sv);try{if(sv&&naOn()&&/^c(2[6-9]|3\d|40)$/.test(S.room))setTimeout(()=>naStart(S.ch),400)}catch(e){}}}
+// feil kombinasjoner gir egne svar, ikke «Det gir ingen mening»
+const NA_WI={spade:'Spaden er til snø. Ikke til %.',lommeur:'Jeg holder lommeuret mot %. Ingenting skjer, men nå vet vi hva klokka er.',dagbok:'Jeg skriver ned %. Det hjelper meg, men ikke %.',melk:'Melka er til grauten, ikke til %.',gryn:'Risgryn på %? Nei, de skal i gryta.',smor:'Smøret skal på grauten. Ikke på %.',ved:'Veden skal i Gundas komfyr, ikke på %.',graut:'Grauten er ikke til %. Den er til noen som har ventet lenge på den.',grautsmor:'Den grauten har en eier, og det er ikke %.',stein2:'Jeg viser steinen til %. Tegnene blinker ikke tilbake.',lue:'Olas lue passer ikke på %.',tarnn:'Tårnnøkkelen passer i kirketårnet, ikke i %.',rogn:'Rognekvister til %? Jeg vet om noen med fire bein som vil like dem bedre.'};
+function naWrong(nm,i){const t=NA_WI[i];return(t?t:pick(['Nei. Det ville vært en dårlig idé selv i en avhandling.','Jeg prøver. Det skjer akkurat ingenting, og det skjer med stil.','Hmm. Nei. Den kombinasjonen finnes ikke i noen lærebok.'])).replaceAll('%',nm)}
+function naUse(nm,ok){return i=>{const f=ok&&ok(i);return f||(()=>say('P',naWrong(nm,i)))}}
+const naQ=(a)=>choose(a);
+// ----- Akt 1: Bodø-bygda -----
+const NA_INTRO=[[['N','Nord-Norge, november 1934. Professor Julian Vance har fått et brev fra ei bestemor i ei bygd ved Saltstraumen.'],['P','«Kjære professor. Barnebarnet mitt Ola fant en stein i fjæra med de samme tegnene som du skrev om i avisa. Nå er steinen borte, og det er Ola også. Kom fort. Hilsen Gunda.»'],['P','De samme tegnene som på steinen jeg fant som gutt. Her, i fjæra. Jeg må snakke med Gunda med en gang.']],
+ [['N','Lofoten, desember 1934. Hurtigruten legger til i Stamsund på Vestvågøy. Mørketida har begynt, og sola kommer ikke over fjellene før i januar.'],['P','Lyset fra fyret viste et merke over Borg, et par mil herfra. Og Krone gikk i land før meg. Selvfølgelig gjorde han det.'],['ola','Æ har aldri vært i Lofoten før! Det lukte fisk. Overalt.']],
+ [['N','Tromsø, desember 1934. Porten til Ishavet. Herfra dro fangstskuter og polarferder nordover.'],['P','Tegnet fra høvdinghuset viser en bue av lys. Nordlyset. Den som forstår hvor det kommer fra, finner veien videre.']]];
+const naLX=()=>P.x/2;let NA_ELG=0;
+function naElgX(){if(!naOn()||S.ch>30)return 0;if(naF('elgf')&&!naF('bru'))return Math.max(1240,naLX()-60);if(naF('bru')&&NA_ELG>0)return NA_ELG;return 0}
+// Hvor det gule merket står: neste naturlige sted å gå
+function naMark(){if(!naOn())return null;const ai=naAi(S.ch);if(ai!=0)return null;
+ if(!naF('gunda1'))return{x:765};if(!naF('olafri')&&has('tarnn'))return{x:600};if(naTd('graut')&&naTd('ola')&&naTd('bru'))return naF('bn0')?{x:4470}:{x:3700};
+ return null}
+function naHint(){if(!naOn())return null;const ai=naAi(S.ch);if(ai==0)return naHint1();if(ai==1&&typeof naHint2=='function')return naHint2();if(ai==2&&typeof naHint3=='function')return naHint3();return null}
+function naHint1(){const f=naF;if(!f('gunda1'))return'Snakk med Bestemor Gunda ved det gule huset. Hun skrev brevet.';
+ if(f('bn0'))return f('fyrlys')?'Bruk Olas stein på fyrlykta.':'Snakk med fyrvokter Hansine i fyret.';
+ if(naTd('graut')&&naTd('ola')&&naTd('bru'))return f('tid')?'Snakk med fisker Lars ved Saltstraumen. Nå vet du når straumen står stille.':'Fisker Lars ved Saltstraumen vet når straumen sto stille sist. Spør ham, og bruk lommeuret.';
+ const o=[];if(!naTd('graut'))o.push(!has('stein2')&&!has('grautsmor')&&!has('graut')?(!f('graut1')?'Nissen ved stabburet har gjemt Olas stein. Snakk med ham.':'Nissen vil ha graut. Gunda trenger ved, melk og risgryn: '+[!f('gv')&&'ved fra vedstabelen bak snøfonna',!f('gm')&&'melk fra kua i fjøset',!f('gg')&&'gryn fra Gunda (hjelp henne med votten)'].filter(Boolean).join(', ')+'.'):has('graut')?'Grauten mangler smørøye. Kombiner grauten med smøret i sekken.':has('grautsmor')?'Gi grauten med smørøye til nissen ved stabburet.':'Snakk med nissen.');
+ if(!naTd('ola'))o.push(!f('lue')?'Ola gikk seg bort i skogen. Se etter spor ved tjernet.':!f('hu1')?'Spør kvinnen i skogen øst for tjernet om Ola.':!has('tarnn')?'Kirkeklokker hjelper den som er bergtatt. Overtal klokker Paulsen ved kirka.':'Bruk tårnnøkkelen på kirka og ring med klokkene.');
+ if(!naTd('bru'))o.push(!f('bt1')?'Det er tre hoder under brua østpå. Snakk med dem.':!f('elgf')?(has('rogn')?'Gi rognekvistene til elgen ved tjernet.':'Trollet er redd for «den største bukken». Elgen elsker rognekvister. Rogna står ved kirkegarden.'):'Gå til brua med elgen.');
+ return o[(S.f.na_hi=(S.f.na_hi||0)+1)%o.length]}
+{const _h2=hint2;hint2=function(){return naHint()||_h2()}}
+{const _n2=notes2;notes2=function(){if(!naOn())return _n2();const r=['Mål: finne ut hva tegnene på steinen betyr, før Dr. Viktor Krone gjør det.'];const ai=naAi(S.ch);
+ if(ai==0){r.push((naTd('graut')?'✓':'○')+' Olas stein (nissen vil ha graut)');r.push((naTd('ola')?'✓':'○')+' Finne Ola (hulderen har ham i berget)');r.push((naTd('bru')?'✓':'○')+' Komme over brua (trollet)');r.push('Så: over Saltstraumen til fyret.')}
+ else if(typeof naNotes=='function')r.push(...naNotes(ai));if(naF('g_ku'))r.push('Trollgåter jeg kan: '+NA_RID.filter(g=>naF('g_'+g.k)).map(g=>g.a.toLowerCase()).join(', ')+'.');return r}}
+// Trollgåter (lært av figurene, brukes i ordduellen i akt 3). Kilder: Heidreks gåter (Hervarar saga), W.F.K. Christies gåtesamling.
+const NA_RID=[{k:'ku',q:'Fire heng, fire gjeng, to vise veg, to verje mot hund, éin dreg etter, mest skitten. Ka e det?',a:'Kua',who:'nisse'},
+ {k:'take',q:'Kven e den store som glir over jorda og sluke både vatn og skog?',a:'Tåka',who:'hulder'},
+ {k:'kong',q:'Åtte føtter har han, fire auge, og knean over magen. Ka e det?',a:'Edderkoppen',who:'brutroll'},
+ {k:'bolge',q:'Kven e møyan som fer mange i lag, og e vene i auga til far sin?',a:'Bølgan',who:'grim'},
+ {k:'sol',q:'Ka e det som fer over fjell og dal, over vatn og hav, gjennom høy og halm, og aldri tusle?',a:'Sola',who:'fyrv'},
+ {k:'rype',q:'Kvitt skjold vise dem om vinteren, mørkt om sommeren. Ka e det?',a:'Rypa',who:'sam'},
+ {k:'anker',q:'Kven e den mektige som rår over mye, og halve kroppen vend ned mot djupet?',a:'Ankeret',who:'lars'}];
+async function naRid(k){const g=NA_RID.find(x=>x.k==k);if(!g||naF('g_'+k))return;naSet('g_'+k);await say(g.who,'Og ei gåte te dæ, sånn som trolla bruke: '+g.q);await say(g.who,'Svaret e: '+g.a.toLowerCase()+'.');await say('P','Den skriver jeg i feltdagboka. Trollgåter kan visst komme godt med.')}
+// figurer i akt 1, tegnet som folk (samme pikselstil som i Del 2)
+const NA_GUN={skin:'#e8c4a8',coat:'#7a2a3a',leg:'#3a2a2a',robe:1,hair:'#d8d8d8',hat:br=>{nPg('#2a3a5a',[[-2.6,-25.6+br],[2.8,-25.8+br],[3.4,-22.4+br],[-3,-22+br]])},ex:br=>{nPg('#e8e0d0',[[-2.4,-17+br],[2.6,-17+br],[3,-4],[-2.8,-4]])}};
+const NA_OLA={k:1.6,skin:'#f0caa8',coat:'#2a4a8a',leg:'#3a3a4a',hair:'#e0c070',hat:br=>{nPg('#c02a2a',[[-2.6,-24.8+br],[2.6,-25+br],[1.6,-27.4+br],[-1.4,-27.2+br]]);Pp('#f4f4f4',0,-28+br)}};
+const NA_KLO={skin:'#e8c0a0',coat:'#1e1e24',leg:'#1e1e24',hair:'#9a9a9a',ex:br=>{Rr('#f4f4f4',-.6,-20.6+br,1.6,1)}};
+const NA_LAR={skin:'#d8a888',coat:'#c8a030',leg:'#2a3a4a',hair:'#8a6a4a',hat:br=>{nPg('#c8a030',[[-3,-24.6+br],[3,-24.6+br],[4.4,-22.6+br],[-2.6,-23+br]])}};
+const NA_FYR={skin:'#e8c4a8',coat:'#2a3a5a',leg:'#2a2a3a',robe:1,hair:'#8a5a3a',hat:br=>{Rr('#2a3a5a',-2.6,-26.2+br,5.4,1.6)}};
+const NA_KRO={skin:'#f0d0b8',coat:'#f0f0ea',leg:'#e8e8e0',belt:'#3a3a3a',hair:'#a07040',hat:br=>{Rr('#e8d8a0',-3.4,-25.2+br,7,1);Rr('#e8d8a0',-2.2,-27.4+br,4.6,2.2);Rr('#3a3a6a',-2.2,-25.8+br,4.6,.6)}};
+function naDrawNorge(){if(!naOn()||naAi(S.ch)!=0)return;const t=T;
+ // vedstabel bak snøfonna, rogn ved kirkegarden, Olas lue ved tjernet
+ for(let r=0;r<3;r++)for(let i=0;i<7-r;i++){const x=496+i*6+r*3,y=236-r*5;X.fillStyle='#7a5a3a';X.beginPath();X.ellipse(x,y,3,2.6,0,0,7);X.fill();Pp('#c8a878',x,y)}Rr('#e8eef6',494,220,46,2);
+ Rr('#4a3a2e',542,198,2,40);[[543,204,-9,-8],[543,210,8,-9],[543,218,-7,-6],[536,200,-4,-7],[551,201,4,-8]].forEach(([x,y,dx,dy])=>{X.strokeStyle='#4a3a2e';X.lineWidth=1;X.beginPath();X.moveTo(x,y);X.lineTo(x+dx,y+dy);X.stroke();for(let k=0;k<3;k++)Pp('#d02a2a',x+dx+k-1,y+dy+(k%2))});
+ if(!naF('lue')&&!has('lue'))nPg('#c02a2a',[[1072,239],[1080,239],[1078,234],[1074,234]]);
+ const gx=765;dPer(gx,238,-1,NA_GUN);if(naF('olafri'))dPer(790,238,-1,NA_OLA,0,0);
+ dPer(612,238,1,NA_KLO);dPer(3700,238,1,NA_LAR);dPer(4470,238,-1,NA_FYR);
+ if(!naF('kro1')&&!naF('graut1'))dPer(330,238,1,NA_KRO);
+ if(naF('lue')&&!naF('olafri')&&NA_RING>0){NA_RING-=.016;X.globalAlpha=Math.min(1,NA_RING);fE('#ffe8a0',612,150,30,14);X.globalAlpha=1}}
+let NA_RING=0;
+{const _d=R.norge.draw;R.norge.draw=function(){_d.call(this);if(!naOn())return;X.save();X.scale(2,2);try{naDrawNorge()}finally{X.restore()}}}
+{const _np=R.norge.npcs;R.norge.npcs=function(){const o=_np.call(this);if(naOn()&&naAi(S.ch)==0)Object.assign(o,{bonde:[1530,440],ola:[1580,456],klokker:[1224,440],lars:[7400,440],fyrv:[8940,440],krone:[660,440]});return o}}
+{const _fr=R.norge.front;R.norge.front=function(){if(naOn()&&naAi(S.ch)==0&&!naF('bru')){if(Math.abs(P.x-4300)<500)BT.show=Math.max(BT.show,2);if(P.x>4120&&!DRV){P.x=4120;if(P.path.length){P.path=[];if(!busy)run(()=>say('brutroll','KEN E DET SOM TRIPPE PÅ MI BRU? Ingen kjem over her!'))}}}_fr.call(this)}}
+function naHs1(H){const f=S.f,keep=H.filter(h=>!/^site|^gunda$|^nisse$|^hulder$|^brutroll$|^elg$|^nokk$|^bil$|^baat$|^troll$/.test(h.id));const A=[];
+ const goTo=(x,msg)=>async()=>{await say('P',msg);if(!await drive('car',Math.max(160,x)))return;await say('P','Fremme. Bilen hostet, men den kom fram.')};
+ const mk=naMark();A.push({id:'bil',name:'The car',r:[620,380,200,100],at:[720,482],look:()=>say('P','A black Ford from 1931. The key is in it. Typical village: everyone trusts everyone.'),go:mk&&mk.x*2>P.x+600?goTo(mk.x*2-80,'Jeg kjører dit merket står.'):()=>say('P','Det jeg skal, ligger bare noen skritt unna. Jeg går.'),use:naUse('bilen')});
+ A.push({id:'baat',name:'The rowing boat',r:[1900,330,140,80],at:[1960,482],look:()=>say('P','En færing ved kaia. Isen ligger tjukk innerst i vika.'),go:()=>say('P','Isen ligger fast rundt båten. Over Saltstraumen ror jeg ikke alene uansett. Det gjør bare galninger og fisker Lars.'),use:naUse('the rowing boat')});
+ // Gunda
+ A.push({id:'gunda',name:'Granny Gunda',r:[1490,330,80,140],at:[1460,482],look:()=>say('P',naF('olafri')?'Gunda holder Ola i jakkekragen som om han skulle forsvinne igjen. Det forstår jeg godt.':'Gunda i rød kofte og skaut. Hun ser ut som hun har vunnet over flere vintre enn jeg har lest bøker.'),talk:()=>naGunda(),
+  use:naUse('Gunda',i=>i=='ved'&&(async()=>{del('ved');naSet('gv');await say('bonde','Bjørkeved! Da fyre æ opp i komfyren.');await naGraut()})||i=='melk'&&(async()=>{del('melk');naSet('gm');await say('bonde','Melk fra Dagros! Hu har ikkje latt nån andre melke sæ på ti år.');await naGraut()})||i=='lue'&&(async()=>{await say('bonde','Det e lua te Ola! Æ strikka ho sjøl. Kor fant du den? Ved tjernet? Herregud, han e hos huldra.');await say('bonde','Når nån blir bergtatt, ska kirkeklokkan ringe. Det sa mor mi, og hu sa aldri nåkka tull. Snakk med klokker Paulsen.')})||i=='stein2'&&(()=>say('bonde','Der e steinen te Ola! Ta godt vare på han, professor.'))||i=='graut'&&(()=>say('bonde','Smøret legg du på sjøl. Det e skikken. Nissen merke forskjellen.')))});
+ // nissen
+ if(!naTd('graut'))A.push({id:'nisse',name:'The barn gnome',r:[370,370,70,90],at:[440,482],look:async()=>{NI.show=4;await say('P','A tiny little man with a red stocking cap in the storehouse door. He is pretending to be a log of firewood.')},talk:()=>naNisse(),
+  use:naUse('nissen',i=>i=='grautsmor'&&(async()=>{del('grautsmor');NI.show=20;await say('nisse','Graut! Med smørøye! Sånn som bestefar te Ola satte ut, kvar torsdag og kvar jul.');await say('nisse','Æ va sur, æ innrømme det. Så æ gjømte steinen hans Ola i høyet. Her!');add('stein2');sfx('get');naSet('nisse');await say('P','Olas stein! De samme tegnene. Bølger, et fyr og en strek gjennom straumen.');await naRid('ku');await naThread('graut','Nissen fikk grauten sin og ga tilbake Olas stein. Tegnene viser bølger og et fyr ved Saltstraumen.')})||i=='graut'&&(()=>say('nisse','Graut uten smørøye? Ka trur du æ e, en turist?'))||i=='spade'&&(()=>say('nisse','Han ser på meg som om jeg var en dårlig julegave.'.replace('Han ser','Nissen ser'))))});
+ else A.push({id:'nisse',name:'The barn gnome',r:[370,370,70,90],at:[440,482],look:()=>say('P','Nissen sitter mett i stabbursdøra og fordøyer.'),talk:async()=>{NI.show=8;await say('nisse','Takk for grauten, professor. Æ passe på garden no. Og på dæ, om du ber pent.')}});
+ // vedstabel, fjøs, rogn, lue
+ A.push({id:'ved',name:'Woodpile',r:[976,410,110,70],at:[1030,482],look:()=>say('P','En vedstabel med bjørkeved, halvt begravd i snø.'),go:async()=>{if(!f.fonn)return say('P','Snøfonna stenger veien til vedstabelen.');if(has('ved')||naF('gv'))return say('P','Jeg har nok ved. Resten er Gundas vinter.');add('ved');sfx('get');await say('P','Et fang med bjørkeved. Nå trenger noen bare å fyre.')},take:null,use:naUse('vedstabelen')});
+ {const v=A.find(h=>h.id=='ved');v.take=v.go}
+ A.push({id:'fjos',name:'Fjøset',r:[40,300,190,170],at:[180,482],look:()=>say('P','Det røde fjøset. Om vinteren står kyrne inne, fra høsten til våren. Jeg hører Dagros tygge der inne.'),go:()=>naFjos(),talk:()=>say('P','Jeg roper «hallo» inn i fjøset. Dagros svarer med noe som ikke kan skrives ned.'),use:naUse('fjøset',i=>i=='graut'&&(()=>say('P','Kua spiser ikke graut. Hun spiser høy og ser ned på meg.')))});
+ A.push({id:'rogn',name:'Rogn',r:[1060,380,50,100],at:[1090,482],look:()=>say('P','Ei rogn ved kirkegarden. Bladene har falt, men de røde bærene henger igjen. Sidensvansene kommer og spiser dem i vinter.'),go:async()=>{if(has('rogn')||naF('elgf'))return say('P','Jeg har brukket nok kvister. Rogna må også klare seg gjennom vinteren.');add('rogn');sfx('get');await say('P','Noen rognekvister med bær. Elgen beiter rogn om vinteren. Det sto i en bok jeg sovnet over.')},use:naUse('rogna')});A.find(h=>h.id=='rogn').take=A.find(h=>h.id=='rogn').go;
+ if(!naF('lue')&&!has('lue'))A.push({id:'lue',name:'Noe rødt i snøen',r:[2120,450,60,40],at:[2100,482],look:()=>say('P','Noe rødt ligger i snøen ved tjernet. En liten strikkelue!'),go:async()=>{add('lue');naSet('lue');sfx('get');await say('P','En liten rød lue. Ola sin, må det være. Og små fotspor som går inn i skogen, mot øst.')},take:null});{const l=A.find(h=>h.id=='lue');if(l)l.take=l.go}
+ // tjernet og nøkken (bare stemning og ei trollgåte i akt 1)
+ A.push({id:'nokk',name:'The tarn',r:[2*1110,430,140,40],at:[2*1100,482],look:async()=>{NK.show=3;await say('P','The tarn is frozen, but a black lead of open water runs where the stream flows in. Two yellow eyes... that vanished.')},talk:async()=>{NK.show=14;await say('nokk','Come closer, come closer... Nah, only foolin\'. I gave that up. Folk get so wet.');if(!naF('lue'))await say('nokk','En liten gutt gikk forbi her i går kveld. Han sang. Det likte æ. Det likte nån andre òg.');else await say('nokk','Gutten? Han gikk mot skogen, der hu med halen bor. Hu syns han synge pent.');await naRid('bolge')},use:naUse('tjernet')});
+ // hulderen
+ A.push({id:'hulder',name:'Woman in the forest',r:[2*huX-40,300,80,150],at:[2*huX-200,482],look:async()=>{HU.show=4;await say('P','A beautiful woman between the spruce trees. And... is that a cow\'s tail sticking out under her dress?')},talk:()=>naHulder(),use:naUse('kvinnen',i=>i=='lue'&&(async()=>{HU.show=14;await say('hulder','Ja, det e lua hans. Han e trygg hos mæ, inni berget. Han får huldregraut og synge for mæ.');naSet('hu1')})||i=='graut'&&(()=>say('hulder','Huldregraut e bedre. Men takk.')))});
+ // elgen
+ A.push({id:'elg',name:'Moose',r:[2*((naElgX()||1220))-60,330,120,110],at:[2*((naElgX()||1220))-120,482],look:()=>say('P',naF('elgf')?'Elgen følger meg som en stor, langbeint hund. Med horn.':'A moose. King of the forest. It sheds its antlers every winter and grows them back every spring.'),talk:()=>say('P',naF('elgf')?'Elgen tygger og ser forventningsfull ut. Brua ligger østover.':'The moose looks at me, finishes chewing, and walks off. That was a clear no.'),use:naUse('elgen',i=>i=='rogn'&&!naF('bru')&&(async()=>{del('rogn');naSet('elgf');await say('P','Elgen snuser på rognekvistene. Den spiser. Den ser på meg. Den vil ha mer.');await say('P','Nå følger den etter meg. Jeg har aldri vært så populær.')}))});
+ // brutrollet
+ if(!naF('bru'))A.push({id:'brutroll',name:'Under the bridge',r:[4220,340,160,90],at:[4100,482],look:async()=>{BT.show=6;await say('P','Three heads peek up behind the railing. Three noses. Zero combs.')},talk:()=>naBru(),use:naUse('trollet',i=>i=='graut'&&(()=>say('brutroll','Graut? Vi ete GEITEBUKK. Eller professor.'))||i=='spade'&&(()=>say('brutroll','Prøv det, du. Vi har tre hoder og éin hodepine.')))});
+ // kirka og klokkeren
+ A.push({id:'klokker',name:'Klokker Paulsen',r:[1190,330,70,140],at:[1160,482],look:()=>say('P','Klokkeren i kirka, i svart frakk med hvit snipp. Han passer på kirka og ringer med klokkene.'),talk:()=>naKlokker(),use:naUse('klokkeren',i=>i=='lue'&&(()=>naKlokker(1)))});
+ const kh=keep.find(h=>h.id=='kirke');if(kh){kh.use=naUse('kirka',i=>i=='tarnn'&&(()=>naRing()));kh.go=()=>has('tarnn')?naRing():say('P','Kirkedøra er åpen, men tårnet er låst. Klokker Paulsen har nøkkelen.')}
+ // fisker Lars og fyret
+ A.push({id:'lars',name:'Fisker Lars',r:[7360,330,80,140],at:[7300,482],look:()=>say('P','En fisker i gul oljehyre ved Saltstraumen. Han ser på vannet som om det skyldte ham penger.'),talk:()=>naLars(),use:naUse('Lars',i=>i=='lommeur'&&(()=>naLars(1)))});
+ A.push({id:'fyrv',name:'Fyrvokter Hansine',r:[8900,330,80,140],at:[8840,482],look:()=>say('P','Fyrvokteren. I fyrene langs kysten bodde det ofte hele familier som passet lyset natt etter natt.'),talk:()=>naFyr(),use:naUse('Hansine',i=>i=='stein2'&&(()=>naFyr()))});
+ const fy=keep.find(h=>h.id=='varde');void fy;
+ A.push({id:'fyr',name:'Fyrlykta',r:[8960,140,120,300],at:[8960,482],look:()=>say('P',naF('fyrlys')?'Fyrlykta lyser. Strålen sveiper over straumen.':'Fyret er mørkt. Lykta har gått tom for tran.'),go:()=>naFyr(),use:naUse('fyrlykta',i=>i=='stein2'&&(()=>naFyr(1)))});
+ if(!naF('kro1')&&!naF('graut1'))A.push({id:'krone',name:'Mann i dyr frakk',r:[620,330,80,140],at:[600,482],look:()=>say('P','En mann i hvit dress og stråhatt. I november. I Nord-Norge. Det kan bare være én person.'),talk:()=>naKrone()});
+ return [...keep,...A]}
+{const _h=R.norge.hs;R.norge.hs=function(){const H=_h.call(this);return naOn()&&naAi(S.ch)==0?naHs1(H):H}}
+async function naGunda(){const f=naF;if(!f('gunda1')){naSet('gunda1');await say('bonde','Professor Vance! Endelig! Æ e Gunda. Du kom fort for å vær ein søring.');await say('P','Fortell meg alt. Steinen, Ola, alt.');await say('bonde','Ola fant steinen i fjæra for ei uke sia. Så forsvant han. Steinen, altså. Og i går kveld forsvant Ola òg, inn i skogen.');await say('bonde','Og så har det gått ein fin mann rundt her og spurt etter steinen. Hvit dress. Stråhatt. I november!');await say('P','Krone. Dr. Viktor Krone. Han har stjålet hvert funn jeg har gjort siden 1928.');await say('bonde','Steinen? Den har nok nissen tatt. Han e sur. Ingen har satt ut graut te han sia mannen min døde.');await say('bonde','Og vil du te Saltstraumen, må du over brua. Der bor det nån som ikkje slepp folk over.');await say('P','Tre ting, altså. Nissen, Ola og brua. Jeg begynner med det som er nærmest.');return}
+ const o=[['Hvordan lager man graut til en nisse?','g'],['Hvor kan Ola være?','o'],['Hvem bor under brua?','b'],...(!f('gg')?[['Kan jeg hjelpe deg med noe?','s']]:[]),['Ha det bra, Gunda.','x']];const i=await naQ(o.map(x=>x[0]));const k=o[i][1];
+ if(k=='g'){naSet('graut1');await say('bonde','Risgraut med smørøye. Æ treng ved te komfyren, melk og risgryn. Veden ligg bak snøfonna, melka e i Dagros, og gryn har æ i spiskammeret.');await say('bonde','Men Dagros slepp ikkje framande te. Ho vil høre kulokk, sånn som æ syng. Og æ har mista stemmen etter forkjølelsen.');if(!f('gm'))await say('bonde','Æ kan nynne tonan for dæ, så får du lokke sjøl.')}
+ else if(k=='o')await say('bonde',naF('lue')?'Lua va ved tjernet? Da e han hos huldra. Ring med kirkeklokkan. Klokker Paulsen har nøkkelen.':'Han gikk mot tjernet. Han syng alltid når han går. Det e det som bekymre mæ. Huldra like sang.');
+ else if(k=='b'){await say('bonde','Tre hoder og éin dårlig vane. Han vil ete den som trippe over brua.');await say('bonde','Men du kjenne eventyret? Bukkene Bruse. Trollet e redd for den største bukken. Og stor e det ikkje mange som e her i skogen, bortsett fra elgen.')}
+ else if(k=='s'){await say('bonde','Votten te Ola. Æ ser ikkje mønsteret lenger. Selbumønster, begge sider skal vær like. Klare du det?');naMini('strikk',261,'Mønsteret er likt på begge sider. Gunda klapper i hendene.',async()=>{naSet('gg');add('smor');sfx('get');await say('bonde','Nydelig! Risgrynet legg æ rett i gryta. Og her e smør te smørøyet. Det e det siste æ har, så ikkje søl.')})}}
+async function naGraut(){if(!(naF('gv')&&naF('gm')&&naF('gg')))return say('bonde','Æ treng '+[!naF('gv')&&'ved',!naF('gm')&&'melk',!naF('gg')&&'risgryn'].filter(Boolean).join(' og ')+' òg.');await say('N','Gunda fyrer i komfyren. Grauten putrer. Hele huset lukter jul, selv om det bare er november.');add('graut');sfx('get');await say('bonde','Værsågod. Smørøyet legg du på sjøl. Det e skikken.')}
+async function naNisse(){NI.show=14;if(!naF('graut1')){naSet('graut1');await say('nisse','Hysj! Æ e fjøsnissen her på garden. Æ passe dyra og huset.');await say('P','Har du sett en stein med tegn? Den tilhører Ola.');await say('nisse','Kanskje. Kanskje ikkje. Ingen har satt ut graut te mæ sia gammelbonden døde. Ingen graut, ingen stein.');await say('P','Graut. Selvfølgelig. Alt i dette landet handler om graut.');return}
+ const i=await naQ(['Hva slags graut vil du ha?','Hvorfor er du så sur?','Har du sett mannen i hvit dress?','Goodbye.']);
+ if(i==0)await say('nisse','Risgraut. Med smørøye. Uten smørøye e det bare varm lim.');else if(i==1)await say('nisse','Glem nissen, og nissen glemme dæ. Da knyte æ hestehalan sammen og gjømme lua te bonden. Det e reglan.');else if(i==2)await say('nisse','Han ville kjøpe steinen av mæ med ein sølvdaler. Nissa tar ikkje imot pæng. Bare graut.')}
+async function naFjos(){if(naF('gm')||has('melk'))return say('P','Dagros har gitt det hun har. Hun ser fornøyd ut. Det gjør ikke jeg, men det er en annen sak.');if(!naF('graut1'))return say('P','En kraftig rødkolle står og tygger i fjøset. Hun ser ikke ut som hun vil bli forstyrret.');
+ await say('P','Dagros snur seg vekk når jeg kommer med spannet. Jeg må lokke, sånn som Gunda gjør.');naMini('kulokk',262,'Dagros snur seg og rauter. Hun står stille mens melka fosser i spannet.',async()=>{add('melk');sfx('get');await say('P','Et spann med varm melk. Ku: 1, doktorgrad: 1. Uavgjort.')})}
+async function naHulder(){HU.show=16;if(!naF('lue'))return(async()=>{await say('hulder','You saw the tail, didn\'t you? Everyone looks at the tail. Nobody looks at the hair, an\' I spent all mornin\' on it.');await say('hulder','Gå pent i skogen, så går skogen pent med dæ.')})();
+ const i=await naQ(['Har du sett en gutt med rød lue?','Gi meg gutten!','Fin hale.','Goodbye.']);
+ if(i==0){naSet('hu1');await say('hulder','Ola? Han e inni berget. Han syng så pent, og han får all huldregraut han vil ha.');await say('hulder','Æ gir han ikkje tilbake. Ingen ska ta han fra mæ. Bortsett fra kirkeklokkan, da. Dem tåle æ ikkje.');await say('P','Kirkeklokker. Jeg vet hvor jeg skal.');await naRid('take')}
+ else if(i==1)await say('hulder','Ka sa du? Med den tonen? Æ har en rygg som e hul som ei gammel gran, men æ har ikkje hull i hodet.');else if(i==2)await say('hulder','Takk. Endelig nån som sir det rett ut.')}
+async function naKlokker(lue){if(naF('olafri'))return say('klokker','Gutten e heime, Gud skje lov. Æ ringte aldri så fort i heile mitt liv.');if(has('tarnn'))return say('klokker','Du har nøkkelen. Klokkan henge i tårnet. Ring med begge.');
+ await say('klokker','Æ e klokker Paulsen. Æ ringe te gudstjeneste, bryllup og begravelse. Og ikkje på ein tirsdag uten grunn.');
+ if(!lue&&!naF('lue'))return say('P','Han vil ha en god grunn. Det har jeg ikke ennå.');
+ const i=await naQ(['Ola er bergtatt av hulderen. Bare kirkeklokker hjelper.','Jeg er professor. Det er grunn nok.','Jeg vil bare høre hvordan de låter.']);
+ if(i==0){if(!naF('hu1')&&!lue)return say('klokker','Bergtatt? Det sir du. Har du snakka med ho, da? Uten bevis ringe æ ikkje.');await say('klokker','Lua te Ola, og huldra sjøl har sagt det? Da e det alvor. Det sa bestemor mi òg: klokkan hjelpe den som e bergtatt.');add('tarnn');sfx('get');await say('klokker','Her e nøkkelen te tårnet. Ring hardt. Æ har vondt i ryggen, ellers hadde æ gjort det sjøl.')}
+ else if(i==1)await say('klokker','Æ har kjent tre professora. Ingen av dem kunne ringe i takt.');else await say('klokker','Fint. Kom på søndag.')}
+async function naRing(){if(naF('olafri'))return say('P','Klokkene har gjort jobben sin.');if(!has('tarnn'))return say('P','Tårnet er låst.');
+ await say('N','Professoren klatrer opp i tårnet og drar i tauet. DONG. DONG. DONG. Lyden ruller over bygda, over tjernet og inn i skogen.');try{AC=AC||new AudioContext();const t0=AC.currentTime;for(let k=0;k<6;k++)inst('bell',k%2?55:59,t0+k*.9,1.6,.16,AC.destination)}catch(e){}NA_RING=3;shake=.5;
+ del('tarnn');if(has('lue'))del('lue');naSet('olafri');await say('ola','BESTEMOR! Æ hørte klokkan, og så va døra i berget åpen!');await say('bonde','OLA! Kor har du vore? Nei, ikkje sei det. Æ vil ikkje vite det.');await say('ola','Huldra va snill. Men grauten hennes smakte gran. Professor, du må se tegnan på steinen min! Æ fant han ved Saltstraumen, rett under fyret.');
+ await naThread('ola','Kirkeklokkene brøt makta til hulderen, og Ola er hjemme igjen. Han fant steinen rett under fyret ved Saltstraumen.')}
+async function naBru(){BT.show=18;if(!naF('bt1')){naSet('bt1');await say('brutroll','WHO\'S THAT TRIP-TRAPPING ON MY BRIDGE?');await say('P','Just a professor. I only want to cross.');await say('brutroll','That\'s what the billy goat said too. He butted us into the river. That was over a hundred years ago, an\' we\'re still wet.');await say('brutroll','Hode nummer to her. Ingen kjem over før vi har spist nån. Helst nån store.')}
+ const i=await naQ(['Vent på den største bukken. Han er mye feitere enn meg.','Hvor mange hoder har du egentlig?','Kan dere ei gåte?','Jeg går.']);
+ if(i==0){await say('brutroll','Den største bukken? Ka for ein bukk? Vi ser ingen bukk.');await say('brutroll','Hode nummer tre her: Om han kjem, så GJØMME vi oss. Vi huske ka som skjedde sist.');await say('P','Så jeg trenger noe stort med horn. Hmm.')}
+ else if(i==1)await say('brutroll','Tre. Det e to for mange te ein hatt og éin for lite te ein god idé.');else if(i==2)await naRid('kong')}
+// elgen kommer til brua: trollet tror det er den største bukken
+function naElgCheck(){if(!naOn()||naAi(S.ch)!=0||!naF('elgf')||naF('bru')||busy)return;if(P.x>3950)run(async()=>{BT.show=20;await say('brutroll','KEN E DET SOM TRAMPE PÅ MI BRU? Det e ... DET E DEN STØRSTE BUKKEN!');await say('brutroll','Han har horn som ei gran! Alle hoda ned! NED!');shake=.8;naSet('bru');NA_ELG=naLX()-60;await say('P','Plask. Tre hoder under vann på en gang. Elgen tygger rognekvister og aner ikke at den er en helt.');await naThread('bru','Elgen var «den største bukken». Trollet hoppet i elva, og veien til Saltstraumen er åpen.')})}
+{const _f2=R.norge.front;R.norge.front=function(){_f2.call(this);naElgCheck()}}
+async function naLars(ur){const done=naTd('graut')&&naTd('ola')&&naTd('bru');if(naF('bn0'))return say('lars','Vi kom oss over. Æ har rodd her i førti år, og æ e fortsatt imponert over mæ sjøl.');
+ if(!naF('lars1')){naSet('lars1');await say('lars','Saltstraumen. Ein av verdens sterkeste tidevannsstraumer. Fire gonga i døgnet snur han, og da står han stille ei lita stund.');await say('lars','Ror du over når han går, e du i Bodø før middag. Eller på Island.');await naRid('anker')}
+ if(!done)return say('lars',('Æ ror ikkje over med ein søring som ikkje har ein plan. '+(!has('stein2')?'Du har ikkje steinen engang. ':'')+(!naF('olafri')?'Og gutten som veit kor steinen va, e borte. ':'')).trim());
+ if(!naF('tid')){await say('lars','Sist straumen sto stille va klokka sju og ti i morres. Han snur omtrent kvar sjette time og tolv minutt.');if(!ur&&!has('lommeur'))return;const i=await naQ(['Neste gang er klokka 13.22.','Neste gang er klokka 12.00.','Neste gang er klokka 19.10.','Jeg vet ikke.']);if(i!=0)return say('lars',i==3?'Bruk lommeuret ditt, da. Sju og ti, pluss seks timer og tolv minutt.':'Feil. Da drukne vi begge, og æ har nettopp kjøpt ny hyre.');naSet('tid');await say('lars','Rett! Tjueto over ett. Då ror vi. Hold dæ fast, og ikkje se ned.')}
+ naMini('malstrom',263,'Båten glir inn ved fyret. Lars spytter i hendene og ser fornøyd ut.',async()=>{naSet('bn0');S.ch=Math.max(S.ch,29);P.x=8800;P.path=[];camSnap=1;await say('lars','Fyret, som bestilt. Hansine passe lyset. Eller ho prøve.');await naCard('Kapittel 29 fullført!','Dere krysset Saltstraumen i stillestrømmen og kom fram til fyret.','Fortsett: kapittel 30');S.ch=Math.max(S.ch,30);save()})}
+async function naFyr(stein){if(!naF('bn0'))return say('P','Fyret står på den andre siden av straumen. Jeg trenger skyss.');
+ if(!naF('fyrlys')){await say('fyrv','Æ e Hansine. Fyret e mørkt, for traneholderen må fylles med nøyaktig rett mål. For mye og det ose, for lite og det slokne.');await naRid('sol');naMini('tran',264,'Lampa får akkurat rett mål. Flammen står rolig og høy.',async()=>{naSet('fyrlys');await say('fyrv','Rett mål! No lyse ho igjen. Ka ska du med den steinen, forresten?')});return}
+ if(!stein&&!has('stein2'))return say('fyrv','Lyset brenne. Takk for hjelpa.');
+ await say('N','Professoren holder Olas stein foran lykta. Lyset slipper gjennom hakkene og tegner et mønster på snøen: øyer i en lang rekke, og ett lysende merke.');await say('ola','Det e Lofoten! Og merket e der Borg ligg. Bestefar sa at det lå ein høvding der i gamle dager.');await say('P','Steinen er et kart, og lyset er nøkkelen. Neste stopp: Lofoten. Og Krone har sikkert allerede bestilt billett.');
+ naSet('t_bn0b');await naCard('Kapittel 30 fullført!','Lyset fra fyret gjennom Olas stein viste et kart over Lofoten, med et merke over Borg. Ola blir med videre.','Reis til Lofoten: kapittel 31');S.ch=31;save();naStart(31)}
+async function naKrone(){naSet('kro1');await say('krone','Vance. For ein overraskelse. Ikkje.');await say('P','Krone. Hvit dress i snøen. Du ser ut som en is som har gått seg vill.');const i=await naQ(['What are you doing here, Krone?','Steinen tilhører Ola.','Fin hatt. Er den fra en konfirmasjon?']);
+ if(i==0)await say('krone','Det samme som dæ. Bare raskere og med bedre skredder.');else if(i==1)await say('krone','Alt tilhøre den som finne det først. Det e det første dem lærer dæ i Cambridge. Eller var det Oxford?');else await say('krone','HATTEN min e fra Paris! Du har ingen sans for kvalitet, Vance.');await say('krone','Vi ses. Eller rettere sagt: du ser ryggen min.');await say('P','Han gikk mot kaia. Jeg må være raskere enn ham denne gangen.')}
+// lite minispill: kulokk (hør tonene og syng dem tilbake). Mål og tips følger samme mønster som de andre minispillene.
+const NA_KL=['do','re','mi','fa','so','la'],NA_KLF=[523,587,659,698,784,880];
+function naTone(i,w){try{if(!mOn)return;AC=AC||new AudioContext();const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=w||'triangle';o.frequency.value=NA_KLF[i]*(w?.5:1);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(w?.09:.18,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.55)}catch(e){}}
+// melodispill: hør tonene og spill dem tilbake (kulokk i akt 1, nøkkens slått i akt 2)
+function naMel(key,n,ttl,sub,who,wave,goal){MINIS[key]={draw(){if(!PZ(key)){const r=SKR();const t=[];let p=r()*6|0;for(let i=0;i<n;i++){p=Math.max(0,Math.min(5,p+[-2,-1,1,2][r()*4|0]));t.push(p)}S.pz[key]={t,i:0,pl:0,pt:T}}const Z=S.pz[key];
+  TX(ttl,480,92,'#f2b544',18);TX(sub,480,118,'#e8d9a0',14);
+  Z.t.forEach((v,k)=>{const x=480-(Z.t.length-1)*30+k*60;RR(k<Z.i?'#3a7a3a':'#3a2a1a',x-24,140,48,40,8);TX(k<Z.i?NA_KL[v]:'?',x,168,'#fff',16)});
+  if(Z.pl){const k=Math.floor((T-Z.pt)/.6);if(k!==Z.lk&&k<Z.t.length){Z.lk=k;naTone(Z.t[k],wave)}if(k>=Z.t.length)Z.pl=0}
+  RR('#2a5a7a',420,200,120,46,10);TX('▶ Hør',480,230,'#fff',18);
+  NA_KL.forEach((nm,k)=>{const x=165+k*105,hl=Z.pl&&Z.t[Math.floor((T-Z.pt)/.6)]==k;RR(hl?'#f2b544':'#5a3a24',x,300,90,120,12);TX(nm,x+45,370,hl?'#000':'#fff',24)})},
+ click(x,y){const Z=S.pz[key];if(y>=200&&y<=246&&x>=420&&x<=540){Z.pl=1;Z.pt=T;Z.lk=-1;return}if(y<300||y>420)return;const k=Math.floor((x-165)/105);if(k<0||k>5||x-165-k*105>90)return;naTone(k,wave);if(Z.t[Z.i]==k){Z.i++;if(Z.i>=Z.t.length)pzWin()}else{Z.i=0;Z.pl=1;Z.pt=T+.4;Z.lk=-1;sfx('blip')}}};
+ if(typeof MG=='object')MG[key]=[goal,'Trykk ▶ og lytt. Tonene går fra do (lavest) til la (høyest).',(cx,cy)=>{TX('do re mi fa so la',cx,cy,'#e8d9a0',18);TX('MÅL: alle '+n+' tonene i rett rekkefølge',cx,cy+40,'#7f7',15)}];
+ if(typeof MH=='object')MH[key]=['Lytt én gang til, og tell hvor mange steg tonen går opp eller ned.','Begynner du feil, spilles tonene på nytt.',()=>{const Z=S.pz[key];return Z.i>=Z.t.length?'Correct!':'Neste tone er '+NA_KL[Z.t[Z.i]]+'.'}]}
+naMel('kulokk',5,'Kulokk: syng tonene tilbake til Dagros','Trykk ▶ for å høre Gundas nynning. Så trykker du tonene i samme rekkefølge.','bonde',0,'Syng kulokket tilbake til kua, tone for tone.');
+naMel('slatt',7,'Fossegrimens slått: spill etter ham','Trykk ▶ for å høre slåtten. Så spiller du tonene i samme rekkefølge.','grim','sawtooth','Spill slåtten etter fossegrimen, tone for tone.');
+
+// ----- Akt 2: Lofoten (kapittel 31–35, rommet R.lofoten) -----
+// Fakta: Stamsund på Vestvågøy er hurtigruteanløp. Hjellene står tomme om høsten (skreien henges fra februar–mars).
+// Borge kirke (1898, brant 1983) sto i 1934. Høvdinghuset på Borg ble funnet ved pløying i 1981 og var 83 m langt
+// (44 favner à 1,88 m). Gullgubber (små gullfolier) er funnet der. Fossegrimen (SNL: en form av nøkken) lærer bort fela
+// mot feit fenalår kastet i fossen en torsdagskveld; er kjøttet for magert, lærer han bare å stemme fela.
+for(const n of[32,33,34])if(CH[n])CH[n].t=NA_TT[n]='Fossegrimen, runene og Krone';
+Object.assign(ITEMS,{fele:['🎻','Edvards fele'],torrfisk:['🐟','Tørrfisk'],fenal:['🍖','Fenalår'],snore:['🧵','Fiskesnøre'],favnetau:['🪢','Favnetau'],gubbe:['✨','Gullgubbe']});
+Object.assign(ILOOK,{fele:'Ei gammel fele med rosemaling. Strengene henger slapt.',torrfisk:'Tørket torsk. Hard som en planke og like mager.',fenal:'Et feitt, saltet og tørket fårelår. Det lukter jul og sau.',snore:'Ei rull med fiskesnøre. Grått og tynt, og ser nesten ut som ei lunte.',favnetau:'Et loddetau med en knute for hver favn. Én favn er 1,88 meter, omtrent så langt en mann rekker med begge armene.',gubbe:'En gullgubbe, tynn som et blad. To skikkelser, og over dem en bue av lys.'});
+Object.assign(NPC,{edvard:{name:'Gamle Edvard',col:'#d0e0f0'},johan:{name:'Handelsmann Johan',col:'#f0e0b0'},grim:{name:'Fossegrimen',col:'#a0f0e0'}});
+Object.assign(VOX,{edvard:[.8,.92],johan:[1,1],grim:[1.1,.9]});
+Object.assign(NA_WI,{fele:'Jeg spiller litt for %. Det låter som en katt i en vaskebalje.',torrfisk:'Tørrfisken er til fossen. Ikke til %.',fenal:'Fenalåret er for godt til %.',snore:'Snøret er til noe lurere enn %.',favnetau:'Jeg måler %. Det er ikke det jeg skal måle.',gubbe:'Gullgubben er for verdifull til %.'});
+const LOW=2600,NA_EDV={skin:'#e0b898',coat:'#2a3a5a',leg:'#2a2a34',hair:'#d8d8d8',hat:br=>{nPg('#1e2a40',[[-2.8,-24.8+br],[2.8,-24.8+br],[2.4,-27+br],[-2.4,-27+br]])},ex:br=>{Rr('#e8e8e8',-1.6,-19+br,3.2,3)}},
+ NA_JOH={skin:'#f0caa8',coat:'#e8e2d0',leg:'#3a3030',belt:'#6a4a2a',hair:'#5a3a2a'};
+let NA_LUNT=0;
+// Lofotveggen: få, store og bratte tinder med kammer og skar (ikke sagtenner). pk=[[x,høyde,bredde],...]
+const LPK1=[[-200,120,260],[150,138,200],[520,112,240],[900,146,210],[1300,124,250],[1700,150,220],[2100,118,240],[2500,140,230],[2900,120,240]],LPK2=[[0,70,200],[380,86,170],[760,64,190],[1150,92,160],[1560,72,200],[1950,88,170],[2350,66,190],[2750,80,180]];
+function lPkY(x,pk,base){let y=0;for(const [px,h,w] of pk){const d=Math.abs(x-px)/w;if(d<1){const v=h*Math.pow(1-d,1.25)*(1+.18*Math.sin(x*.09+px)+.08*Math.sin(x*.31+px));if(v>y)y=v}}return base-y-(rnoise(x*.06)-.5)*5}
+function lPeaks(base,pk,c,f){const[a,b]=RV,o=a*(1-f);colFill(c,a-2,b+2,x=>lPkY(x-o,pk,base),212)}
+function lSnow(base,pk,f){const[a,b]=RV,o=a*(1-f);for(let x=a-2|0;x<b+2;x+=1){const wx=x-o,y=lPkY(wx,pk,base),sl=Math.abs(lPkY(wx+2,pk,base)-y);if(y<base-30){const n=hsh(Math.floor(wx/3)*.37);if(sl<2.6||n>.55)Rr(sl<1.4?'#e4ebf1':'#c0cad4',x,y,1,1+(sl<2.2?(base-y)*.32*n:3))}else if(hsh(Math.floor(wx/5)*.71)>.8)Rr('#dfe7ee',x,y,1,3)}}
+function lRorbu(x,c){if(!vis(x-6,64))return;const s=skyNow();for(let i=0;i<5;i++)Rr('#3a2a1e',x+2+i*12,218,2,22);Rr(c,x,186,58,32);for(let i=2;i<58;i+=3)Rr('rgba(0,0,0,.16)',x+i,186,1,32);Rr('#f2f2ea',x-1,186,1,32);Rr('#f2f2ea',x+58,186,1,32);
+ PG('#2a2a2e',[[x-4,187],[x+29,172],[x+62,187]]);PG('#eef4fa',[[x-4,187],[x+29,172],[x+33,174],[x+2,187]]);Rr('#f2f2ea',x+8,196,8,8);Rr(s.night>.2?'#ffd890':'#4a5a6a',x+9,197,6,6);Rr('#4a2a1e',x+34,198,10,20);Rr('#5a4030',x-6,216,70,3)}
+function lHjell(x){if(!vis(x-4,80))return;[0,36,72].forEach(o=>{Rr('#4a3020',x+o,150,3,64);Rr('#4a3020',x+o-8,214,3,2)});Rr('#3a2414',x-2,152,78,3);Rr('#3a2414',x-2,176,78,3);for(let i=0;i<10;i++)Rr('#eef4fa',x+i*8,150,5,1)}
+function lHandel(x){if(!vis(x-6,90))return;const s=skyNow();Rr('#ece6d4',x,170,80,44);for(let i=2;i<80;i+=3)Rr('rgba(0,0,0,.1)',x+i,170,1,44);PG('#3a2a2a',[[x-5,171],[x+40,152],[x+85,171]]);PG('#eef4fa',[[x-5,171],[x+40,152],[x+46,155],[x+4,171]]);
+ Rr('#2a4a3a',x+18,174,44,9);TX2('LANDHANDEL',x+40,181);Rr('#5a3a24',x+34,192,12,22);[[8,188],[60,188]].forEach(([dx,dy])=>{Rr('#f2f2ea',x+dx,dy,12,12);Rr(s.night>.2?'#ffe0a0':'#5a6a7a',x+dx+1,dy+1,10,10)})}
+function TX2(t,x,y){X.font='bold 5px monospace';X.textAlign='center';X.fillStyle='#f2e8c0';X.fillText(t,x,y);X.textAlign='left'}
+function lFoss(x){if(!vis(x-90,190))return;PG('#40464f',[[x-90,214],[x-80,170],[x-62,150],[x-50,118],[x-30,104],[x-10,98],[x+4,100],[x+22,96],[x+44,112],[x+60,136],[x+78,168],[x+92,214]]);
+ PG('#353a42',[[x+14,214],[x+18,140],[x+26,104],[x+44,112],[x+60,136],[x+78,168],[x+92,214]]);[[x-62,150,14],[x-40,126,12],[x+30,118,10],[x+56,150,12],[x-74,176,16]].forEach(([sx,sy,w])=>{Rr('#e6edf3',sx,sy,w,2);Rr('#c8d2dc',sx+2,sy+2,w-4,1)});
+ for(const ix of[x-6,x+20])for(let y=104;y<200;y+=2)Rr(hsh(y*.3+ix)>.5?'#d6e8f2':'#b8d0de',ix+Math.sin(y*.2)*1,y,2,2);
+ for(let i=0;i<4;i++){const xx=x+4+i*2.2;for(let y=100;y<204;y+=5){const o=((y+T*70+i*17)%10);Rr(i%2?'#cfe4f0':'#f4fbff',xx,y+o*.5,1.2,3)}}
+ for(let i=0;i<9;i++){const a=T*1.6+i*.7;X.globalAlpha=.25+.1*Math.sin(a);fE('#f0f8ff',x+8+Math.sin(a)*10,204+Math.cos(a*1.3)*2,5+i%3,2);X.globalAlpha=1}fE('#1c2a34',x+8,211,22,4)}
+function lHaug(x){if(!vis(x-160,320))return;PG('#c4d0db',[[x-160,214],[x-110,200],[x-40,192],[x+50,192],[x+120,200],[x+170,214]]);PG('#dbe4ec',[[x-150,212],[x-100,199],[x-40,193],[x+40,193],[x+80,197],[x-20,200],[x-90,206]]);
+ for(let i=0;i<22;i++){const gx=x-130+i*12+(i*7)%5;Rr('#8a7a5a',gx,203-(i%3)-((gx>x-60&&gx<x+60)?7:0),1,3);Rr('#6a5a3e',gx+2,204-(i%2)-((gx>x-60&&gx<x+60)?7:0),1,2)}
+ if(naF('bn1')){Rr('#2a2a30',x-12,180,24,3);Rr('#140c08',x-9,183,18,24);X.globalAlpha=.5+.2*Math.sin(T*2);fE('#ffd060',x,198,8,10);X.globalAlpha=1;PG('#5a5a62',[[x+12,207],[x+14,184],[x+30,186],[x+30,207]])}
+ else{PG('#2a2a30',[[x-12,207],[x-11,181],[x+11,180],[x+12,207]]);PG('#76767e',[[x-10,206],[x-9,183],[x+9,182],[x+10,206]]);Rr('#9a9aa2',x-8,184,16,2);for(let i=0;i<3;i++)Rr('#5a5a62',x-6+i*5,190+i*4,3,1)}
+ if(naF('favn')&&!naF('bn1')){X.globalAlpha=.4+.3*Math.sin(T*3);fE('#ffe680',x,210,16,3);X.globalAlpha=1}}
+function lStein(x){if(!vis(x-10,20))return;PG('#6a6a74',[[x-7,214],[x-6,184],[x,178],[x+6,184],[x+7,214]]);Rr('#eef4fa',x-5,180,10,2);for(let i=0;i<4;i++)Rr('#3a3a44',x-3,188+i*5,6,1)}
+function lGubbe(){}
+function lDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1);
+ lPeaks(186,LPK1,'#55606e',.1);lSnow(186,LPK1,.1);lPeaks(200,LPK2,'#3c4450',.22);lSnow(200,LPK2,.22);
+ rWaves(196,214,RV[0],620,'hav');Rr('#e6edf3',620,200,LOW,14);
+ for(let x=RV[0]-RV[0]%41;x<RV[1];x+=41)if(x>620)Rr('#cdd8e2',x,206+(x*3%5),14,1);
+ // kai og rorbuer
+ Rr('#4a3424',0,214,140,4);for(let i=0;i<7;i++)Rr('#3a2a1e',4+i*20,214,3,14);
+ const bob=Math.sin(T*1.1)*1;PG('#2a3a4a',[[30,206+bob],[110,206+bob],[100,214+bob],[38,214+bob]]);Rr('#e8e8e0',40,198+bob,40,8);Rr('#c02a2a',56,190+bob,6,8);
+ lRorbu(150,'#a82a20');lRorbu(300,'#b8402a');lRorbu(450,'#a82a20');lHjell(520);lHandel(640);
+ Rr('#d8e2ea',0,214,LOW,30);for(let x=RV[0]-RV[0]%29;x<RV[1];x+=29)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,230,RV[1]-RV[0]+4,3);
+ lFoss(1150);nKirke(1480,214);for(let i=0;i<12;i++)Rr('#5a4a3a',1440+i*14,206,2,8);lStein(1620);lHaug(2150);
+ Rr('#e8b848',2440,182,60,32);PG('#3a2a2a',[[2436,183],[2470,166],[2504,183]]);PG('#eef4fa',[[2436,183],[2470,166],[2475,169],[2442,183]]);
+ for(const x of[860,940,1010,1300,1360,1760,1840,2300,2560])gS(x,214,2.2,()=>sBirch(x,214,40+(x%5)*3,x%7));
+ soar(900,70,50,1.2,'#3a2a1e','#e8e8e8');
+ const lx=1150;if(naF('tors')&&!naTd('slatt'))dPer(lx+40,236,-1,{skin:'#d8e4e0',coat:'#4a6a5a',leg:'#4a6a5a',hair:'#1a2a2a',robe:1,ex:br=>{X.strokeStyle='#8a5a2a';X.lineWidth=1.4;X.beginPath();X.moveTo(-3,-17+br);X.lineTo(4,-21+br);X.stroke();X.strokeStyle='#f0e0c0';X.lineWidth=.4;X.beginPath();X.moveTo(-5,-23+br+Math.sin(T*8));X.lineTo(5,-16+br);X.stroke()}});
+ dPer(230,238,-1,NA_EDV);dPer(720,238,-1,NA_JOH);if(!naF('bn1'))dPer(380,238,1,NA_KRO);
+ {const m=naMark();if(m!=null)gMark(m)}
+ if(!naF('olaS')||naF('lunte'))dPer(Math.max(60,Math.min(LOW-40,P.x/2-34)),240,1,NA_OLA,0,0);else dPer(352,232,1,NA_OLA,0,0)}
+mkReg('lofoten',{W:LOW,a:900,place:'Lofoten',trw:'snow',clim:[.3,.8,.2],sites:[],night:.5,intro:[],out:'Ut',outLook:'',snow:1,wx:()=>.15+.3*rnoise(T*.01+3),
+ bg(){rsky()},draw:lDraw,front(){for(let x=RV[0]-RV[0]%37;x<RV[1];x+=37)Rr('#c8d4de',x,262+(x*5%7),12,2)},npcs:[],cr:[]});
+R.lofoten.polar=1;R.lofoten.npcs=()=>({edvard:[460,440],johan:[1440,440],krone:[760,440],ola:[P.x-68,450],grim:[2380,440]});
+R.lofoten.hs=function(){const A=[],f=naF;
+ A.push({id:'edvard',name:'Gamle Edvard',r:[420,330,80,140],at:[400,482],look:()=>say('P','En gammel fisker med hvitt skjegg. Han bøter garn utenfor rorbua si, selv i mørketida.'),talk:naEdvard,use:naUse('Edvard')});
+ A.push({id:'rorbu',name:'Edvards rorbu',r:[300,350,120,90],at:[360,482],look:()=>say('P','Ei rød rorbu på påler over sjøen. Om vinteren bor fiskerne her under Lofotfisket. Nå står de fleste tomme.'),go:naRorbu,use:naUse('rorbua')});
+ A.push({id:'johan',name:'Handelsmann Johan',r:[1400,330,80,140],at:[1380,482],look:()=>say('P','Handelsmannen i forkle. Landhandelen selger alt fra fiskesnøre til kaffe og fenalår.'),talk:naJohan,use:naUse('Johan')});
+ if(!f('bn1'))A.push({id:'krone',name:'Dr. Viktor Krone',r:[720,330,80,140],at:[700,482],look:()=>say('P','Krone, i hvit dress utenfor rorbua han har leid. Han har en trekasse med rød skrift. Det står «FORSIKTIG».'),talk:naKrone2,use:naUse('Krone',i=>i=='snore'&&(()=>say('P','Gi Krone snøret? Nei. Snøret skal brukes mot ham, ikke til ham.')))});
+ A.push({id:'ola',name:'Ola',r:[P.x-90,360,50,110],at:null,look:()=>say('P','Ola. Liten, rask og umulig å holde styr på. Perfekt for en arkeolog.'),talk:()=>say('ola',naHint2()?'Professor, kanskje vi skal: '+naHint2().charAt(0).toLowerCase()+naHint2().slice(1):'Æ e klar!'),use:naUse('Ola',i=>i=='snore'&&(async()=>{if(!f('kro2'))return say('ola','Snøre? Ska vi fiske?');naSet('olaS');await say('ola','Æ skjønne! Æ snik mæ inn i rorbua hans og bytte lunta med snøret. Men du må holde han opptatt.');await say('P','Avtale. Jeg snakker med Krone. Det er det eneste han liker bedre enn seg selv.')}))});
+ A.push({id:'foss',name:'Fossen',r:[2200,200,160,250],at:[2240,482],look:()=>say('P',f('tors')?'Fossen bruser i mørket. Og på en stein ved kulpen sitter en ung mann og spiller fele.':'En foss som stuper ned fra fjellet. Isen henger i kanten, men midt i fossen går vannet hele vinteren.'),go:naFoss,talk:naFoss,use:i=>()=>naFoss(i)});
+ A.push({id:'kirke',name:'Borge kirke',r:[2950,330,110,140],at:[3000,482],look:()=>say('P','Borge kirke, en hvit trekirke fra 1898. Kirkegarden ligger på åsen, med utsikt over hele Borg.'),go:()=>say('P','Kirka er låst. Men utenfor gjerdet står en gammel stein.')});
+ A.push({id:'stein',name:'Gammel bautastein',r:[3220,350,40,90],at:[3200,482],look:()=>say('P',f('run')?'Runene sier FAVN, og så fire og fire hakk. 44 favner.':'En bautastein med runer, nesten skjult av rim. Noen har ristet tegn her for over tusen år siden.'),go:naStein,use:i=>()=>naStein(i)});
+ A.push({id:'haug',name:f('bn1')?'Åpning i haugen':'Haugen på åsen',r:[4180,350,240,90],at:[4300,482],look:()=>say('P',f('bn1')?'En åpning i haugen. Det lyser gull der inne.':f('favn')?'Her slutter de 44 favnene. Midt i haugen står en flat stein, som en dør uten håndtak.':'En lang haug på åsen. Bønder har pløyd rundt den i hundrevis av år.'),go:naHaug,use:i=>()=>naHaug(i)});
+ return A};
+async function naRorbu(){if(!naF('fos1'))return say('P','Edvard har lånt meg en køye i rorbua. Det lukter tran og ull. Jeg sover når jeg har noe å vente på.');if(naF('tors'))return say('P','Det er torsdag kveld nå. Fossegrimen venter.');
+ const i=await naQ(['Sov til torsdag kveld.','Ikke ennå.']);if(i)return;await say('N','Professoren sover i køya. Han våkner, spiser tørrfisk med Edvard, og sover igjen. Så er det torsdag kveld.');naSet('tors');save();await say('P','Torsdag kveld. Nå spiller fossegrimen, om Edvard har rett.')}
+async function naEdvard(){if(!naF('edv1')){naSet('edv1');await say('edvard','Du e professoren? Æ heite Edvard. Æ har fiska her i seksti år. No bøte æ garn og passe på rorbuan.');await say('edvard','Den kvite mannen med kassa leide rorbua ved sia av mi. Han spør etter Borg. Alle spør etter Borg i år.')}
+ const o=[['Har du ei fele?','f'],['Hva vet du om fossen?','s'],...(naF('run')&&!has('favnetau')&&!naF('favn')?[['Har du noe å måle favner med?','m']]:[]),['Hva vet du om Borg?','b'],['Goodbye.','x']];const k=o[await naQ(o.map(a=>a[0]))][1];
+ if(k=='f'){if(has('fele')||naF('slatt'))return say('edvard','Du har ho jo. Ta godt vare på ho.');add('fele');sfx('get');await say('edvard','Ho henge på veggen. Kona mi spilte på ho. Ho e ustemt sia ho døde, for æ har tommelfingra i stedet for øre.');await say('edvard','Lån ho. Ei fele som ingen spille på, blir trist.')}
+ else if(k=='s'){naSet('fos1');await say('edvard','Der bor fossegrimen. Han spille så fjellan gråt. Han lære bort fela, men det koste.');await say('edvard','Torsdagskveld kaste du kjøtt i fossen. Feitt kjøtt. E kjøttet for magert, lære han dæ bare å stemme.');await say('P','Torsdag. Og i dag er det tirsdag. Jeg får sove i rorbua til da.')}
+ else if(k=='m'){add('favnetau');sfx('get');await say('edvard','Loddetauet mitt. Ein knute for kvar favn. Med det har æ målt djupet i Vestfjorden i seksti år.');await say('P','En favn er 1,88 meter. Da kan jeg måle 44 favner fra steinen.')}
+ else if(k=='b')await say('edvard','Borg? Ein gard på åsen ved kirka. Gamlingan sa at der budde ein konge i gamle dager. Æ tru det var ein høvding med stor båt og dårlig hukommelse.')}
+async function naJohan(){if(!naF('joh1')){naSet('joh1');await say('johan','Velkommen te landhandelen! Kaffe, snøre, tran, og fenalår te jul. Ka ska det vær?')}
+ const o=[['Har du tørrfisk?','t'],['Hva koster fenalåret?','f'],['Har du fiskesnøre?','s'],['Goodbye.','x']];const k=o[await naQ(o.map(a=>a[0]))][1];
+ if(k=='t'){if(has('torrfisk'))return say('johan','Du har jo. Ein tørrfisk holde lenge. I ti år, om du ikkje e sulten.');add('torrfisk');sfx('get');await say('johan','Tørrfisk har vi nok av. Ta ein. Han e mager som ein prest i fastetida.')}
+ else if(k=='s'){if(has('snore')||naF('lunte'))return say('johan','Æ har gitt dæ snøre. Skal du fiske hele Lofoten, eller?');add('snore');sfx('get');await say('johan','Her. Grått snøre, tjue favner. Det ser ut som ei lunte, men det brenn ikkje. Det e det som e poenget med fiskesnøre.')}
+ else if(k=='f'){if(has('fenal')||naF('slatt'))return say('johan','Du har fått det siste fenalåret. Resten av bygda må ete tørrfisk te jul.');
+  await say('johan','To kroner. Men du e professor, og professora kan språk? Æ har fått brev frå England, og æ forstår ikkje et ord.');
+  await say('N','Brevet: «Dear Sir, we wish to buy two hundred kilos of stockfish in March, at the same price as last year.»');
+  const i=await naQ(['De vil kjøpe 200 kilo tørrfisk i mars, til samme pris som i fjor.','De vil selge deg 200 kilo fisk i mai.','De klager på lukta av tørrfisken.']);
+  if(i!=0)return say('johan',i==1?'Selge MÆ fisk? I Lofoten? Det høres feil ut, professor.':'Klage på lukta? Det e jo lukta som e det fine. Æ tru du las feil.');
+  add('fenal');sfx('get');await say('johan','Tohundre kilo til samme pris! Da blir det god jul. Her, ta fenalåret. Det feiteste æ har.')}}
+async function naFoss(i){const f=naF;if(i&&!/^(torrfisk|fenal|fele)$/.test(i))return say('P',naWrong('fossen',i));
+ if(!f('tors'))return say('P',f('fos1')?'Fossen bruser. Ingen spiller. Fossegrimen kommer bare torsdagskvelder, sa Edvard.':'En vakker foss. Gamle Edvard vet sikkert hvem som bor her.');
+ if(f('slatt'))return say('grim','Spill slåtten min te dem som treng han. Han opne meir enn hjerta.');
+ if(!has('fele'))return say('grim','Du har ingen fele. Æ lære ingen å spille på luft.');
+ if(!i||i=='fele')return say('grim','Kom med kjøtt, så lære æ dæ. Kast det i fossen, mot nord. Sånn e det, og sånn har det alltid vore.');
+ if(i=='torrfisk'){del('torrfisk');await say('N','Professoren kaster tørrfisken i fossen. Den fyker nedover som en planke.');await say('grim','Tørrfisk? Han e magrere enn ein vinterrev. For det lære æ dæ bare å stemme fela.');
+  naMini('fele',311,'Fela er stemt. Hver streng klinger rent.',async()=>{naSet('fs');await say('grim','No e fela stemt. Vil du lære slåtten, må du ha feitere kjøtt.');await naRid('bolge')});return}
+ if(i=='fenal'){del('fenal');await say('N','Professoren kaster fenalåret i fossen. Det forsvinner i skummet, og fossegrimen smiler.');await say('grim','Feitt fenalår! No ska du få lære. Hør godt etter.');
+  const learn=()=>naMini('slatt',312,'Slåtten sitter. Fela synger, og fossen synger med.',async()=>{naSet('slatt');await say('grim','Den slåtten spilte æ for haugfolket på åsen. Dem opne døra for den som kan han.');await naRid('bolge');await naThread('slatt','Fossegrimen fikk fenalåret og lærte professoren slåtten som haugfolket åpner døra for.')});
+  if(!f('fs'))naMini('fele',311,'Fela er stemt. Hver streng klinger rent.',async()=>{naSet('fs');await say('grim','Først stemme vi. Så spille vi.');learn()});else learn()}}
+async function naStein(i){if(i&&i!='favnetau')return say('P',naWrong('steinen',i));
+ if(i=='favnetau'){if(!naF('run'))return say('P','Først må jeg lese runene. Ellers vet jeg ikke hva jeg skal måle.');if(naF('favn'))return say('P','Jeg har målt. Det slutter midt i haugen på åsen.');
+  await say('N','Ola holder enden ved steinen. Professoren går mot åsen og teller knuter. Én favn, to favner ... førtifire favner.');await say('P','82,7 meter. Og der, nøyaktig der, ligger en flat stein midt i haugen.');naSet('favn');del('favnetau');
+  await say('ola','Et hus som e 83 meter langt? Det e lengre enn kirka, fjøset og hele landhandelen til sammen!');await naThread('favn','Runene sa 44 favner. Med Edvards favnetau målte dere 83 meter fra steinen til en dør i haugen.');return}
+ if(naF('run'))return say('P','FAVN, og fire og fire hakk. Jeg trenger noe å måle med.');
+ S.pz=S.pz||{};const b=['F','A','V','N','O','R','S','T'];naMini('runer',313,'Runene sier FAVN. Og under står fire og fire hakk: 44 favner.',async()=>{naSet('run');await say('P','44 favner fra steinen. Mot åsen. Gamle Edvard bruker vel favner til å måle havdjupet.')});S.pz.runer={w:'FAVN',i:0,b:b.sort(()=>Math.random()-.5)}}
+async function naKrone2(){if(naF('lunte'))return say('krone','Gå bort, Vance. Æ venter på morgenlyset. Det kommer ikkje, men æ venter likevel.');
+ if(!naF('kro2')){naSet('kro2');await say('krone','Vance! Du kom med båten, æ kom med flyet. Sånn e det mellom oss.');await say('P','Hva er det i kassa, Krone?');await say('krone','Dynamitt. Arkeologi med fart. Æ sprenge haugen på Borg i morra, og så tar æ det som ligg der.');await say('P','Du ødelegger tusen års historie!');await say('krone','Historie e det som blir skrevet av den som kommer først. Og lunta e allerede klar.');return}
+ if(!naF('olaS'))return say('krone','Æ har ikkje tid. Æ telle fyrstikker.');
+ const i=await naQ(['Fortell om da du fant solskiven i Karibia.','Kassa di er åpen.','Du har noe på dressen.']);
+ if(i==1)return say('krone','Nei, den e ikkje det. Fint forsøk, Vance.');if(i==2)return say('krone','Ingenting e på denne dressen. Den e for dyr te å bli skitten.');
+ await say('krone','Karibia! Ja, la mæ fortelle. Æ seilte inn i tåka med kartet i ei hand og ein kokosnøtt i den andre ...');await say('N','Mens Krone snakker, smyger Ola inn i rorbua bak ham. Et lite klikk. Et lite rasl. Ola smyger ut igjen og blunker.');
+ await say('krone','... og så sa æ: Den som kommer først, maler først! Ha! Var det ikkje ei god historie?');await say('P','Den beste jeg har hørt i dag.');naSet('lunte');del('snore');
+ await say('ola','Lunta ligg i lomma mi. I kassa ligg det no tjue favner med fiskesnøre.');await naThread('krone','Mens Krone skrøt av Karibia, byttet Ola ut lunta med fiskesnøre.')}
+async function naHaug(i){const done=naTd('slatt')&&naTd('favn')&&naTd('krone');
+ if(naF('bn1'))return naHall();
+ if(!naF('favn'))return say('P',i?naWrong('haugen',i):'En lang haug. Bautasteinen ved kirka har kanskje noe å si om den.');
+ if(!done)return say('P','Steinen i haugen sitter fast. '+(!naTd('slatt')?'Gamle sagn sier at haugfolket åpner for musikk. ':'')+(!naTd('krone')?'Og Krone vil sprenge den før jeg rekker det. ':''));
+ if(i&&i!='fele')return say('P',naWrong('haugen',i));
+ if(!i)return say('P','En dør uten håndtak. Haugfolket åpner for musikk, sa fossegrimen. Jeg har fela.');
+ await say('N','Professoren setter fela under haka og spiller fossegrimens slått. Tonene ruller over åsen. Steinen i haugen glir til side.');try{AC=AC||new AudioContext();const t0=AC.currentTime;[2,4,5,4,2,1,0].forEach((k,j)=>inst('bell',62+k,t0+j*.35,.8,.08,AC.destination))}catch(e){}shake=.4;
+ naSet('bn1');S.ch=Math.max(S.ch,34);save();await say('ola','Den opna sæ! Professor, det lyse gull der inne!');await naCard('Kapittel 34 fullført!','Fossegrimens slått åpnet haugen på Borg, akkurat der de 44 favnene sluttet.','Fortsett: kapittel 35');S.ch=Math.max(S.ch,35);save();ui()}
+async function naHall(){await say('N','Inne i haugen: et langt rom med stolper av tjærebrent tre. På et høysete ligger gullringer, sølvskåler og et sverd. Og på en stein, helt alene, en bitte liten gullgubbe.');
+ const i=await naQ(['Ta alt gullet.','Ta bare gullgubben.','Gå ut igjen.']);
+ if(i==2)return say('P','Jeg kommer tilbake når jeg vet hva jeg vil.');
+ if(i==0){shake=.5;await say('N','En dyp stemme ruller gjennom haugen: «DEN SOM TAR ALT, FÅR INGENTING.» Steinen begynner å gli igjen.');return say('P','Ut, Ola! Ut! ... Puh. Haugbonden liker ikke grådige arkeologer. Jeg prøver igjen, med bedre manerer.')}
+ add('gubbe');sfx('get');await say('P','Bare gullgubben. Resten tilhører høvdingen. Og museet, en dag.');
+ await say('krone','VANCE! Æ har tent lunta! Tre, to, en ...');await say('N','Snøret brenner ikke. Det blir bare litt vått i snøen. Krone ser på det. Så ser han på Ola, som vinker med den ekte lunta.');
+ await say('krone','Dette e ikkje over, Vance! Æ ser dæ i nord!');await say('P','Han sa «i nord». Han vet noe. Se på gullgubben, Ola. To skikkelser, og over dem en bue av lys.');await say('ola','Nordlyset! Bestefar sa at nordlyset bor over Tromsø.');
+ naSet('t_bn1b');await naCard('Kapittel 35 fullført!','Dere fant høvdinghuset på Borg og tok bare gullgubben. Den viser en bue av lys: nordlyset. Krone flyktet nordover.','Reis til Tromsø: kapittel 36');S.ch=36;save();naStart(36)}
+function naHint2(){const f=naF;if(f('bn1'))return'Gå inn i haugen på åsen.';
+ if(naTd('slatt')&&naTd('favn')&&naTd('krone'))return'Spill fossegrimens slått på fela ved døra i haugen.';
+ const o=[];if(!naTd('slatt'))o.push(!has('fele')?'Gamle Edvard ved rorbuene har kanskje ei fele.':!f('fos1')?'Spør Edvard om fossen.':!f('tors')?'Fossegrimen spiller bare torsdagskvelder. Sov i Edvards rorbu til torsdag.':!has('fenal')&&!has('torrfisk')&&!f('fs')?'Fossegrimen vil ha kjøtt. Handelsmann Johan har både tørrfisk og fenalår.':has('fenal')?'Kast fenalåret i fossen.':has('torrfisk')?'Kast kjøtt i fossen. Tørrfisken er mager, men det er en start.':'Fossegrimen vil ha feitere kjøtt. Johan har et fenalår, hvis du kan hjelpe ham.');
+ if(!naTd('favn'))o.push(!f('run')?'Les runene på bautasteinen ved Borge kirke.':!has('favnetau')?'44 favner. Edvard har noe å måle favner med.':'Bruk favnetauet på bautasteinen.');
+ if(!naTd('krone'))o.push(!f('kro2')?'Snakk med Krone ved rorbua hans.':!has('snore')&&!f('olaS')?'Krones lunte må byttes ut. Johan har fiskesnøre som ser ut som ei lunte.':!f('olaS')?'Gi snøret til Ola. Han er liten nok til å snike seg inn.':'Hold Krone opptatt. Han elsker å snakke om seg selv.');
+ return o[(S.f.na_hi=(S.f.na_hi||0)+1)%o.length]}
+function naNotes(ai){if(ai!=1)return[];return[(naTd('slatt')?'✓':'○')+' Fossegrimens slått (Edvards fele, kjøtt en torsdagskveld)',(naTd('favn')?'✓':'○')+' Runene ved Borge kirke (44 favner)',(naTd('krone')?'✓':'○')+' Krones dynamitt (bytt lunta)',(naF('bn1')?'✓':'○')+' Haugen på Borg']}
+{const _m=naMark;naMark=function(){if(naOn()&&naAi(S.ch)==1){if(naF('bn1'))return null;return naTd('slatt')&&naTd('favn')&&naTd('krone')?2150:null}return _m()}}
+
+// ----- Akt 3: Troms, Finnmark og Svalbard (kapittel 36–40, rommet R.finnmark) -----
+// Fakta: Nordlysobservatoriet i Tromsø åpnet i 1928. Kristian Birkeland laget terrellaen (magnetisk kule i vakuum) og viste at
+// nordlyset lager ringer rundt de magnetiske polene. Reindriftssamer flytter til vinterbeite på Finnmarksvidda, og reinen graver
+// i snøen etter lav. Fruholmen fyr (1866) er Norges nordligste fyr. Troll sprekker når lyset treffer dem (Alvíssmál: dvergen
+// Alvis ble holdt med gåter til sola sto opp). I mørketida kommer ikke sola, så lyset må komme fra et fyr.
+// Gåtene i duellen er de figurene har lært professoren (Heidreks gåter og Christies samling); siste spørsmål er Odins fra Heidreks gåter.
+Object.assign(ITEMS,{trollst:['🪨','Trollstein'],tegn2:['🔆','Stein med gullgubbe'],lysn:['🗝️','Lysnøkkelen']});
+Object.assign(ILOOK,{trollst:'En bit av trollet, med et tegn risset inn: en dør i et fjell langt mot nord.',tegn2:'Gullgubben passer i hakket på Olas stein. Mangler bare én bit.',lysn:'Tre biter som passer sammen: Olas stein, gullgubben og trollsteinen. De gløder svakt.'});
+RECIPES['gubbe+stein2']=['tegn2','Gullgubben klikker på plass i hakket på Olas stein!'];RECIPES['tegn2+trollst']=['lysn','Trollsteinen passer også! Tre biter blir én. Den gløder som nordlyset.'];
+Object.assign(NPC,{solveig:{name:'Observator Solveig',col:'#e0c8ff'},ntroll:{name:'Nordkapptrollet',col:'#a0b090'}});Object.assign(VOX,{solveig:[1.1,1.05],ntroll:[.6,.75]});
+Object.assign(NA_WI,{trollst:'Trollsteinen hører ikke hjemme på %.',tegn2:'Den skal settes sammen med noe, ikke brukes på %.',lysn:'Lysnøkkelen er til en dør. % er ingen dør.'});
+NA_GIVE.nordlys=()=>{naSet('ring');naSet('tel')};NA_GIVE.duell=()=>{naSet('stein');if(!has('trollst')&&!has('lysn'))add('trollst')};
+const FW=3600,NA_ANT={skin:'#e0b090',coat:'#2a4aa0',leg:'#3a3a4a',hair:'#3a2a1a',hat:br=>{Rr('#2a4aa0',-3,-27.6+br,6,3);Rr('#c02a2a',-3,-25+br,6,1);Rr('#e8c040',-3,-24.2+br,6,.6)},ex:br=>{Rr('#c02a2a',-3.6,-12+br,7.2,1.2);Rr('#e8c040',-3.6,-10.8+br,7.2,.6)}},
+ NA_SOL={skin:'#f0caa8',coat:'#5a4a6a',leg:'#2a2a34',robe:1,hair:'#c89a50'};
+let NA_STONE=0,NA_BEAM=0;
+// soner: 0 Tromsø, 1 vidda, 2 Nordkapp, 3 Svalbard
+const FZ=[[0,940],[1000,1940],[2000,2940],[3000,3600]],fZone=()=>{const x=P.x/2;return x<970?0:x<1970?1:x<2970?2:3};
+function fHouse(x,c,w){nHouse(x,214,w||44,26,c)}
+function fObs(x){if(!vis(x-10,90))return;const s=skyNow();Rr('#e8e4da',x,180,70,34);PG('#3a3a44',[[x-4,181],[x+35,166],[x+74,181]]);fE('#c8ccd4',x+52,170,12,10);Rr('#c8ccd4',x+40,170,24,6);Rr('#1a1a24',x+51,161,3,9);
+ Rr('#2a3a4a',x+8,184,54,7);TX2('NORDLYSOBSERVATORIET',x+35,189.6);[[10,194],[44,194]].forEach(([dx,dy])=>{Rr('#f2f2ea',dx+x,dy,12,12);Rr(s.night>.2?'#ffe0a0':'#5a6a7a',dx+x+1,dy+1,10,10)});Rr('#5a3a24',x+28,198,10,16)}
+function fSkute(x){if(!vis(x-10,110))return;const b=Math.sin(T*1)*1.2;PG('#2a2a30',[[x,200+b],[x+96,200+b],[x+86,214+b],[x+8,214+b]]);Rr('#8a2a20',x+4,202+b,88,2);Rr('#d8d0c0',x+30,190+b,30,10);Rr('#3a2a1e',x+46,140+b,2,50);Rr('#3a2a1e',x+20,156+b,2,34);X.strokeStyle='#5a4a3a';X.lineWidth=.4;X.beginPath();X.moveTo(x+47,140+b);X.lineTo(x+2,200+b);X.moveTo(x+47,140+b);X.lineTo(x+94,200+b);X.stroke();TX2('POLARBEAR',x+70,210+b)}
+function fLavvo(x){const R0=RV;RV=[R0[0]-(x-2640),R0[1]-(x-2640)];X.save();X.translate(x-2640,0);try{nLavvo(0)}finally{X.restore();RV=R0}}
+function fCliff(x){if(!vis(x-20,960))return;// Nordkapp-platået: vi står på toppen; under oss stuper berget 300 m ned i havet
+ PG('#5a6270',[[x+40,198],[x+120,190],[x+200,192],[x+260,196],[x+280,198]]);PG('#4e5664',[[x+420,198],[x+500,186],[x+560,184],[x+640,192],[x+700,198]]);
+ PG('#2e3036',[[x+760,214],[x+770,206],[x+800,204],[x+830,212],[x+860,230],[x+900,244],[x+900,214]]);for(let i=0;i<6;i++)Rr('#24262c',x+776+i*18,208+i*3,2,20)}
+function fGlacier(x){if(!vis(x-20,600))return;PG('#5a6270',[[x,214],[x+40,120],[x+120,90],[x+220,110],[x+300,80],[x+420,104],[x+560,214]]);PG('#dfeaf4',[[x+150,214],[x+200,140],[x+300,120],[x+380,150],[x+420,214]]);for(let i=0;i<8;i++)Rr('#b8cce0',x+190+i*26,160+(i*11)%40,2,50);
+ const dx=x+90;PG('#1e1e24',[[dx-14,214],[dx-13,180],[dx,174],[dx+13,180],[dx+14,214]]);if(naF('dor3')){X.globalAlpha=.6+.3*Math.sin(T*2);fE('#a0ffd0',dx,196,10,16);X.globalAlpha=1}else{for(let i=0;i<3;i++){X.globalAlpha=.3+.2*Math.sin(T*2+i);fE('#a0ffd0',dx-6+i*6,190,2,2);X.globalAlpha=1}}}
+function fDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1.3);
+ lPeaks(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],'#4a5464',.12);lSnow(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],.12);
+ rWaves(198,214,RV[0],900,'hav');rWaves(198,214,2000,3020,'hav');
+ Rr('#dce5ec',0,214,FW,30);for(let x=RV[0]-RV[0]%31;x<RV[1];x+=31)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,230,RV[1]-RV[0]+4,3);
+ // Tromsø: kai, skute, trehus, domkirka (tre, 1861), observatoriet
+ Rr('#4a3424',0,214,240,4);fSkute(40);[[260,'#c8a040'],[312,'#a83a2a'],[364,'#e8e4da'],[416,'#5a7a8a']].forEach(([x,c])=>fHouse(x,c));nKirke(480,214);fObs(640);
+ for(let i=0;i<6;i++)Rr('#5a4a3a',900+i*6,200,2,14);
+ // vidda: bjørkekratt, lavvo, rein, spor
+ for(const x of[1040,1120,1260,1380,1520,1700,1880])gS(x,214,1.8,()=>sBirch(x,214,26+(x%5)*2,x%7));fLavvo(1300);
+ for(let i=0;i<6;i++){const rx=1420+i*34+Math.sin(T*.2+i)*6;nRein(rx,222+(i%2)*4,i%2?1:-1,T*2+i,(i%3)==0,i%2,.8)}
+ for(let i=0;i<10;i++)Rr('#a8b8c6',1640+i*16,226+(i%2)*3,3,1.4);
+ if(!naF('sim'))nRein(1860,226,-1,T,0,1,.8);else if(!naF('pulk'))nRein(Math.max(1000,P.x/2-60),226,1,T*3,0,1,.8);
+ if(!naF('sim')&&naF('spor'))fE('#eef3f8',1860,226,22,6);
+ // Nordkapp: stupet, trollet, Fruholmen fyr langt ute
+ fCliff(2100);
+ if(!naF('stein')){gS(2620,214,1.5,()=>nSkogtrollAt(2620,214,-1,T*.8,1))}else{PG('#5a5a5e',[[2600,214],[2604,180],[2616,164],[2632,170],[2640,214]]);Rr('#e8eef4',2606,170,20,2)}
+ {const fx=2880;Rr('#4a4a50',fx-6,200,12,6);Rr('#e8e4da',fx-2,184,4,16);Rr('#c02a2a',fx-2,188,4,2);fE(naF('tel')?'#fff0a0':'#5a5a40',fx,184,2.4,2.4);
+  if(NA_BEAM>0){NA_BEAM-=.01;X.globalAlpha=Math.min(.7,NA_BEAM);PG('#fff6c0',[[fx,184],[2620,150],[2620,214]]);X.globalAlpha=1}}
+ // Svalbard
+ if(naF('bn2')||(naTd('nordlys')&&naTd('rein')&&naTd('duell')))fSkute(2900);fGlacier(3050);for(let i=0;i<5;i++)Rr('#eef3f8',3000+i*120,212,60,2);
+ {const m=naMark();if(m!=null)gMark(m)}
+ dPer(700,238,-1,NA_SOL);if(!naF('stein')&&S.ch<39&&!naF('kro3'))dPer(2400,238,1,NA_KRO);
+ dPer(Math.max(60,Math.min(FW-40,P.x/2-34)),240,1,NA_OLA,0,0)}
+mkReg('finnmark',{W:FW,a:920,place:'Finnmark',trw:'snow',clim:[.2,.7,.2],sites:[],night:.5,intro:[],out:'Ut',outLook:'',snow:1,wx:()=>.1+.3*rnoise(T*.01+9),bg(){rsky()},draw:fDraw,front(){for(let x=RV[0]-RV[0]%37;x<RV[1];x+=37)Rr('#c8d4de',x,262+(x*5%7),12,2)},npcs:[],cr:[]});
+R.finnmark.polar=1;let NA_LX=null;{const _f=R.finnmark.front;R.finnmark.front=function(){const z=x=>x<970?0:x<1970?1:x<2970?2:3,x=P.x/2;if(NA_LX!=null&&z(x)!=z(NA_LX)&&Math.abs(x-NA_LX)<60){P.x=NA_LX*2;P.path=[]}NA_LX=P.x/2;_f.call(this)}}
+R.finnmark.npcs=()=>({solveig:[1400,440],sam:[2740,440],ntroll:[5240,330],krone:[4800,440],ola:[P.x-68,450]});
+R.finnmark.hs=function(){const A=[],f=naF;
+ A.push({id:'solveig',name:'Observator Solveig',r:[1360,330,80,140],at:[1340,482],look:()=>say('P','Observatoren ved Nordlysobservatoriet. Hun har blekk på fingrene og stjerner i blikket.'),talk:naSolveig,use:naUse('Solveig',i=>i=='gubbe'&&(()=>naSolveig('gubbe')))});
+ A.push({id:'obs',name:'Nordlysobservatoriet',r:[1280,320,150,120],at:[1340,482],look:()=>say('P','Nordlysobservatoriet, åpnet i 1928. Her måler de nordlyset og jordas magnetfelt.'),go:naSolveig});
+ A.push({id:'skute',name:'Ishavsskuta Isbjørn',r:[80,360,200,90],at:[200,482],look:()=>say('P','Ei ishavsskute. Med slike båter dro fangstfolk og polarforskere til Svalbard og Grønland.'),go:naSkute});
+ A.push({id:'vei1',name:fZone()==0?'Mot vidda →':'← Tilbake til Tromsø',r:[1820,360,200,110],at:[1900,482],look:()=>say('P','Veien videre. Med rutebåt til Alta og så opp på Finnmarksvidda.'),go:async()=>{const to=fZone()==0;await say('N',to?'Rutebåten tar dem til Alta. Derfra går de opp på vidda, der Ante har vinterbeite med reinflokken.':'Tilbake til Tromsø, med pulk og rutebåt.');P.x=to?2080:1780;P.path=[];camSnap=1}});
+ A.push({id:'sam',name:'Ante',r:[2700,330,90,140],at:[2660,482],look:()=>say('P','Ante, reindriftssamen fra bygda ved Saltstraumen. Om vinteren er han her på vidda med flokken.'),talk:naAnte,use:naUse('Ante')});
+ A.push({id:'spor',name:'Spor i snøen',r:[3260,440,170,30],at:[3300,482],look:naSpor,go:naSpor});
+ if(!f('sim'))A.push({id:'simle',name:f('spor')?'Simla i fonna':'Noe i snøen',r:[3680,400,80,70],at:[3620,482],look:()=>say('P',f('spor')?'En simle med bjelle! Hun sitter fast i snøfonna til magen.':'Noe mørkt i snøen langt bort.'),go:naSimle,use:i=>()=>naSimle(i)});
+ A.push({id:'vei2',name:fZone()==1?'Mot Nordkapp →':'← Tilbake til vidda',r:[3860,360,200,110],at:[3940,482],look:()=>say('P','Over vidda og ut til kysten, til Nordkapp.'),go:async()=>{const to=fZone()==1;if(to&&!f('pulk'))return say('P','Det er langt til Nordkapp. Til fots i mørketida? Nei. Ante har pulk og rein.');await say('N',to?'Reinen drar pulken over vidda i nordlyset. To dager senere ser de havet ved Nordkapp.':'Tilbake over vidda, til Antes lavvo.');P.x=to?4080:3760;P.path=[];camSnap=1}});
+ if(!f('stein'))A.push({id:'ntroll',name:'Trollet på Nordkapp',r:[5120,220,240,220],at:[5000,482],look:()=>say('P','Et troll så stort som et hus, med mose på skuldrene og øyne som to lykter. Det sitter foran stupet.'),talk:naTroll,use:naUse('trollet')});
+ else A.push({id:'tstein',name:'Steintrollet',r:[5180,320,100,120],at:[5100,482],look:()=>say('P','Trollet er stein nå. Det ser nesten fornøyd ut.'),go:()=>has('trollst')||has('lysn')?say('P','Jeg har biten jeg trenger.'):(add('trollst'),sfx('get'),say('P','En bit har løsnet fra trollet. Det er et tegn på den: en dør i et fjell langt mot nord.'))});
+ if(!f('stein')&&S.ch<39&&!f('kro3'))A.push({id:'krone',name:'Dr. Viktor Krone',r:[4760,330,80,140],at:[4740,482],look:()=>say('P','Krone, med frost i barten. Han har ikke turt å gå forbi trollet.'),talk:naKrone3});
+ A.push({id:'fyrf',name:'Fruholmen fyr',r:[5700,340,60,80],at:[5600,482],look:()=>say('P',f('tel')?'Fruholmen fyr. Norges nordligste fyr, ute i havet. Lyset blinker over sjøen.':'Langt ute i havet: Fruholmen fyr, Norges nordligste. Lyset er slukket for natta.')});
+ A.push({id:'skute2',name:f('bn2')?'← Ishavsskuta':'Ishavsskuta ved Nordkapp',r:[5800,360,180,100],at:[5860,482],look:()=>say('P','Isbjørn har fulgt kysten nordover. Neste stopp: Svalbard.'),go:naSkute});
+ if(f('bn2'))A.push({id:'dor3',name:'Dør i fjellet',r:[6240,340,80,100],at:[6260,482],look:()=>say('P',f('dor3')?'Døra står åpen. Grønt lys strømmer ut.':'En dør i fjellet, med tre hakk i en sirkel. Det gløder svakt.'),go:naDor3,use:i=>()=>naDor3(i)});
+ return A};
+async function naSolveig(i){const f=naF;if(!f('sol1')){naSet('sol1');await say('solveig','God kveld! Æ e observator Solveig. Her måle vi nordlyset kvar time, heile vinteren.');await say('P','Jeg har en gullgubbe fra Borg med en bue av lys. Hvor kommer nordlyset fra?')}
+ if(!f('ring')){if(!f('ter1')){naSet('ter1');await say('solveig','Birkeland i Kristiania viste det med terrellaen: ei magnetisk kule i vakuum. Skyt elektronar mot ho, og lyset lagar ringar rundt polane.');await say('solveig','Vi har ei lita terrella her. Prøv sjøl!')}
+  naMini('terrella',361,'To lysende ringer rundt polene! Akkurat som nordlysovalen rundt jorda.',async()=>{naSet('ring');await say('solveig','Sånn! Nordlyset e ein ring rundt den magnetiske polen. Bua på gullgubben din peke mot nord, mot Nordkapp og videre.');await say('P','Så det som er bak buen, ligger lenger nord enn Norge. Svalbard!');
+   await naThread('nordlys','Terrellaen viste at nordlyset er en ring rundt polen. Buen på gullgubben peker forbi Nordkapp, mot Svalbard.')});return}
+ if(!f('tel')){if(!f('tr1'))return say('solveig','Vi har telegraf her, om du treng å sende bod nån plass. Den rekke heile kysten.');
+  await say('P','Trollet på Nordkapp sier at sola ikke kommer før i januar. Jeg trenger lys. Mye lys, på riktig sted.');const k=await naQ(['Telegrafer til Fruholmen fyr: Tenn lyset og sikt mot Nordkapp.','Telegrafer til Krone: Du har tapt.','Telegrafer til Gunda: Ola har det bra.']);
+  if(k==1)return say('solveig','Det koste femti øre og gjer han bare sur. Prøv igjen.');if(k==2){naSet('gtel');return say('solveig','Sendt! Ho blir glad. Men det hjelpe ikkje mot trollet.')}
+  naSet('tel');sfx('ok');return say('solveig','Sendt! Fyrvokteren på Fruholmen svare: «Lyset tennes når nordlyset står over Nordkapp.» Han lure sikkert på kva du driv med.')}
+ return say('solveig','Lykke te! Og skriv te oss om du finn ut kor nordlyset bor.')}
+async function naAnte(){const f=naF;if(!f('ant1')){naSet('ant1');await say('sam','Buorre biejvve, professor! Igjen. Du følge mæ visst over heile Nordland.');await say('sam','Men no har æ et problem. Ei simle med bjelle e borte. Ho va leiarsimla, og flokken går i ring uten ho.')}
+ if(f('pulk'))return say('sam','Ta pulken og reinen. Han heite Čuovgi. Det betyr lys. Han finn veien i mørket.');
+ if(f('sim')){naSet('pulk');sfx('ok');await say('sam','Leiarsimla! Du fant ho! No går flokken rett igjen.');await say('sam','Ta pulken min og den beste reinen. Han tar dåkker te Nordkapp på to dager.');await naRid('rype');await naThread('rein','Dere fant Antes leiarsimle i snøfonna. Som takk får dere låne pulk og rein til Nordkapp.');return}
+ const k=await naQ(['Hvor så du simla sist?','Hvorfor graver reinen i snøen?','Jeg skal lete.']);
+ if(k==0)await say('sam','Ho gikk østover i går, mot bjørkekrattet. Se etter spor. Reinspor e runde, med to klauva.');else if(k==1)await say('sam','Dem grave etter lav. Reinlav, under snøen. Det e vintermaten. Uten lav, ingen rein.');
+ if(!has('spade')&&f('spor')){add('spade');sfx('get');await say('sam','Ho sitt fast? Ta spaden min. Grav forsiktig.')}}
+async function naSpor(){if(naF('sim'))return say('P','Sporene er mine og simlas, i ring tilbake til lavvoen.');naSet('spor');await say('P','Reinspor! Runde, med to klauver. De går østover og ender ved en snøfonn.');if(!has('spade'))await say('P','Jeg mistet spaden et sted. Ante har sikkert en.')}
+async function naSimle(i){if(!naF('spor'))return say('P','Jeg ser noe der borte, men vet ikke hva. Jeg bør se på sporene først.');if(i&&i!='spade')return say('P',naWrong('simla',i));
+ if(!has('spade'))return say('P','Hun sitter fast til magen. Jeg kan ikke grave med bare hendene i denne kulda. Ante har nok en spade.');
+ if(!i)return say('P','Hun sitter fast i snøfonna. Jeg trenger noe å grave med.');
+ await say('N','Professoren måker forsiktig rundt simla. Hun rister snøen av seg og ser på ham. Bjella klinger.');naSet('sim');sfx('ok');await say('ola','Ho følge oss! Kom, simla, vi ska hjem te Ante.')}
+async function naKrone3(){naSet('kro3');await say('krone','Vance. Trollet slepp ingen forbi. Æ prøvde med penga. Han åt lommeboka.');await say('P','Og nå?');await say('krone','No vente æ på at du gjer jobben, så tar æ æra etterpå. Sånn gjer vi det i akademia.')}
+async function naTroll(){const f=naF;if(!f('tr1')){naSet('tr1');await say('ntroll','HVEM VÅGE SÆ HIT? Æ e Nordkapptrollet. Ingen går forbi mæ te stupet.');await say('P','Hva må til?');await say('ntroll','Ei gåteduell! Æ spør, du svare. Svare du feil, blir du her og hjelpe mæ å telle stjernan. For alltid.');await say('ntroll','Og ikkje tru at sola redde dæ. Ho kjem ikkje før i januar. HAHA!')}
+ const k=await naQ(['Jeg er klar for duellen.','Ikke ennå.']);if(k)return say('ntroll','Feiging. Æ vente. Æ har tid. Æ e laga av stein og tålmodighet.');
+ const known=NA_RID.filter(g=>naF('g_'+g.k)),pool=NA_RID.filter(g=>g.k!='kong'||naF('g_kong')),r=Math.random,qs=pool.slice().sort(()=>r()-.5).slice(0,4);
+ for(const g of qs){await say('ntroll',g.q);const opts=known.map(x=>x.a).sort(()=>r()-.5).slice(0,5);if(naF('g_'+g.k)&&!opts.includes(g.a))opts[0]=g.a;opts.push('Jeg vet ikke.');const a=opts[await naQ(opts)];
+  if(a!=g.a){await say('ntroll',a=='Jeg vet ikke.'?'HA! Ikkje engang ei gjetning! Kom igjen når du har lært fleire gåter.':'FEIL! Svaret e '+g.a.toLowerCase()+'. HAHA!');return say('P',known.length<6?'Jeg kan ikke nok trollgåter ennå. Figurene jeg møter, kan sikkert flere.':'Jeg kunne den! Jeg må tenke meg bedre om neste gang.')}
+  await say('ntroll',pick(['Hmpf. Rett.','Grr. Det va rett.','Den kunne du, ja.']))}
+ await say('P','Nå er det min tur. Hva sa Odin i øret til Balder før han ble lagt på bålet?');await say('ntroll','Det ... det veit ingen! Det e urettferdig! Vent, la mæ tenke. Hmm. Kanskje han sa ... nei. Eller ...');
+ if(!f('tel')){await say('N','Trollet tenker og tenker. Timene går. Men sola kommer ikke. Det er mørketid.');return say('ntroll','HA! Du trudde du kunne holde mæ te sola sto opp? I mørketida? Kom igjen i januar, professor.')}
+ await say('N','Trollet tenker så det knaker. Så tennes et lys langt ute i havet. Fruholmen fyr. Strålen sveiper over sjøen og treffer trollet midt i ansiktet.');NA_BEAM=3;shake=.9;try{AC=AC||new AudioContext();const t0=AC.currentTime;inst('bell',38,t0,2,.2,AC.destination)}catch(e){}
+ naSet('stein');await say('ntroll','LYS?! I MØRKETIDA?! Det e juks! Det e ...');await say('N','KNAKK. Trollet er stein.');await say('ola','Fyret! Telegrammet virka!');add('trollst');sfx('get');await say('P','Og en bit av trollet har løsnet. Med et tegn på: en dør i et fjell, langt mot nord.');
+ await naThread('duell','Professoren vant gåteduellen, og lyset fra Fruholmen fyr gjorde trollet til stein. En bit av steinen viser en dør langt mot nord.')}
+async function naSkute(){const f=naF,z=fZone();if(z==3)return say('P','Isbjørn venter i isen. Vi seiler ikke hjem før vi har vært i fjellet.');
+ if(z==0&&!f('bn2'))return say('P','Ishavsskuta Isbjørn skal nordover. Kapteinen sier han legger til ved Nordkapp når vi er klare.');
+ if(!(naTd('nordlys')&&naTd('rein')&&naTd('duell')))return say('P','Skuta seiler til Svalbard. Men '+[!naTd('nordlys')&&'jeg vet ennå ikke hva gullgubben viser',!naTd('rein')&&'vi har ingen måte å komme oss over vidda på',!naTd('duell')&&'trollet sitter fortsatt på Nordkapp'].filter(Boolean).join(', og ')+'.');
+ if(!f('bn2')){await say('N','Isbjørn stamper nordover gjennom mørketida. Etter tre døgn med is og storm ser de fjellene på Svalbard.');naSet('bn2');S.ch=Math.max(S.ch,39);save();await naCard('Kapittel 39 fullført!','Med ishavsskuta Isbjørn kom dere fram til Svalbard. Tegnet på trollsteinen viser en dør i fjellet.','Fortsett: kapittel 40');S.ch=40;save()}
+ P.x=6050;P.path=[];camSnap=1;ui()}
+async function naDor3(i){if(naF('dor3'))return;if(i&&i!='lysn')return say('P',has('lysn')?'Den passer ikke. Men jeg har noe som gløder i sekken.':i=='stein2'||i=='gubbe'||i=='trollst'||i=='tegn2'?'Én bit er ikke nok. Tre hakk, tre biter. Jeg må sette dem sammen først.':naWrong('døra',i));
+ if(!i)return say('P','Tre hakk i en sirkel. Olas stein, gullgubben og trollsteinen. Jeg må sette dem sammen.');
+ del('lysn');naSet('dor3');await say('N','Professoren setter lysnøkkelen i sirkelen. Den gløder grønt, som nordlyset. Fjellet rumler, og døra glir opp.');shake=.6;
+ await say('N','Inne i fjellet: en hall av is. På et alter ligger et fragment som surrer og lyser, akkurat som de andre bitene av maskinen.');await say('ola','Professor! Det surre. Som ei humle i ei krukke.');
+ await say('krone','VANCE! ... Nei. Æ kom for seint. Igjen.');await say('P','Krone. Du kan få fryse litt på vei hjem. Det klarner hodet.');
+ await say('P','Steinen Ola fant, gullgubben på Borg, trollet på Nordkapp. Alt pekte hit. Og fragmentet peker videre, over havet.');
+ await say('ola','Får æ bli med neste gang?');await say('P','Først skal du hjem til bestemora di. Hun har sikkert graut.');S.ch=40;save();endCh(40)}
+function naHint3(){const f=naF;if(f('bn2'))return has('lysn')?'Bruk lysnøkkelen på døra i fjellet.':'Sett sammen Olas stein, gullgubben og trollsteinen, og bruk dem på døra i fjellet.';
+ if(naTd('nordlys')&&naTd('rein')&&naTd('duell'))return'Ishavsskuta Isbjørn ligger ved Nordkapp. Seil til Svalbard.';
+ const o=[];if(!naTd('nordlys'))o.push('Gå til Nordlysobservatoriet i Tromsø og snakk med observator Solveig.');
+ if(!naTd('rein'))o.push(!f('ant1')?'Ta rutebåten videre (veien østover) og finn Ante på vidda.':!f('spor')?'Ante har mistet ei simle. Se etter spor i snøen øst for lavvoen.':!f('sim')?(has('spade')?'Bruk spaden på snøfonna der simla sitter fast.':'Simla sitter fast. Ante kan låne deg en spade.'):'Gå tilbake til Ante med simla.');
+ if(!naTd('duell'))o.push(!f('pulk')?'Trollet på Nordkapp må vente til du har pulk fra Ante.':!f('tr1')?'Reis til Nordkapp og snakk med trollet.':!f('tel')?'Trollet tror ikke på lys i mørketida. Fra observatoriet i Tromsø kan du telegrafere til Fruholmen fyr.':'Utfordre trollet til gåteduell. Svarene står i feltdagboka.');
+ return o[(S.f.na_hi=(S.f.na_hi||0)+1)%o.length]}
+{const _n=naNotes;naNotes=function(ai){if(ai!=2)return _n(ai);return[(naTd('nordlys')?'✓':'○')+' Nordlyset (observatoriet i Tromsø)',(naTd('rein')?'✓':'○')+' Antes simle på vidda',(naTd('duell')?'✓':'○')+' Gåteduellen på Nordkapp',(naF('bn2')?'✓':'○')+' Svalbard']}}
+{const _m=naMark;naMark=function(){if(naOn()&&naAi(S.ch)==2){if(naF('bn2'))return naF('dor3')?null:3140;if(naTd('nordlys')&&naTd('rein')&&naTd('duell'))return 2930;return null}return _m()}}
+// når akt 3 startes med kode: gåtene fra akt 1 og 2 er lært, og Svalbard er nådd om kapittel 40 er startet
+{const _s=naStart;naStart=function(n){if(naAi(n)==2)['ku','take','anker','sol','bolge'].forEach(k=>naSet('g_'+k));_s(n);if(n>=40&&naAi(n)==2)setTimeout(()=>{P.x=6050;P.path=[];camSnap=1;['stein2','gubbe','trollst'].forEach(k=>{if(!has(k)&&!has('lysn')&&!has('tegn2'))add(k)})},2600)}}
+// akt 2 gir gullgubben om akt 3 startes med kode
+{const _s=naStart;naStart=function(n){if(naAi(n)==2&&!has('gubbe')&&!has('tegn2')&&!has('lysn'))add('gubbe');_s(n)}}
+// terrella: snu magneten og still inn strålen til ringene lyser rundt polene (Birkeland)
+MINIS.terrella={draw(){if(!PZ('terrella')){const r=SKR();S.pz.terrella={a:[30,60,90,120,150,-30,-60][r()*7|0],p:[1,5][r()*2|0]}}const Z=S.pz.terrella;
+  TX('Terrellaen: lag nordlys rundt polene',480,92,'#f2b544',18);TX('Snu magneten så polene peker opp og ned, og still strålen passe sterk.',480,118,'#e8d9a0',14);
+  R_('#0a0a14',330,140,300,240);C_('#3a4a6a',480,260,62);const a=Z.a*Math.PI/180;X.save();X.translate(480,260);X.rotate(a);R_('#c02a2a',-4,-70,8,20);R_('#2a5ac0',-4,50,8,20);
+  if(Z.p>=2){const ok=Z.p==3,w=ok?1:Z.p==2?.4:.2;X.globalAlpha=.4+.4*Math.sin(T*4)*w;X.strokeStyle=ok?'#7fffb0':'#9ac0ff';X.lineWidth=ok?5:2;X.beginPath();X.ellipse(0,-48,28,7,0,0,7);X.stroke();X.beginPath();X.ellipse(0,48,28,7,0,0,7);X.stroke();
+   if(Z.p>3){X.globalAlpha=.3;C_('#9ac0ff',0,0,70)}X.globalAlpha=1}X.restore();
+  for(let i=0;i<8;i++){X.globalAlpha=.6;R_('#ffe080',330+((T*120+i*40)%150),258,6,2);X.globalAlpha=1}
+  TX('Magnet: '+Z.a+'°',400,410,'#fff',16);TX('Stråle: '+'▮'.repeat(Z.p)+'▯'.repeat(5-Z.p),580,410,'#fff',16);
+  kBtn('⟲',300,430,80,56,'#2a4a6a');kBtn('⟳',400,430,80,56,'#2a4a6a');kBtn('−',500,430,80,56,'#5a3a3a');kBtn('+',600,430,80,56,'#2a5a3a')},
+ click(x,y){const Z=S.pz.terrella;if(y<430||y>486)return;if(x>=300&&x<380)Z.a-=30;else if(x>=400&&x<480)Z.a+=30;else if(x>=500&&x<580)Z.p=Math.max(1,Z.p-1);else if(x>=600&&x<680)Z.p=Math.min(5,Z.p+1);else return;
+  if(Z.a>180)Z.a-=360;if(Z.a<=-180)Z.a+=360;sfx('blip');if((Z.a==0||Z.a==180)&&Z.p==3)pzWin()}};
+if(typeof MG=='object')MG.terrella=['Få to ringer av lys til å gløde rundt polene på den magnetiske kula.','⟲ ⟳ snur magneten. − + stiller strålen. For svak: ingenting. For sterk: alt gløder.',(cx,cy)=>{TX('Polene opp og ned',cx,cy,'#e8d9a0',18);TX('MÅL: grønne ringer rundt polene',cx,cy+40,'#7f7',15)}];
+if(typeof MH=='object')MH.terrella=['Nordlyset danner ringer rundt de magnetiske polene. Rød pol skal peke rett opp.','Strålen skal stå midt på, verken svak eller sterk.',()=>{const Z=S.pz.terrella;return Z.a!=0&&Z.a!=180?'Snu magneten '+(Z.a>0?'mot venstre (⟲)':'mot høyre (⟳)')+'.':Z.p<3?'Skru opp strålen (+).':Z.p>3?'Skru ned strålen (−).':'Correct!'}];
+
+RECIPES['graut+smor']=['grautsmor','Et smørøye midt i grauten. Sånn skal den være, sier alle som har ventet på graut.'];
+
 </script><script>if('serviceWorker'in navigator){const h=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{const t=document.getElementById('title');if(h&&t&&getComputedStyle(t).display!=='none')location.reload()});navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}</script></body></html>
