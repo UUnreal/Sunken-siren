@@ -2,6 +2,9 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.4 beta · 5. des 2026
+- Språket må ikke lenger velges to ganger i introen: når en ny versjon av spillet lastes ned i bakgrunnen, starter ikke siden på nytt etter at du har trykket i introen. Den nye versjonen brukes neste gang du åpner spillet.
+
 ## 0.18.3 beta · 5. des 2026
 - Språkvalget kommer bare én gang: velger du norsk eller engelsk i starten av introen, spør ikke tittelskjermen om det igjen. Du kan fortsatt bytte språk med 🌍 i spillet.
 
