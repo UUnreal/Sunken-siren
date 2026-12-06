@@ -2,6 +2,9 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.5 beta · 5. des 2026
+- Snømåkingen i bygda ved Saltstraumen er fjernet: ingen snøfonn, ingen spade. Veden til Gundas graut ligger klar i vedstabelen ved kirkegarden.
+
 ## 0.18.4 beta · 5. des 2026
 - Språket må ikke lenger velges to ganger i introen: når en ny versjon av spillet lastes ned i bakgrunnen, starter ikke siden på nytt etter at du har trykket i introen. Den nye versjonen brukes neste gang du åpner spillet.
 
