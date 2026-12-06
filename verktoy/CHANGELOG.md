@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.9 beta · 6. des 2026
+- Havet er levende og aldri likt: hver bølgerekke er nå summen av mange bølger med tilfeldige faser, retninger og perioder fra et ekte havspekter (JONSWAP, brukt for Nordsjøen). Store og små bølger blandes, og bølgesett kommer og går av seg selv.
+- Stormbølgene går i ekte fart: en stormbølge bruker rundt 12 sekunder på å passere (c = 1,56 · T m/s), ikke 3–4 sekunder som før. Sett fra land ruller bølgene inn mot deg i stedet for å skli sidelengs.
+- Brenningene mot land har kropp: bølgen reiser seg med en mørk front, kammen brekker og blir til en hvit skumvalse som ruller inn, skyller opp i fjæra og trekker seg tilbake. Høyden og brottet varierer langs stranda, og noen steder brekker den ikke i det hele tatt.
+- I stille vær er havet fortsatt rolig, med små bølger som skvulper inn.
+
 ## 0.18.8 beta · 6. des 2026
 - Elva i bygda kan ikke lenger vades over: brua er den eneste veien østover, og under den bor ett troll slik det er tegnet i eventyrene, med lurvete hår, tinntallerkenøyne og nese som et riveskaft.
 - Ny kamp på brua: når du har lokket elgen med rognekvister, stormer den ut på brua og stanger trollet ned fossen. Gullmerket viser hvor elgen er.
