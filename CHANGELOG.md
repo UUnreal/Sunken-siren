@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.15 beta · 6. des 2026
+- Havet synes langs hele Bodø-kysten: fiskeværet er samlet i ett rødt hus og én tørrfiskhjell, så resten av kysten har fri utsikt mot havet og brenningene (synlig hav økt fra halvparten til nesten to tredjedeler av strekningen).
+- De rette radene med like grantrær på landtungene er borte. Tungene er lave svaberg med snø i søkkene og noen få vindskjeve kystbjørker, slik kysten ute ved havet ser ut.
+- Saltstraumen glir over i havet uten synlig kant, og åsene på den andre siden er ikke lenger gjennomsiktige.
+- Lofoten og Tromsø: mer hav under fjellene, lave nes der havet møter land, og den røde stripa nederst i bildet er borte.
+
 ## 0.18.14 beta · 6. des 2026
 - Bølgene er runde, ikke trekanter: de har form som ekte havbølger etter Gerstner og Stokes (vannet går i sirkler, så toppene blir smale og avrundede og dalene brede og flate). I vind lener toppen seg fram, så fronten blir bratt og baksiden slak, slik bølger ser ut rett før de brekker.
 - Bølgene er like slake som ekte hav. Før var de tre til seks ganger for bratte. Sett fra land ser du lange, rullende dønninger som kommer inn mot deg.
