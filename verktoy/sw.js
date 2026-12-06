@@ -19,7 +19,7 @@ function topUp() {
     const c = await caches.open(CACHE);
     for (const p of LAZY) {
       if (await c.match(url(p))) continue;
-      try { const r = await fetch(url(p)); if (r.ok) await c.put(url(p), r); } catch (e) { break; } // uten nett: prøv igjen senere
+      try { const r = await fetch(url(p), { cache: 'reload' }); if (r.ok) await c.put(url(p), r); } catch (e) { break; } // uten nett: prøv igjen senere
     }
   })().finally(() => { topping = null; }));
 }
@@ -30,7 +30,9 @@ async function status() {
 }
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(url))).then(() => self.skipWaiting()));
+  // cache: 'reload' henter filene rett fra nettet og ikke fra nettleserens HTTP-cache. Uten dette kunne en ny versjon
+  // få med seg gamle kopier av sidene (GitHub Pages lar nettleseren cache i 10 min), og spilleren ble sittende med gammel kode.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(p => new Request(url(p), { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

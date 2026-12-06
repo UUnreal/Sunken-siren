@@ -2,7 +2,7 @@
 // Lages av bygg.py, som fyller inn versjon og fillister (plassholderne under) ved bygging.
 // Ingen data sendes noe sted. Den lagrer bare nettstedets egne filer i nettleserens cache.
 'use strict';
-const VERSION = '0482277ccecf';
+const VERSION = 'f3b2ff8c27d3';
 const CACHE = 'siren-' + VERSION;
 // Lastes ned med en gang (norsk spill, forside, musikk, bilder, alle språkversjonene av siden).
 const PRECACHE = ["./", "CHANGELOG.md", "bilder/bibliotek.jpg", "bilder/port.jpg", "bilder/speilsal.jpg", "bilder/taverna.jpg", "bilder/tempel.jpg", "bilder/yacht.jpg", "ikoner/apple-touch-icon.png", "ikoner/ikon-192.png", "ikoner/ikon-512.png", "ikoner/ikon-maskable-512.png", "index.html", "manifest.webmanifest", "spill/index.en.html", "spill/index.html", "spill/lyd/intro.js", "spill/lyd/musikk.js", "spill/lyd/stemmer-japan.js", "spill/lyd/stemmer-karibia.js", "spill/lyd/stemmer-kina.js", "spill/lyd/stemmer-norge.js", "spill/lyd/stemmer-norge2.js", "spill/lyd/stemmer-resten.js", "spill/lyd/stemmer-sahara.js", "spill/lyd/stemmer-skott.js", "spill/"];
@@ -19,7 +19,7 @@ function topUp() {
     const c = await caches.open(CACHE);
     for (const p of LAZY) {
       if (await c.match(url(p))) continue;
-      try { const r = await fetch(url(p)); if (r.ok) await c.put(url(p), r); } catch (e) { break; } // uten nett: prøv igjen senere
+      try { const r = await fetch(url(p), { cache: 'reload' }); if (r.ok) await c.put(url(p), r); } catch (e) { break; } // uten nett: prøv igjen senere
     }
   })().finally(() => { topping = null; }));
 }
@@ -30,7 +30,9 @@ async function status() {
 }
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(url))).then(() => self.skipWaiting()));
+  // cache: 'reload' henter filene rett fra nettet og ikke fra nettleserens HTTP-cache. Uten dette kunne en ny versjon
+  // få med seg gamle kopier av sidene (GitHub Pages lar nettleseren cache i 10 min), og spilleren ble sittende med gammel kode.
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(p => new Request(url(p), { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

@@ -31,7 +31,7 @@ head = ('<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="r
 # Når en ny versjon er lastet ned, lastes siden på nytt, men bare mens startskjermen vises (ikke midt i spillet).
 SW_REG = ("<script>if('serviceWorker'in navigator){const h=!!navigator.serviceWorker.controller;"
           "navigator.serviceWorker.addEventListener('controllerchange',()=>{const t=document.getElementById('title');"
-          "if(h&&t&&getComputedStyle(t).display!=='none'&&!window.__introTap)location.reload()});"
+          "if(h&&t&&getComputedStyle(t).display!=='none'&&!window.__introTap&&!document.getElementById('intro'))location.reload()});"
           "navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}</script>")
 
 
