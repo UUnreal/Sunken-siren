@@ -2,6 +2,10 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.11 beta · 6. des 2026
+- Nye versjoner kommer fram på telefonen med en gang. Før måtte telefonen laste ned hele spillet på nytt (ca. 86 MB med stemmer og musikk) før den byttet til ny versjon, og på mobilnett ble det ofte avbrutt. Da ble den gamle versjonen værende, selv etter flere oppdateringer.
+- Nå hentes spillkoden alltid fersk når du har nett. Bare filer som faktisk er endret, lastes ned, og stemmer og musikk lagres i bakgrunnen for bruk uten nett.
+
 ## 0.18.10 beta · 6. des 2026
 - Saltstraumbrua står over sundet i riktig skala: en buet betongbru, 768 meter lang, med hovedspenn på 160 meter og 41 meter seilingshøyde. Om natta lyser lampene på brua. (I virkeligheten åpnet brua i 1979, men den hører med i bildet av Saltstraumen.)
 
