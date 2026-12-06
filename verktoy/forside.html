@@ -215,8 +215,8 @@ const off=$('offline');
 if('serviceWorker' in navigator){
  const hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW)location.reload()});
  navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(typeof d.done!=='number')return;
-  off.textContent=d.done>=d.total?'✈️ Klar! Hele spillet, på alle språk, virker nå uten nett på denne enheten.':'✈️ Klar uten nett på norsk. Laster ned de andre språkene i bakgrunnen ('+d.done+'/'+d.total+')...';off.classList.add('ok')});
- navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{off.textContent='✈️ Klar! Spillet virker nå uten nett.';off.classList.add('ok');r.active&&r.active.postMessage('status')})
+  off.textContent=d.done>=d.total?'✈️ Klar! Hele spillet, på alle språk, virker nå uten nett på denne enheten.':'✈️ Spillet er klart. Lagrer stemmer og musikk for bruk uten nett i bakgrunnen ('+d.done+'/'+d.total+' filer)...';off.classList.add('ok')});
+ navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{off.textContent='✈️ Spillet er klart. Lagrer for bruk uten nett...';off.classList.add('ok');r.active&&r.active.postMessage('status')})
  .catch(()=>{off.textContent='Bruk uten nett er ikke tilgjengelig i denne nettleseren (for eksempel i privat modus). Last ned spillfila under i stedet.'})}else off.hidden=true;
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{if(!instEv)return;instEv.prompt();await instEv.userChoice.catch(()=>{});instEv=null;$('inst').hidden=true};

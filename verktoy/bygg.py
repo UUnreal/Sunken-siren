@@ -148,12 +148,17 @@ for root, dirs, files in os.walk(out):
         alle.append(rel)
 for rel in sorted(alle):
     h.update(rel.encode()); h.update(open(os.path.join(out, rel), 'rb').read())
-lazy = sorted(r for r in alle if re.match(r'spill/lyd/stemmer\.\w+\.js$', r))
-pre = ['./'] + sorted(r for r in alle if r not in lazy) + ['spill/']
+# Hver fil får sin egen hash, så service workeren bare laster ned filer som faktisk er endret (se sw.js).
+# Kjernen (sider, intro, ikoner) hentes ved installering; stemmer og musikk (store) hentes i bakgrunnen etterpå.
+fh = {r: hashlib.sha256(open(os.path.join(out, r), 'rb').read()).hexdigest()[:12] for r in alle}
+fh['./'] = fh['index.html']; fh['spill/'] = fh['spill/index.html']
+stor = lambda r: re.match(r'spill/lyd/(stemmer[-.][\w-]+|musikk)\.js$', r)
+core = ['./'] + sorted(r for r in alle if not stor(r)) + ['spill/']
 sw = open(os.path.join(here, 'sw.js'), encoding='utf-8').read()
-sw = sw.replace('__VERSION__', h.hexdigest()[:12]).replace('__PRECACHE__', json.dumps(pre)).replace('__LAZY__', json.dumps(lazy))
+sw = sw.replace('__VERSION__', h.hexdigest()[:12]).replace('__FILES__', json.dumps(dict(sorted(fh.items())))).replace('__CORE__', json.dumps(core))
 open(os.path.join(out, 'sw.js'), 'w', encoding='utf-8').write(sw)
-print('offline-versjon:', h.hexdigest()[:12], '| lastes ned med en gang:', len(pre), 'filer | ved behov:', ', '.join(lazy))
+mb = lambda L: round(sum(os.path.getsize(os.path.join(out, 'index.html' if r == './' else 'spill/index.html' if r == 'spill/' else r)) for r in L) / 1e6, 1)
+print('offline-versjon:', h.hexdigest()[:12], '| ved installering:', len(core), 'filer', mb(core), 'MB | i bakgrunnen:', len(fh) - len(core), 'filer', mb([r for r in alle if stor(r)]), 'MB')
 open(os.path.join(out, '.nojekyll'), 'w').close()
 
 for root, _, files in os.walk(out):

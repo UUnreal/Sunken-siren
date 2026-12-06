@@ -1,69 +1,105 @@
 // Service worker: gjør at hele nettstedet virker uten nett etter første besøk.
 // Lages av bygg.py, som fyller inn versjon og fillister (plassholderne under) ved bygging.
 // Ingen data sendes noe sted. Den lagrer bare nettstedets egne filer i nettleserens cache.
+//
+// Slik oppdateres spillet (fra 0.18.11):
+// - Hver fil har sin egen hash (FILES). Filene lagres i én fast cache under «adresse?h=<hash>», så en fil som ikke er endret,
+//   lastes ALDRI ned på nytt når en ny versjon kommer. Før ble hele nettstedet (ca. 86 MB) lastet ned for hver versjon,
+//   og på mobil ble installeringen avbrutt før den var ferdig. Da ble telefonen sittende med den gamle koden.
+// - Installeringen henter bare kjernen (sidene, introen, ikoner, ca. 5 MB). Stemmer og musikk hentes i bakgrunnen etterpå.
+// - Sidene (HTML) hentes fra nettet først når det er nett, så spilleren alltid får nyeste kode. Uten nett brukes kopien.
 'use strict';
-const VERSION = '981166e03bde';
-const CACHE = 'siren-' + VERSION;
-// Lastes ned med en gang (norsk spill, forside, musikk, bilder, alle språkversjonene av siden).
-const PRECACHE = ["./", "CHANGELOG.md", "bilder/bibliotek.jpg", "bilder/port.jpg", "bilder/speilsal.jpg", "bilder/taverna.jpg", "bilder/tempel.jpg", "bilder/yacht.jpg", "ikoner/apple-touch-icon.png", "ikoner/ikon-192.png", "ikoner/ikon-512.png", "ikoner/ikon-maskable-512.png", "index.html", "manifest.webmanifest", "spill/index.en.html", "spill/index.html", "spill/lyd/intro.js", "spill/lyd/musikk.js", "spill/lyd/stemmer-japan.js", "spill/lyd/stemmer-karibia.js", "spill/lyd/stemmer-kina.js", "spill/lyd/stemmer-norge.js", "spill/lyd/stemmer-norge2.js", "spill/lyd/stemmer-resten.js", "spill/lyd/stemmer-sahara.js", "spill/lyd/stemmer-skott.js", "spill/"];
-// Stemmer for andre språk (store filer) lastes ned i bakgrunnen etter at spillet er klart,
-// så alle språk virker uten nett, uten at første lasting blir treg.
-const LAZY = ["spill/lyd/stemmer.en.js"];
+const VERSION = 'f0619e513d6b';
+const STORE = 'siren-filer';
+// sti -> hash av innholdet
+const FILES = {"./": "253defb504d4", "CHANGELOG.md": "cd6bc0150e16", "bilder/bibliotek.jpg": "a37cf57a32d8", "bilder/port.jpg": "57be23a74bf7", "bilder/speilsal.jpg": "f97888ca69cd", "bilder/taverna.jpg": "c69f92c8e381", "bilder/tempel.jpg": "d5e2e4acee9d", "bilder/yacht.jpg": "f8ea9cdc233a", "ikoner/apple-touch-icon.png": "627b82b5f782", "ikoner/ikon-192.png": "a7582ab3a4e6", "ikoner/ikon-512.png": "4c31f09d3bf3", "ikoner/ikon-maskable-512.png": "d0053e8505b6", "index.html": "253defb504d4", "manifest.webmanifest": "b5fc0ff93acb", "spill/": "21f674f508d4", "spill/index.en.html": "0d406c557f8d", "spill/index.html": "21f674f508d4", "spill/lyd/intro.js": "f03b9ae727d7", "spill/lyd/musikk.js": "1be742afdfcb", "spill/lyd/stemmer-japan.js": "1b198e64f858", "spill/lyd/stemmer-karibia.js": "72a005102a37", "spill/lyd/stemmer-kina.js": "d892c2ebdcc4", "spill/lyd/stemmer-norge.js": "d80d92a74c98", "spill/lyd/stemmer-norge2.js": "6897754ecc5b", "spill/lyd/stemmer-resten.js": "87c6e9583a2e", "spill/lyd/stemmer-sahara.js": "9fe7d2f8494d", "spill/lyd/stemmer-skott.js": "5c1d1450f027", "spill/lyd/stemmer.en.js": "5101bb96390a"};
+// Hentes under installering (lite). Resten av FILES hentes i bakgrunnen etter at den nye versjonen er i bruk.
+const CORE = ["./", "CHANGELOG.md", "bilder/bibliotek.jpg", "bilder/port.jpg", "bilder/speilsal.jpg", "bilder/taverna.jpg", "bilder/tempel.jpg", "bilder/yacht.jpg", "ikoner/apple-touch-icon.png", "ikoner/ikon-192.png", "ikoner/ikon-512.png", "ikoner/ikon-maskable-512.png", "index.html", "manifest.webmanifest", "spill/index.en.html", "spill/index.html", "spill/lyd/intro.js", "spill/"];
 
-const url = p => new URL(p, self.registration.scope).href;
+const scope = () => self.registration.scope;
+const url = p => new URL(p, scope()).href;
+const key = p => url(p) + '?h=' + FILES[p];
+// Finner stien i FILES for en adresse (uten ?søk). Mapper som «spill/» har sin egen oppføring.
+function pathOf(u) {
+  const s = new URL(scope()), x = new URL(u);
+  if (x.origin !== s.origin || !x.pathname.startsWith(s.pathname)) return null;
+  const p = x.pathname.slice(s.pathname.length) || './';
+  return Object.prototype.hasOwnProperty.call(FILES, p) ? p : null;
+}
 
-// Henter de store språkfilene én og én i bakgrunnen. Trygt å kalle mange ganger.
+async function fetchStore(c, p) {
+  const r = await fetch(url(p), { cache: 'reload' }); // rett fra nettet, ikke fra nettleserens HTTP-cache
+  if (!r.ok) throw new Error(p + ' ' + r.status);
+  await c.put(key(p), r);
+}
+// Henter filene som mangler, én og én. Trygt å kalle mange ganger.
 let topping = null;
 function topUp() {
   return topping || (topping = (async () => {
-    const c = await caches.open(CACHE);
-    for (const p of LAZY) {
-      if (await c.match(url(p))) continue;
-      try { const r = await fetch(url(p), { cache: 'reload' }); if (r.ok) await c.put(url(p), r); } catch (e) { break; } // uten nett: prøv igjen senere
+    const c = await caches.open(STORE);
+    for (const p of Object.keys(FILES)) {
+      if (await c.match(key(p))) continue;
+      try { await fetchStore(c, p); } catch (e) { break; } // uten nett: prøv igjen senere
     }
   })().finally(() => { topping = null; }));
 }
 async function status() {
-  const c = await caches.open(CACHE);
-  let done = 0; for (const p of LAZY) if (await c.match(url(p))) done++;
-  return { version: VERSION, done, total: LAZY.length };
+  const c = await caches.open(STORE), all = Object.keys(FILES);
+  let done = 0; for (const p of all) if (await c.match(key(p))) done++;
+  return { version: VERSION, done, total: all.length };
 }
 
 self.addEventListener('install', e => {
-  // cache: 'reload' henter filene rett fra nettet og ikke fra nettleserens HTTP-cache. Uten dette kunne en ny versjon
-  // få med seg gamle kopier av sidene (GitHub Pages lar nettleseren cache i 10 min), og spilleren ble sittende med gammel kode.
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE.map(p => new Request(url(p), { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(STORE);
+    for (const p of CORE) if (!(await c.match(key(p)))) await fetchStore(c, p);
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys()
-    .then(keys => Promise.all(keys.filter(k => k.startsWith('siren-') && k !== CACHE).map(k => caches.delete(k))))
-    .then(() => self.clients.claim()));
+  e.waitUntil((async () => {
+    // Gamle versjonsvise cacher (siren-<versjon>) fra før 0.18.11 slettes: de tok opptil 86 MB hver.
+    for (const k of await caches.keys()) if (k.startsWith('siren-') && k !== STORE) await caches.delete(k);
+    // Kopier av filer som ikke lenger hører til denne versjonen, slettes.
+    const c = await caches.open(STORE), keep = new Set(Object.keys(FILES).map(key));
+    for (const r of await c.keys()) if (!keep.has(r.url)) await c.delete(r);
+    await self.clients.claim();
+  })());
   topUp();
 });
+
+const isPage = (req, p) => req.mode === 'navigate' || (p !== null && /(\.html|\/)$/.test(p));
 
 self.addEventListener('fetch', e => {
   const req = e.request;
   const u = new URL(req.url);
   // bare egne filer; nedlastbare filer i last-ned/ går rett til nettet
   if (req.method !== 'GET' || u.origin !== self.location.origin || u.pathname.includes('/last-ned/')) return;
+  const p = pathOf(req.url);
   e.respondWith((async () => {
-    const c = await caches.open(CACHE);
-    // ignoreSearch: ?fast o.l. skal ikke gi en ny kopi
-    const hit = await c.match(req, { ignoreSearch: true });
-    if (hit) return hit;
+    const c = await caches.open(STORE);
+    const saved = p ? await c.match(key(p)) : null;
+    if (isPage(req, p)) {
+      // Sider: nett først (maks 6 s), så spilleren alltid får nyeste spillkode. Ellers den lagrede kopien.
+      try {
+        const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+        const res = await fetch(req.url, { cache: 'no-cache', signal: ctl.signal });
+        clearTimeout(t);
+        if (res.ok) return res;
+      } catch (err) { /* uten nett eller for tregt */ }
+      return saved || (await c.match(key('index.html'))) || Response.error();
+    }
+    if (saved) return saved;
     try {
       const res = await fetch(req);
-      if (res.ok && res.type === 'basic') c.put(req, res.clone()); // f.eks. stemmer for et nytt språk
+      if (p && res.ok && res.type === 'basic') c.put(key(p), res.clone());
       return res;
-    } catch (err) {
-      if (req.mode === 'navigate') return (await c.match(url('index.html'))) || Response.error();
-      return Response.error();
-    }
+    } catch (err) { return Response.error(); }
   })());
 });
 
-// Sidene spør om status; svaret sier hvor mange språk som er klare uten nett.
+// Sidene spør om status; svaret sier hvor mange filer som er klare uten nett (done/total).
 self.addEventListener('message', e => {
   if (e.data !== 'status' || !e.source) return;
   e.waitUntil(status().then(st => { e.source.postMessage(st); if (st.done < st.total) return topUp().then(status).then(s2 => e.source.postMessage(s2)); }));
