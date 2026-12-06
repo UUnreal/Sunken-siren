@@ -30,7 +30,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.9 beta · 6 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.10 beta · 6 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -5462,7 +5462,9 @@ function nAnte(x,y){if(!vis(x-30,60))return;X.save();X.translate(x,y);X.scale(2.
 // Saltstraumen og fyret (0.18.8). Erstatter nMalstrom og nFyr (senere deklarasjon vinner).
 // Saltstraumen (SNL): sundet er ca. 150 m bredt og 3 km langt, strømmen går opptil 20 knop og danner malstrømmer opptil 10 m i diameter.
 // Vi ser tvers over sundet: fjern bredd ved horisonten, grønnblått vann som raser forbi, flere virvler og én stor nær land (ca. 10 m).
-// Saltstraumbrua er IKKE med: den åpnet først i 1979, og spillet foregår i 1934.
+// Saltstraumbrua er med etter ønske fra Jørund (2026-12-06), selv om den åpnet først i 1979 og spillet foregår i 1934.
+// Brua (Statens vegvesen/SNL): fritt frambygg i betong, 768 m lang, hovedspenn 160 m, seilingshøyde 41 m. Vi ser den fra siden et stykke unna:
+// brua står midt ute i sundet og dekker 440 enheter, så 41 m blir ca. 23 enheter over vannet og hovedspennet ca. 92 enheter (begge hovedpilarene synes i bildet). Kassebjelken er dypest over hovedpilarene.
 function nMalstrom(cx){if(!vis(cx-230,460))return;const s=skyNow(),x0=cx-220,x1=cx+220,yT=160,yB=206,fade=x=>Math.max(0,Math.min(1,(x-x0)/50,(x1-x)/50));
  // fjern bredd (Knaplundsida): lave åser med snø, gran og et par hus
  for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;const h=16+8*Math.sin(x*.021)+5*Math.sin(x*.057+1);X.globalAlpha=f;Rr('#3c4652',x,yT-h,2,h+2);Rr('#e6edf4',x,yT-h,2,Math.max(1,h*.35));if(((x*13)%11)<4)Rr('#26302a',x,yT-h*.6+((x*7)%4),2,3+((x*5)%3))}
@@ -5470,6 +5472,17 @@ function nMalstrom(cx){if(!vis(cx-230,460))return;const s=skyNow(),x0=cx-220,x1=
  // vannet: strie, grønnblå strømmer, mørkere nær oss
  for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;X.globalAlpha=f;const g=X.createLinearGradient(0,yT,0,yB);g.addColorStop(0,'#5d7f86');g.addColorStop(.5,'#2f5a5e');g.addColorStop(1,'#1d3a40');X.fillStyle=g;X.fillRect(x,yT,2,yB-yT)}
  X.globalAlpha=1;
+ // Saltstraumbrua: L = 380 enheter = 768 m, dvs. ca. 0,495 enhet per meter
+ {const L=440,bx=cx+10-L/2,yW=yT+9,m=L/768,dy=t=>yW-8-(41*m-8)*(1-(2*t-1)**2), // brua står midt ute i sundet, 440 enheter = 768 m: dekket stiger i en jevn bue fra landkarene til 41 m over vannet midt i hovedspennet
+  dk=t=>{const u=Math.abs(t-.5),p=.104;return u<p?2.6+4*(u/p)**2:Math.max(2.2,6.6-(u-p)*12)}; // kassebjelkens dybde: tykk ved hovedpilarene, slank midt i spennet (hovedspenn 160 m = 0,208 av lengden)
+  const nt=n=>bx+n*L;X.globalAlpha=1;
+  // pilarer: to hovedpilarer ved strandkantene av hovedspennet og slankere pilarer i sidespennene
+  [.396,.604].forEach(t=>{const x=nt(t),y=dy(t)+dk(t);Rr('#9aa0a6',x-3.5,y,7,yW+2-y);Rr('#7c8288',x+1.5,y,2,yW+2-y);Rr('#c8ced2',x-3.5,y,1,yW+2-y);X.globalAlpha=.7;Rr('#f4fafc',x-5,yW+1+Math.sin(T*5+x),10,1);X.globalAlpha=1});
+  [.1,.2,.3,.7,.8,.9].forEach(t=>{const x=nt(t),y=dy(t)+dk(t);Rr('#a6acb2',x-1.5,y,3,yW+1-y)});
+  // brudekket: øvre kant + undersiden etter dybden, med skygge under
+  for(let i=0;i<=L;i+=1){const t=i/L,x=bx+i,y=dy(t),d=dk(t);Rr('#d6dade',x,y,1,1.2);Rr('#b4babe',x,y+1.2,1,d-1.2);Rr('#868c92',x,y+d-.8,1,.8);if(i%3==0)Rr('#eef2f4',x,y-1,1,.6)}
+  // lys på brua om natta
+  if(s.night>.3)for(let i=6;i<L;i+=12){const t=i/L;X.globalAlpha=s.night;C_('#ffe8a0',bx+i,dy(t)-2,.9);X.globalAlpha=1}}
  // strømstriper: fart øker mot oss (perspektiv); flo går mot øst
  for(let i=0;i<140;i++){const d=(i*37%46)/46,y=yT+1+d*(yB-yT-3),sp=20+d*120,L=3+d*12,x=x0+((i*97+T*sp)%(x1-x0));const f=fade(x);if(!f)continue;X.globalAlpha=f*(.35+.4*((i*7)%3)/2);Rr(i%5?'#cfe6ea':'#ffffff',x,y,L,d>.6?2:1)}
  // stående bølger og kok
