@@ -27,10 +27,11 @@ head = ('<meta http-equiv="Content-Security-Policy" content="%s">\n<meta name="r
         '<link rel="manifest" href="../manifest.webmanifest">\n<link rel="icon" href="../ikoner/ikon-192.png">\n'
         '<link rel="apple-touch-icon" href="../ikoner/apple-touch-icon.png">\n' % GAME_CSP)
 # Registrerer service workeren (offline) også når spilleren går rett til spillet.
+# Ikke last på nytt etter at spilleren har trykket i introen (window.__introTap), ellers må språket velges to ganger.
 # Når en ny versjon er lastet ned, lastes siden på nytt, men bare mens startskjermen vises (ikke midt i spillet).
 SW_REG = ("<script>if('serviceWorker'in navigator){const h=!!navigator.serviceWorker.controller;"
           "navigator.serviceWorker.addEventListener('controllerchange',()=>{const t=document.getElementById('title');"
-          "if(h&&t&&getComputedStyle(t).display!=='none')location.reload()});"
+          "if(h&&t&&getComputedStyle(t).display!=='none'&&!window.__introTap)location.reload()});"
           "navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}</script>")
 
 
