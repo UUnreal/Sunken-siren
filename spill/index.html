@@ -35,14 +35,14 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Karibia, 1934. Professor Julian Vance jakter på Solskiven fra det sunkne tempelet. Han er dramatisk overkvalifisert for alt unntatt det fysiske.</p>
 <p style="opacity:.75;font-size:14px">Trykk for å gå. Velg et verb, så en ting. Trykk på én ting i sekken og så en annen for å kombinere. 👁 viser alt du kan trykke på. Lyd på!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">Nytt spill</button> <button id="bCont" style="display:none">Fortsett</button> <button id="bKode">💾 Har kode</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.12 beta · 6. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Musikk laget med Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">Nytt spill</button> <button id="bCont" style="display:none">Fortsett</button> <button id="bKode">💾 Har kode</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.14 beta · 6. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Musikk laget med Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Spill av signalet</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Svar</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Søk</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Leksikon</button> <button id="cX" style="background:var(--vb)">Lukk</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 Reisen rundt jorda</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Lukk</button></div>
 <div class="ov" id="end" style="display:none"><h1 id="endH"></h1><p id="endTxt" style="white-space:pre-line"></p><button id="endB"></button></div>
 <script id="imu" src="lyd/intro.js" async></script>
 <script id="vo">(function(){var D=["norge", "norge2", "karibia", "sahara", "skott", "japan", "kina"],c=26;try{c=JSON.parse(localStorage.getItem('siren')).ch||26}catch(e){}var r=c<=25?'karibia':c<=30?'norge':c<=40?'norge2':c<=55?'sahara':c<=115?'skott':c<=130?'japan':c<=145?'kina':'norge',i=D.indexOf(r),o=[r,'resten'].concat(D.slice(i+1),D.slice(0,i));window.VO=window.VO||{};window.VOP=o.length;(function n(){var f=o.shift();if(!f){window.VOP=0;return}var s=document.createElement('script');s.src='lyd/stemmer-'+f+'.js';s.onload=s.onerror=function(){window.VOP=o.length;if(!window.MU&&!document.getElementById('mu')){var m=document.createElement('script');m.id='mu';m.src='lyd/musikk.js';document.head.appendChild(m)}n()};document.head.appendChild(s)})()})()</script>
-<script type="text/plain" id="js-en">(function(){var M={"Relic of the": "Relic of the", "Sunken Siren": "Sunken Siren", "Karibia, 1934. Professor Julian Vance jakter på Solskiven fra det sunkne tempelet. Han er dramatisk overkvalifisert for alt unntatt det fysiske.": "Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.", "Trykk for å gå. Velg et verb, så en ting. Trykk på én ting i sekken og så en annen for å kombinere. 👁 viser alt du kan trykke på. Lyd på!": "Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!", "Nytt spill": "New game", "Fortsett": "Continue", "💾 Har kode": "💾 I have a code", "▶ Spill av signalet": "▶ Play the signal", "Svar": "Answer", "💡 Hint": "💡 Hint", "🔎 Søk": "🔎 Search", "📖 Wikipedia": "📖 Wikipedia", "📚 Leksikon": "📚 Encyclopedia", "Lukk": "Close", "Tilbake": "Back", "🇳🇴 Norsk": "🇳🇴 Norsk", "🇬🇧 English": "🇬🇧 English", "🌍 Reisen rundt jorda": "🌍 The journey around the world", "Kloden": "Globe", "Avslutt": "Quit", "Lagre": "Save", "Musikk laget med Meta MusicGen (CC-BY-NC 4.0)": "Music made with Meta MusicGen (CC-BY-NC 4.0)", "Versjon 0.18.12 beta · 6. des 2026": "Version 0.18.12 beta · 6 Dec 2026"},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())if(M[n.nodeValue])n.nodeValue=M[n.nodeValue];document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(function(e){['aria-label','title','placeholder'].forEach(function(a){var v=e.getAttribute(a);if(v&&M[v])e.setAttribute(a,M[v])})})})();
+<script type="text/plain" id="js-en">(function(){var M={"Relic of the": "Relic of the", "Sunken Siren": "Sunken Siren", "Karibia, 1934. Professor Julian Vance jakter på Solskiven fra det sunkne tempelet. Han er dramatisk overkvalifisert for alt unntatt det fysiske.": "Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.", "Trykk for å gå. Velg et verb, så en ting. Trykk på én ting i sekken og så en annen for å kombinere. 👁 viser alt du kan trykke på. Lyd på!": "Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!", "Nytt spill": "New game", "Fortsett": "Continue", "💾 Har kode": "💾 I have a code", "▶ Spill av signalet": "▶ Play the signal", "Svar": "Answer", "💡 Hint": "💡 Hint", "🔎 Søk": "🔎 Search", "📖 Wikipedia": "📖 Wikipedia", "📚 Leksikon": "📚 Encyclopedia", "Lukk": "Close", "Tilbake": "Back", "🇳🇴 Norsk": "🇳🇴 Norsk", "🇬🇧 English": "🇬🇧 English", "🌍 Reisen rundt jorda": "🌍 The journey around the world", "Kloden": "Globe", "Avslutt": "Quit", "Lagre": "Save", "Musikk laget med Meta MusicGen (CC-BY-NC 4.0)": "Music made with Meta MusicGen (CC-BY-NC 4.0)", "Versjon 0.18.14 beta · 6. des 2026": "Version 0.18.14 beta · 6 Dec 2026"},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())if(M[n.nodeValue])n.nodeValue=M[n.nodeValue];document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(function(e){['aria-label','title','placeholder'].forEach(function(a){var v=e.getAttribute(a);if(v&&M[v])e.setAttribute(a,M[v])})})})();
 
 // Del 1 = kapittel 1-100 (Karibia til Nordpolen), Del 2 = 101-LMAX (sju nye land). Etter LMAX kommer ekspedisjonsmodus.
 const LMAX=205;
@@ -9328,22 +9328,32 @@ function havRad(o,k){const N=o.N,d=(k+1)/N,H=o.y1-o.y0,R=hsh(k*3.7+.5),st=(o.st|
    // inn = havet sett fra land (brenninger): bølgene ruller inn mot oss rekke for rekke. Ellers (skip, båtreise, innsjøer) ser vi bølgene fra siden og de går bortover.
    // retning: bølgene kommer inn mot land (fase fra avstanden z), og langs rekka får de et bølgetall som følger rekkas synlige bølgelengde L
    // (kortere bølger ∝ fr², fordi k ∝ ω²). Noen komponenter går mot vinden, så sjøen krysser seg og blir urolig, aldri et jevnt mønster.
-   sn=inn?(.35+.8*h2):Math.cos((h2-.5)*(.4+.8*Math.min(1,(fr-.8)/1.4))),kx=w*fr*fr*sn*(o.xl||1),kz=kk*Math.cos(.22*(wd-.3)+(h2-.5)*(.5+.9*Math.min(1,(fr-.8)/1.4)));
+   sn=inn?(.35+.8*h2):Math.cos((h2-.5)*(.4+.8*Math.min(1,(fr-.8)/1.4))),kx=w*fr*fr*sn*(o.xl||1)*(inn?.3+.25*st:1),kz=kk*Math.cos(.22*(wd-.3)+(h2-.5)*(.5+.9*Math.min(1,(fr-.8)/1.4)));
    const am=c[1]*(inn?1:Math.pow(c[0],-1.6));K.push(kx,(inn?kz*z:R*40+k*1.7)+h1*31.4+i*2.1,omi,am);an+=am*am/2}
  // amplitudene skaleres så summen har samme spredning uansett hvor mange bølger rekka har (fjerne rekker har færre)
  an=1/(1.5*Math.sqrt(an));for(let i=3;i<K.length;i+=4)K[i]*=an;
  // krapp sjø (vindbølger på 1–3 m) som river opp flatene, med fart fra spredningsrelasjonen
  const Lc=Math.max(5*px,L*(.3+.1*R)),kc=6.2832/Lc,cc=Math.sqrt(9.81*(Lc/ppm)/6.2832)*ppm*.6,amc=(.12+.16*wd+.05*st);
- // rest(e,x): fra summen e til [høyde 0–1,2, krapp sjø, brekkmål]
- const rest=(e,x)=>{const h=Math.max(0,Math.min(1.25,(e+1)*.5)),pc=Math.pow(h,p),
+ // Bølgeformen (v0.18.14): ekte havbølger er ikke spisse trekanter. Etter Gerstner (1802) og Stokes (1847) beveger vannet seg i sirkler, så toppene blir
+ // smale og avrundede og dalene brede og flate (trochoide). Vi flytter hvert punkt sidelengs med summen av sirkelbevegelsene (Gerstner), holder
+ // brattheten under knekkpunktet (k·a < 0,8, ellers blir toppen en spiss), og i vind lener toppen seg framover så fronten blir bratt og baksiden slak,
+ // slik bølger ser ut rett før de brekker. Til slutt måles høyden på nytt i jevne punkter langs rekka.
+ let GB=0;for(let i=0;i<K.length;i+=4)GB+=Math.abs(K[i])*A*.525*K[i+3];
+ const GQ=Math.min(1,.8/Math.max(1e-6,GB))*(.6+.25*st+.15*wd),GL=lean*A*(inn?.12:.3),
+  rest=(e,x)=>{const h=Math.max(0,Math.min(1.25,(e+1)*.5)),pc=h*(1+.12*st*(h-1)),
     c2=(1+Math.cos(kc*(x-cc*o.t)+R*20))*.5,c3=(1+Math.cos(kc*1.71*(x+cc*.55*o.t)+R*9))*.5,
     // skumtoppene kommer og går: en langsom flekkvis variasjon langs rekka (et par sekunders levetid) bestemmer hvor kammen brekker
-    n=.5+.5*Math.sin(x*w*.43+o.t*om*.9+R*13)*Math.cos(x*w*.17-o.t*om*.37+R*7);
-   return[pc,(Math.pow(c2,p+.6)*.7+Math.pow(c3,p+1)*.3)*amc*(.4+.6*n),Math.min(1,pc*(.45+.6*n))]};
- const f=x=>{let e=0;for(let i=0;i<K.length;i+=4)e+=K[i+3]*Math.cos(K[i]*x+K[i+1]+K[i+2]*o.t);return rest(e,x)};
- // fa: samme som f for n jevne punkter fra x0, men summen regnes med rotasjon (to multiplikasjoner per bølge og punkt i stedet for en cosinus) – raskt på mobil
- const fa=(x0,dx,n,cb)=>{const E=new Float32Array(n);for(let i=0;i<K.length;i+=4){const th=K[i]*x0+K[i+1]+K[i+2]*o.t,am=K[i+3],cd=Math.cos(K[i]*dx),sd2=Math.sin(K[i]*dx);let c=Math.cos(th),s=Math.sin(th);
-   for(let j=0;j<n;j++){E[j]+=am*c;const c1=c*cd-s*sd2;s=s*cd+c*sd2;c=c1}}for(let j=0;j<n;j++){const v=rest(E[j],x0+j*dx);cb(v[0],v[1],v[2])}};
+    n=.5+.5*Math.sin(x*w*1.9+o.t*om*.9+R*13)*Math.cos(x*w*.73-o.t*om*.37+R*7);
+   return[pc,(c2*c2*.7+c3*c3*c3*.3)*amc*(.4+.6*n),Math.min(1,Math.pow(h,p)*(.45+.6*n))]};
+ const ES=x=>{let e=0,s=0;for(let i=0;i<K.length;i+=4){const th=K[i]*x+K[i+1]+K[i+2]*o.t;e+=K[i+3]*Math.cos(th);s+=K[i+3]*Math.sin(th)}return[e,s]};
+ // f(x): finn punktet på overflaten som havner i x (to steg baklengs gjennom forskyvningen)
+ const f=x=>{let xp=x,e=0;for(let it=0;it<3;it++){const[E,S]=ES(xp);e=E;const X=xp-GQ*A*.525*S-GL*Math.max(0,(E+1)*.5);xp+=x-X}return rest(e,x)};
+ // fa: n jevne punkter fra x0. Summene regnes med rotasjon (to multiplikasjoner per bølge og punkt i stedet for cos/sin) – raskt på mobil
+ const fa=(x0,dx,n,cb)=>{const M=Math.ceil((A*1.3+GL)/dx)+2,N2=n+2*M,p0=x0-M*dx,E=new Float32Array(N2),S=new Float32Array(N2);
+   for(let i=0;i<K.length;i+=4){const th=K[i]*p0+K[i+1]+K[i+2]*o.t,am=K[i+3],cd=Math.cos(K[i]*dx),sd2=Math.sin(K[i]*dx);let c=Math.cos(th),s=Math.sin(th);
+    for(let j=0;j<N2;j++){E[j]+=am*c;S[j]+=am*s;const c1=c*cd-s*sd2;s=s*cd+c*sd2;c=c1}}
+   const X=new Float32Array(N2);let mx=-1e9;for(let j=0;j<N2;j++){let v=p0+j*dx-GQ*A*.525*S[j]-GL*Math.max(0,(E[j]+1)*.5);if(v<mx+.01)v=mx+.01;X[j]=mx=v}
+   let q=0;for(let i=0;i<n;i++){const x=x0+i*dx;while(q<N2-2&&X[q+1]<x)q++;const u=Math.max(0,Math.min(1,(x-X[q])/Math.max(.01,X[q+1]-X[q]))),e=E[q]+(E[q+1]-E[q])*u,v=rest(e,x);cb(v[0],v[1],v[2])}};
  return{d,yb,A,L,w,om,p,lean,st,wd,Tp,ppm,y:x=>{const[a,b]=f(x);return yb+A*.3-A*(a*1.05+b)},br:x=>f(x)[2],f,fa}}
 // Høyden på havflaten der en båt ligger (rad = 0-1, fra horisonten til nærmest)
 function havY(o,x,d){havInit(o);const r=havRad(o,Math.min(o.N-1,Math.max(0,Math.round(d*o.N-1))));return r.y(x)}
@@ -9351,6 +9361,22 @@ function havInit(o){if(o.N)return o;const px=o.px||1;o.mag=o.mag==null?1:o.mag;o
 // g = tegneflate. o = {x0,x1,y0,y1,t, st: storm 0-1, wd: vind 0-1, pal: navn i HAVP, sky: himmelfarge ved horisonten (#rrggbb), px: pikselstørrelse,
 //  mag: HAVM-verdi, sun:{x,k} solglitter, shore:1 brenninger mot land, rocks:[x..] sprut mot fjell (ry = fjellfoten), rows:[fra,til] for å tegne en båt mellom rekkene,
 //  base:0 hopper over bunnfargen (andre kall for de fremste rekkene), shallow: 0-1 turkis over sandbunn nær land, lk: bølgelengde-faktor}
+// Sjøsprøyt-søyle: q = 0–1 gjennom livet. Myke, hvite skyer som bølger seg oppover og utover, dråper som faller, og et skumteppe ved foten.
+// HSPD = 1: søylene samles i HSPR og tegnes av havSprutFlush() etter landet (så de står foran fjellet/neset de slår mot).
+const HSPR=[];let HSPD=0;
+function havSprut(g,x,yb,Hs,q,wd,px,foam,sd){if(HSPD){HSPR.push([x,yb,Hs,q,wd,px,foam,sd]);return}
+ const fc=[1,3,5].map(i=>parseInt(foam.slice(i,i+2),16)).join(','),fade=Math.pow(1-q,1.2),wh='rgb('+fc+')',sh='rgba('+fc.split(',').map(v=>v*.62|0).join(',')+',1)';g.fillStyle=wh;
+ // stråler: 9 fingre av vann som skytes opp i vifte, bremses, blåses med vinden og faller; hodet er tett og hvitt, halen løser seg opp i røyk
+ const NF=Hs>30*px?7:4,NI=Hs>30*px?7:5;for(let f=0;f<NF;f++){const a=hsh(f*1.31+sd),b=hsh(f*2.77+sd),th=(a-.5)*1.1+.15*wd,vz=(.35+.65*b)*Math.cos(th),vx=Math.sin(th)*.6;
+  for(let i=0;i<NI;i++){const s=q*(1-i*.13);if(s<=0)break;const ss=Math.min(1.6,s*1.6),hz=Hs*vz*(2*ss-ss*ss)*(ss>1?1:1),hy=Math.max(0,hz),
+    xx=x+Hs*(vx*ss+wd*.55*ss*ss*(.5+b)),r=px*(1+i*.3)+Hs*.026*(1+ss*1.6)*(.5+.9*b),al=fade*(1-i*.11)*(.55+.4*b)*(1-.45*ss/1.6);
+   g.fillStyle=sh;g.globalAlpha=al*.55;g.beginPath();g.arc(xx+r*.25,yb-hy+r*.3,r*.9,0,6.3);g.fill();g.fillStyle=wh;g.globalAlpha=al;g.beginPath();g.arc(xx-r*.2,yb-hy-r*.2,r*.75,0,6.3);g.fill()}}
+ // tung, hvit kjerne der bølgen knuses, og en sky av fin sprøyt som henger igjen og driver av med vinden
+ for(let j=0;j<6;j++){const a=hsh(j*4.1+sd),b=hsh(j*6.3+sd),h=Hs*(.08+.35*b)*Math.sin(Math.min(1,q*2.2)*Math.PI*.5),r=Hs*(.07+.08*a)*(.6+q),al=fade*(.5+.3*a);
+  g.globalAlpha=al*.5;g.beginPath();g.ellipse(x+(a-.5)*Hs*.35+wd*Hs*.4*q*q,yb-h,r*1.3,r,0,0,6.3);g.fill()}
+ if(q>.3){const f=(q-.3)/.7;g.globalAlpha=.85*(1-f);for(let j=0;j<14;j++){const a=hsh(j*3.9+sd),b=hsh(j*5.3+sd),dx=(a-.5)*Hs*.8+wd*Hs*f*(.6+.6*b),dy=Hs*(.2+.8*b)*(1-f*f*1.3);if(dy>0)g.fillRect(x+dx,yb-dy,px,px*(1+f*2))}}
+ g.globalAlpha=.6*Math.sin(Math.min(1,q*2.5)*Math.PI*.5)*(1-q);g.beginPath();g.ellipse(x+wd*Hs*.1*q,yb-px,Hs*(.1+.18*q),Math.max(px*1.5,Hs*.045),0,0,6.3);g.fill();g.globalAlpha=1}
+function havSprutFlush(g){for(const a of HSPR){HSPD=0;havSprut(g,...a)}HSPR.length=0;HSPD=0}
 function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;if(x1<=x0||H<3)return;
  const t=o.t,st=(o.st||0)*o.mag,wd=Math.min(1,o.wd||0),P=HAVP[o.pal]||HAVP.nord,px=o.px||1,N=o.N,step=Math.max(1,o.step||2*px);
  const nt=o.night||0,dk=c=>mixC(mixC(c,'#151c22',st*.5),'#03050b',nt*.55),sky=o.sky||'#9ab0c0',deep=dk(P.deep),mid=dk(P.mid),glass=mixC(dk(P.glass),'#8aa4a0',st*.2),foam=mixC(P.foam,'#6a7888',nt*.45),fc=[1,3,5].map(i=>parseInt(foam.slice(i,i+2),16)).join(','),fa=al=>'rgba('+fc+','+al+')',hz=mixC(mixC(sky,'#ffffff',.08),P.mid,.3+st*.2),lite=mixC(sky,'#ffffff',.45);
@@ -9367,9 +9393,9 @@ function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;i
   const hl=Math.max(1,px*(d<.4?1:1.5));
   for(let i=1;i<Y.length-1;i++){const x=xs+i*step,y=Y[i],b=BR[i],up=Y[i-1]-Y[i+1];
    // himmelen speiler seg i toppen og på skråningen som vender mot oss; fjerne rekker får tynne lyse linjer (slik havet ser ut mot horisonten)
-   if((b>.5&&st<.3&&hsh(x*.53+k*3)>.3)||(d<.5&&up>0&&hsh(x*.37+k)>.7))LI[d<.5?0:1].push(x,y,step,hl);
+   if((b>.5&&st<.3&&hsh(x*.53+k*3)>.3)||(d<.5&&st<.3&&up>0&&hsh(x*.37+k)>.7))LI[d<.5?0:1].push(x,y,step,hl);
    // i storm får hver bølgerygg en lys kant, så skummet sitter på en tydelig bølgekropp og ikke svever løst
-   else if(st>.3&&d>.25&&b>.12)LI[1].push(x,y,step,hl);
+   else if(st>.3&&d>.25&&b>.4&&hsh(x*.29+k)>.4)LI[1].push(x,y,step,hl);
    // små krusninger på flatene (kapillærbølger) bryter speilingen opp
    if(d>.3&&hsh(Math.floor(x/(step*3))*1.7+k*9.1+Math.floor(t*R.om*.4))>.86)LI[0].push(x,y+A*(.35+hsh(x+k)*.4)+px,step*2,px);
    // solglitter: en sti av blink under sola, bredere jo nærmere
@@ -9388,12 +9414,12 @@ function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;i
      g.lineJoin='round';g.globalAlpha=al*.28;g.strokeStyle=foam;g.lineWidth=px*(2+2*st);g.stroke(pa);
      const FG=g.createLinearGradient(0,yt,0,yb2+px);FG.addColorStop(0,fa(1));FG.addColorStop(.4,fa(.92));FG.addColorStop(1,fa(.12));g.globalAlpha=al;g.fillStyle=FG;g.fill(pa);
      if(st>.35&&j-i>2){g.globalAlpha=.55;g.fillStyle=cM;for(let q=0;q<5;q++){const u=hsh(q*3.3+k+i),v=hsh(q*7.1+i+k*.3),qx=i+((j-i)*u|0),hx=xs+qx*step;g.fillRect(hx,Y[qx]+(yb2-Y[qx])*(.35+.4*v),px*(1+(q%2)),px)}}
-     if(st>.45&&d>.4){const mx=xs+m*step,dr=(t*.9+hsh(m+k))%1;g.globalAlpha=.16*st*(1-dr);g.fillStyle=foam;g.beginPath();g.ellipse(mx+dr*A*1.2+A*.2,Y[m]-A*(.08+.25*dr),Math.max(px*3,(j-i)*step*.45+A*.3*dr),Math.max(px*2,A*(.07+.1*dr)),0,0,6.3);g.fill()}
+     if(st>.4&&d>.35){const mx=xs+m*step;g.fillStyle=foam;for(let e=0;e<3;e++){const dr=(t*(.7+.25*e)+hsh(m+k+e*3.3))%1,sz=(j-i)*step*.3+A*(.2+.35*dr);g.globalAlpha=(.1+.12*st)*(1-dr);g.beginPath();g.ellipse(mx+dr*A*(1.2+.6*wd)+A*.2+e*px*3,Y[m]-A*(.08+.4*dr*(1+.3*e)),Math.max(px*3,sz),Math.max(px*2,A*(.08+.14*dr)),0,0,6.3);g.fill()}}
      g.globalAlpha=1;
      if(st>.25)for(let q=0;q<bot.length;q+=2)if(hsh(q*1.9+k+i)>.55)B[2].push(bot[q]+(hsh(q+k)-.5)*step*3,bot[q+1]+px*(1+hsh(q*3+k)*4)*(1+st),step*(1+hsh(q+i)*2),px)}
     i=j+1}g.globalAlpha=1}
   // skumstriper langs vinden på baksidene (kuling og storm)
-  if(st>.4){const M=Math.ceil((x1-x0)/R.L*3.5*st);for(let i=0;i<M;i++){const W=x1-x0+R.L,sx=x0-R.L*.5+((hsh(k*13+i)*W+t*R.om*R.L*.05)%W),y=R.y(sx)+A*(.25+.45*hsh(i*2.3+k)),l=R.L*(.12+.3*hsh(i+k*.7))*st;B[2].push(sx,y,l,px);if(hsh(i*5+k)>.5)B[2].push(sx+l*.3,y+px*2,l*.5,px)}}
+  if(st>.4){const M=Math.ceil((x1-x0)/R.L*3.5*st);for(let i=0;i<M;i++){const W=x1-x0+R.L,sx=x0-R.L*.5+((hsh(k*13+i)*W+t*R.om*R.L*.05)%W),y=R.y(sx)+A*(.25+.45*hsh(i*2.3+k)),l=R.L*(.12+.3*hsh(i+k*.7))*st;for(let q=0;q<l;q+=px*2)if(hsh(q*.71+i*3.1+k)>.4)B[2].push(sx+q,y+Math.sin(q*.21/px+i)*px*1.5,px*(1+hsh(q+i)*2.5),px*(1+(hsh(q*1.9+i)>.8)))}}
   // gammelt skum (blonder) som flyter på de nære bølgeflatene etter at toppene har brukket
   if(st>.4&&d>.5){const M=Math.ceil((x1-x0)/R.L*4*st),W=x1-x0+R.L;for(let i=0;i<M;i++){const cx=x0-R.L*.5+((hsh(k*7+i*1.3)*W+t*R.om*R.L*.04)%W),cy=R.y(cx)+A*(.35+.5*hsh(i+k*2.1)),pw=R.L*(.08+.12*hsh(i*3+k)),ph=Math.max(px*2,A*.12);
    for(let j=0;j<9;j++){const a=hsh(i*11+j*1.7+k),c=hsh(i*5+j*2.9+k);B[2].push(cx+(a-.5)*pw*2,cy+(c-.5)*ph,px*(1+(j%3))*1.5,px)}}}
@@ -9426,17 +9452,25 @@ function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;i
      const lc=yS+(yF-yS)*hsh(cx*.31+n*1.7);if(lc<yc&&hsh(cx*.17+n*5.3+Math.floor(q*4))>.5-.25*st)FC.push(x,lc,step*(1+hsh(cx+n)*2),px)}
     else if(a>=1.5){// oppskylling og tilbakesug: et tynt skumteppe med blondekant som trekker seg tilbake og etterlater en blank, våt stripe
      const q=(a-1.5)/.7,ye=y1-px*(1.5+3*hn)*(1-q*q);if(q<.8&&hsh(cx*.41+n*2.9)>q*.7)FB.push(x,ye,step,px);if(hsh(cx*.23+n)>.5)FC.push(x,ye+px*(1+hsh(cx*1.9)*2),step,px);GL.push(x,ye+px,step,Math.max(px,(y1-ye)*.6))}}}
+  // storm: brenningssonen er dekket av skum (marmorert, flekkvis) og bølgene som slår inn i fjæra kaster sjøsprøyt til værs
+  if(st>.3)for(let x=xs;x<=xe;x+=step*2)for(let yy=yS;yy<y1;yy+=px*3)if(hsh(Math.floor(x/(3*px))*1.37+Math.floor(yy/(2*px))*7.7+Math.floor(t*.6+x*.013/px))>.8-.3*st)FC.push(x,yy,step*(1+(hsh(x+yy)>.5)),px);
+  for(let sx=Math.floor(xs/(46*px))*46*px,np=0;sx<=xe&&np<3;sx+=46*px){if(hsh(sx*.13+sd)<.4-.2*st)continue;const ps=Math.sin(sx*.0061/px+sd)*.5+Math.sin(sx*.017/px+1.7+sd)*.22+Math.sin(sx*.041/px+sd*2)*.05+sx*.0022/px,
+    u=(t+Tp*(.24*Math.sin(t*1.3/Tp+sx*.0031/px+sd)+.14*Math.sin(t*.53/Tp+sx*.0013/px+2.1)))/Tp+ps;
+   for(let j=0;j<2;j++){const n=Math.floor(u)-j,a=u-Math.floor(u)+j;if(a<1.15||a>1.95||hsh(n*4.1+sx*.07)<.55-.35*st)continue;const hn=.4+.6*hsh(n*1.37+sd+sx*.01);
+    np++;havSprut(g,sx+(hsh(n+sx)-.5)*30*px,y1-px,zh*(.6+3.2*st)*hn,(a-1.15)/.8,wd,px,foam,n*3.7+sx)}}
   const dr2=(c,L,al)=>{if(!L.length)return;g.globalAlpha=al;g.fillStyle=c;g.beginPath();for(let i=0;i<L.length;i+=4)g.rect(L[i],L[i+1],L[i+2],L[i+3]);g.fill()};
   dr2(cF,BD,.9);dr2(cG,GL,.3+.3*(1-nt));dr2(foam,FC,.55);dr2(foam,FB,.78);dr2(foam,FA,.96);dr2(foam,SP,.6);g.globalAlpha=1}
- // sprut mot fjell og skjær: bølgen slår inn, kaster en hvit søyle opp og faller ned igjen
- if(o.rocks)for(const rx of o.rocks){if(rx<x0-60*px||rx>x1+60*px)continue;const per=havTp(o)*(.55+.2*hsh(rx)),q=(t/per+hsh(rx))%1;if(q>.65)continue;const qq=q/.65,Hs=H*(.12+.85*st)*(.7+.3*hsh(rx+Math.floor(t/per))),ry=o.ry||y1;
-  for(let j=0;j<22;j++){const a=hsh(j*1.3+rx),sx=rx+(a-.5)*Hs*.9*qq+wd*qq*Hs*.4,sy=ry-Hs*Math.sin(Math.min(1,qq*(1.1+a*.4))*Math.PI)*(.4+.6*hsh(j*2.7+rx)),sz=px*(1+(j%3));B[qq<.4?0:qq<.75?1:2].push(sx,sy,sz,sz)}}
+ // sprut mot fjell og skjær (v0.18.13): når en bølge treffer, eksploderer den i en hvit søyle av sjøsprøyt som stiger høyt (i storm mange meter over
+ // fjellet, som på bildene fra Nord-Norge), blåses av vinden og faller ned igjen. Hver bølge er ulik: noen bommer, noen er enorme, og takten er aldri fast.
+ if(o.rocks){const Tp=havTp(o),ry=o.ry||y1;for(const rx of o.rocks){if(rx<x0-90*px||rx>x1+90*px)continue;
+  const tw=t+Tp*(.3*Math.sin(t*1.1/Tp+rx)+.15*Math.sin(t*.47/Tp+rx*.3)),u=tw/Tp+hsh(rx)*3,n=Math.floor(u),q=(u-n)/.8;if(q>1)continue;const hn=hsh(n*1.7+rx);if(hn<.22)continue;
+  const Hs=H*(.28+.15*wd+1.75*st)*(.4+.6*hn)*(hsh(n*3.1+rx)>.85?1.45:1);havSprut(g,rx+(hsh(n+rx*.3)-.5)*12*px,ry,Hs,q,wd,px,foam,n*7.3+rx)}}
  const dr=(c,L,a)=>{if(!L.length)return;g.globalAlpha=a;g.fillStyle=c;g.beginPath();for(let i=0;i<L.length;i+=4)g.rect(L[i],L[i+1],L[i+2],L[i+3]);g.fill()};
  dr(lite,LI[0],.18+.12*(1-st));dr(lite,LI[1],.28+.12*(1-st));if(o.sun)dr('#fff6d8',SU,Math.min(1,o.sun.k));dr(foam,B[2],.35);dr(foam,B[1],.65);dr(foam,B[0],.95);g.globalAlpha=1}
 // Vann i landene: rWaves(y0,y1,venstre,høyre,type). Typen styrer farge og hvor store bølger vannet kan få (HAVR).
 const HAVR={hav:[null,1],loch:['loch',.85],kanal:['elva',.12],bukt:['gulf',.3],elva:['elva',.3],havn:['elva',.6]};
 function rWaves(y0,y1,l,r,kind){const[a,b]=RV;l=Math.max(l,a-2);r=Math.min(r,b+2);if(l>=r||y1-y0<4)return;const s=skyNow(),K=HAVR[kind]||HAVR.hav,rm=S.room;
- havTegn(X,{x0:l,x1:r,y0,y1,t:T,st:typeof WX=='object'?WX.storm||0:0,wd:Math.max(0,Math.min(1,(gustW()-.45)/1.1)),pal:K[0]||(rm=='dubai'?'gulf':'nord'),mag:K[1],sky:s.c[2],night:s.night,px:1,step:2,refl:kind=='loch'?.6:kind=='kanal'?.4:0,shore:K[1]>=.9,rocks:rm=='norge'&&kind=='hav'&&y0<170?[4414,4616]:null,ry:y1-3})}
+ havTegn(X,{x0:l,x1:r,y0,y1,t:T,st:typeof WX=='object'?WX.storm||0:0,wd:Math.max(0,Math.min(1,(gustW()-.45)/1.1)),pal:K[0]||(rm=='dubai'?'gulf':'nord'),mag:K[1],sky:s.c[2],night:s.night,px:1,step:2,refl:kind=='loch'?.6:kind=='kanal'?.4:0,shore:K[1]>=.9,rocks:rm=='norge'&&kind=='hav'&&y0<170?[KYST0+26,3505,3775,4545,4835,4414,4616]:null,ry:y1-3})}
 // pWater tegnes nå helt av havmotoren; fargen kallet bruker forteller hva slags vann det er (innsjø, kanal, bukt)
 {const PK={'#141c22':'loch','#2a4a3a':'kanal','#1e5a6a':'bukt','#2a5a5a':'bukt'};pWater=function(y0,y1,dk,x0=-1e9,x1=1e9){const k=PK[dk]||'hav';rWaves(y0,k=='loch'?Math.min(y1,y0+20):y1,x0,x1,k)}}
 nFjord=function(){rWaves(176,206,-1e9,KYST0,'hav')};
@@ -9445,11 +9479,11 @@ nFjord=function(){rWaves(176,206,-1e9,KYST0,'hav')};
 // overgangen mot innlandet, landtunger bærer skogholtene, og fyret står på en knaus som går ut i sjøen.
 const KYST0=2780;
 function nKyst(){const[a,b]=RV;if(b<KYST0-90)return;
- rWaves(158,214,KYST0,1e9,'hav');
+ HSPD=1;rWaves(158,214,KYST0,1e9,'hav');HSPD=0;
  nDraug();
  for(const[x0,x1]of[[3540,3740],[4580,4800]])nTunge(x0,x1);
  if(vis(4400,230)){X.fillStyle='#3e3e44';X.beginPath();X.moveTo(4410,216);X.quadraticCurveTo(4420,200,4440,198);X.lineTo(4590,198);X.quadraticCurveTo(4610,202,4620,216);X.fill()}
- nFjaere(Math.max(a-2,KYST0),b+2);nNes(KYST0)}
+ nFjaere(Math.max(a-2,KYST0),b+2);nNes(KYST0);havSprutFlush(X)}
 // Landtunge: snødekt mark som stikker ut i sjøen, med mørk stein i vannkanten
 function nTunge(x0,x1){if(!vis(x0-40,x1-x0+80))return;X.fillStyle='#46464c';X.beginPath();X.moveTo(x0-40,215);X.quadraticCurveTo(x0-20,202,x0+8,197);X.lineTo(x1-8,197);X.quadraticCurveTo(x1+20,202,x1+40,215);X.fill();
  X.fillStyle='#dfe8f2';X.beginPath();X.moveTo(x0-26,206);X.quadraticCurveTo(x0-10,198,x0+10,196);X.lineTo(x1-10,196);X.quadraticCurveTo(x1+10,198,x1+26,206);X.quadraticCurveTo((x0+x1)/2,203,x0-26,206);X.fill()}
