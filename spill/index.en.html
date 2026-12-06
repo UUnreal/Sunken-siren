@@ -35,7 +35,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.13 beta · 6 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.14 beta · 6 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -3835,22 +3835,32 @@ function havRad(o,k){const N=o.N,d=(k+1)/N,H=o.y1-o.y0,R=hsh(k*3.7+.5),st=(o.st|
    // inn = havet sett fra land (brenninger): bølgene ruller inn mot oss rekke for rekke. Ellers (skip, båtreise, innsjøer) ser vi bølgene fra siden og de går bortover.
    // retning: bølgene kommer inn mot land (fase fra avstanden z), og langs rekka får de et bølgetall som følger rekkas synlige bølgelengde L
    // (kortere bølger ∝ fr², fordi k ∝ ω²). Noen komponenter går mot vinden, så sjøen krysser seg og blir urolig, aldri et jevnt mønster.
-   sn=inn?(.35+.8*h2):Math.cos((h2-.5)*(.4+.8*Math.min(1,(fr-.8)/1.4))),kx=w*fr*fr*sn*(o.xl||1),kz=kk*Math.cos(.22*(wd-.3)+(h2-.5)*(.5+.9*Math.min(1,(fr-.8)/1.4)));
+   sn=inn?(.35+.8*h2):Math.cos((h2-.5)*(.4+.8*Math.min(1,(fr-.8)/1.4))),kx=w*fr*fr*sn*(o.xl||1)*(inn?.3+.25*st:1),kz=kk*Math.cos(.22*(wd-.3)+(h2-.5)*(.5+.9*Math.min(1,(fr-.8)/1.4)));
    const am=c[1]*(inn?1:Math.pow(c[0],-1.6));K.push(kx,(inn?kz*z:R*40+k*1.7)+h1*31.4+i*2.1,omi,am);an+=am*am/2}
  // amplitudene skaleres så summen har samme spredning uansett hvor mange bølger rekka har (fjerne rekker har færre)
  an=1/(1.5*Math.sqrt(an));for(let i=3;i<K.length;i+=4)K[i]*=an;
  // krapp sjø (vindbølger på 1–3 m) som river opp flatene, med fart fra spredningsrelasjonen
  const Lc=Math.max(5*px,L*(.3+.1*R)),kc=6.2832/Lc,cc=Math.sqrt(9.81*(Lc/ppm)/6.2832)*ppm*.6,amc=(.12+.16*wd+.05*st);
- // rest(e,x): fra summen e til [høyde 0–1,2, krapp sjø, brekkmål]
- const rest=(e,x)=>{const h=Math.max(0,Math.min(1.25,(e+1)*.5)),pc=Math.pow(h,p),
+ // Bølgeformen (v0.18.14): ekte havbølger er ikke spisse trekanter. Etter Gerstner (1802) og Stokes (1847) beveger vannet seg i sirkler, så toppene blir
+ // smale og avrundede og dalene brede og flate (trochoide). Vi flytter hvert punkt sidelengs med summen av sirkelbevegelsene (Gerstner), holder
+ // brattheten under knekkpunktet (k·a < 0,8, ellers blir toppen en spiss), og i vind lener toppen seg framover så fronten blir bratt og baksiden slak,
+ // slik bølger ser ut rett før de brekker. Til slutt måles høyden på nytt i jevne punkter langs rekka.
+ let GB=0;for(let i=0;i<K.length;i+=4)GB+=Math.abs(K[i])*A*.525*K[i+3];
+ const GQ=Math.min(1,.8/Math.max(1e-6,GB))*(.6+.25*st+.15*wd),GL=lean*A*(inn?.12:.3),
+  rest=(e,x)=>{const h=Math.max(0,Math.min(1.25,(e+1)*.5)),pc=h*(1+.12*st*(h-1)),
     c2=(1+Math.cos(kc*(x-cc*o.t)+R*20))*.5,c3=(1+Math.cos(kc*1.71*(x+cc*.55*o.t)+R*9))*.5,
     // skumtoppene kommer og går: en langsom flekkvis variasjon langs rekka (et par sekunders levetid) bestemmer hvor kammen brekker
-    n=.5+.5*Math.sin(x*w*.43+o.t*om*.9+R*13)*Math.cos(x*w*.17-o.t*om*.37+R*7);
-   return[pc,(Math.pow(c2,p+.6)*.7+Math.pow(c3,p+1)*.3)*amc*(.4+.6*n),Math.min(1,pc*(.45+.6*n))]};
- const f=x=>{let e=0;for(let i=0;i<K.length;i+=4)e+=K[i+3]*Math.cos(K[i]*x+K[i+1]+K[i+2]*o.t);return rest(e,x)};
- // fa: samme som f for n jevne punkter fra x0, men summen regnes med rotasjon (to multiplikasjoner per bølge og punkt i stedet for en cosinus) – raskt på mobil
- const fa=(x0,dx,n,cb)=>{const E=new Float32Array(n);for(let i=0;i<K.length;i+=4){const th=K[i]*x0+K[i+1]+K[i+2]*o.t,am=K[i+3],cd=Math.cos(K[i]*dx),sd2=Math.sin(K[i]*dx);let c=Math.cos(th),s=Math.sin(th);
-   for(let j=0;j<n;j++){E[j]+=am*c;const c1=c*cd-s*sd2;s=s*cd+c*sd2;c=c1}}for(let j=0;j<n;j++){const v=rest(E[j],x0+j*dx);cb(v[0],v[1],v[2])}};
+    n=.5+.5*Math.sin(x*w*1.9+o.t*om*.9+R*13)*Math.cos(x*w*.73-o.t*om*.37+R*7);
+   return[pc,(c2*c2*.7+c3*c3*c3*.3)*amc*(.4+.6*n),Math.min(1,Math.pow(h,p)*(.45+.6*n))]};
+ const ES=x=>{let e=0,s=0;for(let i=0;i<K.length;i+=4){const th=K[i]*x+K[i+1]+K[i+2]*o.t;e+=K[i+3]*Math.cos(th);s+=K[i+3]*Math.sin(th)}return[e,s]};
+ // f(x): finn punktet på overflaten som havner i x (to steg baklengs gjennom forskyvningen)
+ const f=x=>{let xp=x,e=0;for(let it=0;it<3;it++){const[E,S]=ES(xp);e=E;const X=xp-GQ*A*.525*S-GL*Math.max(0,(E+1)*.5);xp+=x-X}return rest(e,x)};
+ // fa: n jevne punkter fra x0. Summene regnes med rotasjon (to multiplikasjoner per bølge og punkt i stedet for cos/sin) – raskt på mobil
+ const fa=(x0,dx,n,cb)=>{const M=Math.ceil((A*1.3+GL)/dx)+2,N2=n+2*M,p0=x0-M*dx,E=new Float32Array(N2),S=new Float32Array(N2);
+   for(let i=0;i<K.length;i+=4){const th=K[i]*p0+K[i+1]+K[i+2]*o.t,am=K[i+3],cd=Math.cos(K[i]*dx),sd2=Math.sin(K[i]*dx);let c=Math.cos(th),s=Math.sin(th);
+    for(let j=0;j<N2;j++){E[j]+=am*c;S[j]+=am*s;const c1=c*cd-s*sd2;s=s*cd+c*sd2;c=c1}}
+   const X=new Float32Array(N2);let mx=-1e9;for(let j=0;j<N2;j++){let v=p0+j*dx-GQ*A*.525*S[j]-GL*Math.max(0,(E[j]+1)*.5);if(v<mx+.01)v=mx+.01;X[j]=mx=v}
+   let q=0;for(let i=0;i<n;i++){const x=x0+i*dx;while(q<N2-2&&X[q+1]<x)q++;const u=Math.max(0,Math.min(1,(x-X[q])/Math.max(.01,X[q+1]-X[q]))),e=E[q]+(E[q+1]-E[q])*u,v=rest(e,x);cb(v[0],v[1],v[2])}};
  return{d,yb,A,L,w,om,p,lean,st,wd,Tp,ppm,y:x=>{const[a,b]=f(x);return yb+A*.3-A*(a*1.05+b)},br:x=>f(x)[2],f,fa}}
 // Høyden på havflaten der en båt ligger (rad = 0-1, fra horisonten til nærmest)
 function havY(o,x,d){havInit(o);const r=havRad(o,Math.min(o.N-1,Math.max(0,Math.round(d*o.N-1))));return r.y(x)}
@@ -3892,7 +3902,7 @@ function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;i
    // himmelen speiler seg i toppen og på skråningen som vender mot oss; fjerne rekker får tynne lyse linjer (slik havet ser ut mot horisonten)
    if((b>.5&&st<.3&&hsh(x*.53+k*3)>.3)||(d<.5&&st<.3&&up>0&&hsh(x*.37+k)>.7))LI[d<.5?0:1].push(x,y,step,hl);
    // i storm får hver bølgerygg en lys kant, så skummet sitter på en tydelig bølgekropp og ikke svever løst
-   else if(st>.3&&d>.25&&b>.12)LI[1].push(x,y,step,hl);
+   else if(st>.3&&d>.25&&b>.4&&hsh(x*.29+k)>.4)LI[1].push(x,y,step,hl);
    // små krusninger på flatene (kapillærbølger) bryter speilingen opp
    if(d>.3&&hsh(Math.floor(x/(step*3))*1.7+k*9.1+Math.floor(t*R.om*.4))>.86)LI[0].push(x,y+A*(.35+hsh(x+k)*.4)+px,step*2,px);
    // solglitter: en sti av blink under sola, bredere jo nærmere

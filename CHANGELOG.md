@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.14 beta · 6. des 2026
+- Bølgene er runde, ikke trekanter: de har form som ekte havbølger etter Gerstner og Stokes (vannet går i sirkler, så toppene blir smale og avrundede og dalene brede og flate). I vind lener toppen seg fram, så fronten blir bratt og baksiden slak, slik bølger ser ut rett før de brekker.
+- Bølgene er like slake som ekte hav. Før var de tre til seks ganger for bratte. Sett fra land ser du lange, rullende dønninger som kommer inn mot deg.
+- Skummet på toppene kommer i flekker der bølgen brekker, ikke som lange streker.
+
 ## 0.18.13 beta · 6. des 2026
 - Storm i Nord-Norge med drama: når bølgene knuses mot fjellet ved neset, landtungene og fyrknausen, eksploderer de i hvite søyler av sjøsprøyt som stiger høyt over fjellet, blåses av vinden og regner ned igjen, slik bildene fra storm i Bodø og Lofoten viser.
 - Hver bølge treffer ulikt: noen bommer, noen er enorme, og det kommer aldri i fast takt. I stille vær slår dønningen fortsatt opp små sprut.
