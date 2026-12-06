@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.13 beta · 6. des 2026
+- Storm i Nord-Norge med drama: når bølgene knuses mot fjellet ved neset, landtungene og fyrknausen, eksploderer de i hvite søyler av sjøsprøyt som stiger høyt over fjellet, blåses av vinden og regner ned igjen, slik bildene fra storm i Bodø og Lofoten viser.
+- Hver bølge treffer ulikt: noen bommer, noen er enorme, og det kommer aldri i fast takt. I stille vær slår dønningen fortsatt opp små sprut.
+- Vinden river sjøsprøyt av de hvite toppene, brenningssonen er dekket av hvitt skum i storm, og bølgene som slår inn i fjæra kaster sprøyt til værs.
+- Skumstripene på sjøen er flekkete marmorskum i stedet for rette streker.
+
 ## 0.18.12 beta · 6. des 2026
 - Havet ved kysten er aldri flatt lenger: Norskehavet har nesten alltid dønning fra uvær langt ute (om vinteren 2–3 m og 8–12 sekunder mellom bølgene), så også i stille vær og om natta ruller store bølger inn og brekker i fjæra.
 - Brenningene er større og kommer ikke i fast takt: bølgesettene har tilfeldig lengde og høyde, av og til kommer en ekstra stor bølge, og tida mellom bølgene og stedet de brekker endrer seg hele tida.
