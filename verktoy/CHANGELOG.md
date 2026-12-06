@@ -2,6 +2,9 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.10 beta · 6. des 2026
+- Saltstraumbrua står over sundet i riktig skala: en buet betongbru, 768 meter lang, med hovedspenn på 160 meter og 41 meter seilingshøyde. Om natta lyser lampene på brua. (I virkeligheten åpnet brua i 1979, men den hører med i bildet av Saltstraumen.)
+
 ## 0.18.9 beta · 6. des 2026
 - Havet er levende og aldri likt: hver bølgerekke er nå summen av mange bølger med tilfeldige faser, retninger og perioder fra et ekte havspekter (JONSWAP, brukt for Nordsjøen). Store og små bølger blandes, og bølgesett kommer og går av seg selv.
 - Stormbølgene går i ekte fart: en stormbølge bruker rundt 12 sekunder på å passere (c = 1,56 · T m/s), ikke 3–4 sekunder som før. Sett fra land ruller bølgene inn mot deg i stedet for å skli sidelengs.
@@ -14,7 +17,7 @@ Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon>
 - Hintene sier nå «Bruk X på Y» i stedet for «Gi», så de stemmer med knappene i spillet. Grauten får egne hint for veden, melka og smørøyet.
 - «Løp i ly» virker også mens noen snakker.
 - Ante er tegnet om i lulesamisk gákti (blå kofte med grønn ståkrage, rødt og gult bryststykke, vevd belte med kniv, femdelt blå lue og skaller av reinskinn), og han er litt lavere enn professoren.
-- Saltstraumen er et bredt sund med strie strømmer og malstrømmer opptil ti meter brede. Brua over straumen er ikke med, fordi den åpnet først i 1979, og spillet foregår i 1934.
+- Saltstraumen er et bredt sund med strie strømmer og malstrømmer opptil ti meter brede.
 - Fyret har fått et ekte lyshus med glass og en linse som går rundt: om kvelden, om natta og i uvær sveiper lysstrålen over landskapet og blinker mot deg. Fyret står litt lenger bak, så lykta ikke havner bak knappene øverst.
 
 ## 0.18.7 beta · 6. des 2026
