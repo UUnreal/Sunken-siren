@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.12 beta · 6. des 2026
+- Havet ved kysten er aldri flatt lenger: Norskehavet har nesten alltid dønning fra uvær langt ute (om vinteren 2–3 m og 8–12 sekunder mellom bølgene), så også i stille vær og om natta ruller store bølger inn og brekker i fjæra.
+- Brenningene er større og kommer ikke i fast takt: bølgesettene har tilfeldig lengde og høyde, av og til kommer en ekstra stor bølge, og tida mellom bølgene og stedet de brekker endrer seg hele tida.
+- Bølgene glir ikke lenger fram og tilbake: de går samme vei, inn mot land.
+
 ## 0.18.11 beta · 6. des 2026
 - Nye versjoner kommer fram på telefonen med en gang. Før måtte telefonen laste ned hele spillet på nytt (ca. 86 MB med stemmer og musikk) før den byttet til ny versjon, og på mobilnett ble det ofte avbrutt. Da ble den gamle versjonen værende, selv etter flere oppdateringer.
 - Nå hentes spillkoden alltid fersk når du har nett. Bare filer som faktisk er endret, lastes ned, og stemmer og musikk lagres i bakgrunnen for bruk uten nett.
