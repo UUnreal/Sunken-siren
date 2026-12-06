@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.7 beta · 6. des 2026
+- Mål-linja øverst flimrer ikke lenger: den byttet mellom tre ulike hint for hvert bilde, nå står den stille.
+- Elgen er tegnet om i naturlig størrelse (elgokse: 180–220 cm skulderhøyde, 260–310 cm lang): den står på samme dybde som professoren, har kraftigere bein og kortere hode, og geviret sitter fast på hodet.
+- Nøkken bor nå i et islagt skogstjern med granskog rundt. I råka der bekken renner inn stikker han opp som en mørk haug av kvister og mose med to lysende øyne, slik Kittelsen tegnet ham.
+
 ## 0.18.6 beta · 6. des 2026
 - Når en ny versjon lastes ned, hentes alle filene ferske fra nettet. Før kunne telefonen lagre gamle kopier av spillsiden og bli sittende med gammel kode, selv om versjonsnummeret var nytt.
 - Språkvalget kommer ikke igjen selv om siden lastes på nytt midt i introen (for eksempel når en ny versjon lastes ned): spillet husker at du allerede har valgt språk.
