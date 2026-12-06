@@ -2,6 +2,15 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.8 beta · 6. des 2026
+- Elva i bygda kan ikke lenger vades over: brua er den eneste veien østover, og under den bor ett troll slik det er tegnet i eventyrene, med lurvete hår, tinntallerkenøyne og nese som et riveskaft.
+- Ny kamp på brua: når du har lokket elgen med rognekvister, stormer den ut på brua og stanger trollet ned fossen. Gullmerket viser hvor elgen er.
+- Hintene sier nå «Bruk X på Y» i stedet for «Gi», så de stemmer med knappene i spillet. Grauten får egne hint for veden, melka og smørøyet.
+- «Løp i ly» virker også mens noen snakker.
+- Ante er tegnet om i lulesamisk gákti (blå kofte med grønn ståkrage, rødt og gult bryststykke, vevd belte med kniv, femdelt blå lue og skaller av reinskinn), og han er litt lavere enn professoren.
+- Saltstraumen er et bredt sund med strie strømmer og malstrømmer opptil ti meter brede. Brua over straumen er ikke med, fordi den åpnet først i 1979, og spillet foregår i 1934.
+- Fyret har fått et ekte lyshus med glass og en linse som går rundt: om kvelden, om natta og i uvær sveiper lysstrålen over landskapet og blinker mot deg. Fyret står litt lenger bak, så lykta ikke havner bak knappene øverst.
+
 ## 0.18.7 beta · 6. des 2026
 - Mål-linja øverst flimrer ikke lenger: den byttet mellom tre ulike hint for hvert bilde, nå står den stille.
 - Elgen er tegnet om i naturlig størrelse (elgokse: 180–220 cm skulderhøyde, 260–310 cm lang): den står på samme dybde som professoren, har kraftigere bein og kortere hode, og geviret sitter fast på hodet.
