@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.17 beta · 7. des 2026
+- Bølgene synes i Bodø: på kysten øst for lavvoen går havet helt inn til stien, så brenningene bryter like bak professoren og er flere ganger større på skjermen. Huset, hjellen, vardene og fyret står på snødekte flater med tang i vannkanten.
+- Tåkeflakene som lå over havet og fikk det til å se flatt og blekt ut, er borte.
+- Om natta lager månen en stripe av blink på bølgetoppene, så du ser dønningene også i mørketida. Det gjelder alt hav i spillet.
+
 ## 0.18.16 beta · 7. des 2026
 - Elgen går som en ekte elg: den ser alltid dit den går, og beina går i firtakts skritt (bakbein, frambein på samme side, så den andre siden). Klovene står stille på bakken mens kroppen glir over, og når elgen stanger trollet, traver den.
 - Elgen har store kløvde klover med to tær og biklover bak, lyse legger, hase bak på bakbeinet og kne fram på frambeinet.
