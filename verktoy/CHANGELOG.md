@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.16 beta · 7. des 2026
+- Elgen går som en ekte elg: den ser alltid dit den går, og beina går i firtakts skritt (bakbein, frambein på samme side, så den andre siden). Klovene står stille på bakken mens kroppen glir over, og når elgen stanger trollet, traver den.
+- Elgen har store kløvde klover med to tær og biklover bak, lyse legger, hase bak på bakbeinet og kne fram på frambeinet.
+- Havet i Nordland er ett sammenhengende hav: samme horisont, samme bølger og samme vær fra bygda i vest til fyret i øst. Det høye neset som delte havet i to ved lavvoen er borte. Marka senker seg jevnt ned mot fjæra, og snøen tynnes ut på steinene.
+
 ## 0.18.15 beta · 6. des 2026
 - Havet synes langs hele Bodø-kysten: fiskeværet er samlet i ett rødt hus og én tørrfiskhjell, så resten av kysten har fri utsikt mot havet og brenningene (synlig hav økt fra halvparten til nesten to tredjedeler av strekningen).
 - De rette radene med like grantrær på landtungene er borte. Tungene er lave svaberg med snø i søkkene og noen få vindskjeve kystbjørker, slik kysten ute ved havet ser ut.
