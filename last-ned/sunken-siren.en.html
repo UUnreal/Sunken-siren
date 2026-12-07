@@ -30,7 +30,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.14 beta · 6 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.19 beta · 7 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -1640,11 +1640,41 @@ function nSpadeDraw(){if(has('spade')||S.f.fonn||!vis(262,16))return;Rr('#6a4a2a
 // Elg som vandrer i skogkanten: høye bein, pukkel over skuldrene, skovlhorn, firtakts gange.
 // Elg (okse) i riktig størrelse: skulderhøyde ca. 1,9 m. Lange lyse bein med ledd, pukkel over skuldrene, lang hengende mule, «klokke» under haken,
 // skovlformet gevir (oksene feller det i desember–januar). Rolig gange.
-function nElg(){const p=(T*.02)%1,x=(typeof naElgX=='function'&&naElgX())||1220+Math.sin(p*Math.PI*2)*30,dir=(typeof BF!='undefined'&&BF.on)?1:Math.cos(p*Math.PI*2)>0?1:-1,ph=T*((typeof BF!='undefined'&&BF.on&&T-BF.t0>1&&T-BF.t0<2.2)?9:3.4),y=236;if(!vis(x-60,120))return;X.save();X.translate(x,y);if(typeof BF!='undefined'&&BF.on&&T-BF.t0>.6&&T-BF.t0<2.6)X.rotate(.1);X.scale(dir*2.95,2.95);const B='#3a2a1e',D='#24180f',L='#5a4232',G='#8a7a64';
- // Elgokse (SNL: skulderhøyde 180-220 cm, lengde 260-310 cm). Skala 2.95 på samme dybde som professoren gir manke ca. 1,85 m og lengde ca. 2,8 m mot professoren (1,75 m).
- // Beina: kraftige lår, tydelig kne/hase, grå-lyse legger og store klover.
- const leg=(hx,o,c,front)=>{const s=Math.sin(ph+o),lift=Math.max(0,Math.cos(ph+o))*1.1,kx=hx+s*.8+(front?.4:-.7),ky=-5.6-lift*.3,fx=hx+s*1.6,fy=-lift;X.lineCap='round';X.strokeStyle=c;X.lineWidth=2.3;X.beginPath();X.moveTo(hx,-12.4);X.lineTo(kx,ky);X.stroke();X.strokeStyle=G;X.lineWidth=1.25;X.beginPath();X.moveTo(kx,ky);X.lineTo(fx,fy-.4);X.stroke();Rr('#14100a',fx-.9,fy-.7,1.9,.9)};
- leg(-7.6,Math.PI*.5,D,0);leg(6.4,Math.PI*1.5,D,1);
+// Elgokse (SNL: skulderhøyde 180-220 cm, lengde 260-310 cm). Skala 2.95 på samme dybde som professoren gir manke ca. 1,85 m og lengde ca. 2,8 m mot professoren (1,75 m).
+// Gange (v0.18.16): elgen ser alltid dit den går (retning fra farten, med treghet), og beina går i firtakts skritt slik klovdyr går:
+// venstre bak, venstre fram, høyre bak, høyre fram (hvert bein 1/4 takt etter det forrige, hver fot på bakken ca. 65 % av takten).
+// Fasen drives av tilbakelagt strekning, så klovene står stille på bakken mens kroppen glir over (ingen skøyting). Står elgen, står beina rett.
+// Rask fart (stangingen på brua) gir trav: diagonale bein parvis, slik elgen løper (elg galopperer sjelden).
+// Kløvde klover (13-18 cm, to tær med kløft og to biklover bak), lyse «sokker» på leggene. Bakbeinet har hasen bak, frambeinet kneet fram.
+const NELG={x:null,lt:0,d:1,u:0,mv:0,v:0};
+function nElgVandr(){const c=(T/24)%1,ss=q=>q*q*(3-2*q);return 1190+(c<.125?ss(c/.125):c<.5?1:c<.625?1-ss((c-.5)/.125):0)*80}
+function nElg(){const E=NELG,dt=Math.max(0,Math.min(.1,T-(E.lt||T)));E.lt=T;const bf=typeof BF!='undefined'&&BF.on,tg=(typeof naElgX=='function'&&naElgX())||nElgVandr();
+ if(E.x==null||Math.abs(tg-E.x)>400||bf)E.x=tg;else{const st=Math.max(-150*dt,Math.min(150*dt,(tg-E.x)*Math.min(1,dt*3)));E.x+=st}
+ const x=E.x,vx=dt>0?(x-(E.px==null?x:E.px))/dt:0;E.px=x;E.v+=(Math.abs(vx)-E.v)*Math.min(1,dt*6);
+ if(bf)E.d=2136>x?1:-1;else if(vx>4)E.d=1;else if(vx<-4)E.d=-1;
+ const trav=E.v>110,duty=trav?.45:.65,A=trav?4.4:3.2;E.u=(E.u+Math.abs(vx)*dt/2.95/(2*A/duty))%1;E.mv+=(Math.min(1,E.v/18)-E.mv)*Math.min(1,dt*5);
+ const y=236,mv=E.mv,bob=-Math.abs(Math.sin(E.u*Math.PI*4))*.35*mv;if(!vis(x-60,120))return;
+ X.save();X.translate(x,y);if(bf&&T-BF.t0>.6&&T-BF.t0<2.6)X.rotate(.1*E.d);X.scale(E.d*2.95,2.95);const B='#3a2a1e',D='#24180f',L='#5a4232',G='#9a8c76',G2='#7e715e';
+ // fot: x-forskyving og løft for et bein med faseforskyving o (andel av takten)
+ const fot=o=>{const u=(E.u+o)%1;if(u<duty)return[A-2*A*u/duty,0,0];const v=(u-duty)/(1-duty),s=v*v*(3-2*v);return[-A+2*A*s,Math.sin(Math.PI*v)*(trav?2.4:1.7),Math.sin(Math.PI*v)]};
+ // to-ledds bein med enkel IK: hofte/albu (hx,hy) -> ledd -> fot (fx,0); bak=1: hasen peker bakover, ellers kneet framover
+ const leg=(hx,o,c,bak)=>{const f=fot(o),fx=hx+(bak?-.5:.3)+f[0]*mv,lift=f[1]*mv,fy=-lift,hy=-11.8+bob,l1=bak?6.4:5.7,l2=bak?5.6:5.4,ax=fx-hx,ay=(fy-1.1)-hy,d=Math.min(l1+l2-.01,Math.hypot(ax,ay)),
+  a0=Math.atan2(ay,ax),ca=Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))),a1=a0+(bak?-1:1)*Math.acos(ca),jx=hx+Math.cos(a1)*l1,jy=hy+Math.sin(a1)*l1,ex=fx,ey=fy-1.1;
+  X.lineCap='round';X.lineJoin='round';
+  // lår/underarm: kraftig og avsmalnende
+  const nx=-(jy-hy),ny=jx-hx,nl=Math.hypot(nx,ny)||1,w0=bak?1.5:1.25,w1=.7;nPg(c,[[hx+nx/nl*w0,hy+ny/nl*w0],[jx+nx/nl*w1,jy+ny/nl*w1],[jx-nx/nl*w1,jy-ny/nl*w1],[hx-nx/nl*w0,hy-ny/nl*w0]]);
+  // legg (lys «sokk») ned til kodeleddet
+  X.strokeStyle=c==B?G:G2;X.lineWidth=1.2;X.beginPath();X.moveTo(jx,jy);X.lineTo(ex,ey);X.stroke();X.fillStyle=c==B?G:G2;X.beginPath();X.arc(jx,jy,.75,0,7);X.fill();
+  // klov: tippes opp i svevet, flat på bakken; to tær med kløft, biklover bak
+  X.save();X.translate(fx,fy);X.rotate(-f[2]*.7*mv);const H=c==B?'#18120c':'#100c08';
+  X.strokeStyle=c==B?G:G2;X.lineWidth=1.05;X.beginPath();X.moveTo(ex-fx,ey-fy);X.lineTo(-.2,-1);X.stroke();
+  X.scale(1.2,1.2);nPg(H,[[-.9,-1.25],[.7,-1.15],[1.25,-.45],[1.55,0],[-1,0]]);X.strokeStyle='#5a4c3e';X.lineWidth=.22;X.beginPath();X.moveTo(-.85,-1.2);X.lineTo(.7,-1.1);X.stroke();
+  X.strokeStyle='#6a5a48';X.lineWidth=.18;X.beginPath();X.moveTo(1.4,-.05);X.lineTo(.55,-.95);X.stroke();
+  X.fillStyle=H;X.beginPath();X.ellipse(-1.15,-1.75,.42,.3,.5,0,7);X.fill();X.restore()};
+ // trav: diagonale par; skritt: VB 0, VF .25, HB .5, HF .75 (V = bortre side, H = nærmeste side)
+ const oVB=0,oVF=trav?.5:.25,oHB=.5,oHF=trav?0:.75;
+ leg(-7.6,oVB,D,1);leg(6.4,oVF,D,0);
+ X.save();X.translate(0,bob);
  nPg(B,[[-10,-12],[-10.4,-15],[-8,-17],[-2,-17.6],[3,-19.8],[6,-20.6],[8.4,-19.4],[9.6,-16],[9,-12.4],[6,-10.8],[-2,-11],[-8,-11.2]]);nPg(D,[[-9.6,-12.2],[-2,-11.2],[6,-11],[8.8,-12.6],[0,-12.4]]);nPg(L,[[-6,-17],[2.6,-19.2],[5.8,-20.2],[3,-18.6],[-4,-16.6]]);
  nPg(D,[[-10.4,-14.6],[-6.4,-15.4],[-5.2,-11.4],[-7.6,-9.2],[-9.8,-11]]);nPg(D,[[5.4,-14],[9,-13.6],[8.6,-10],[6.6,-9.4]]);
  X.save();X.translate(8.4,-17.6);X.scale(.82,.82);X.translate(-8.4,17.6);
@@ -1653,7 +1683,7 @@ function nElg(){const p=(T*.02)%1,x=(typeof naElgX=='function'&&naElgX())||1220+
  nPg('#a8946a',[[11.2,-18.4],[10.8,-20.8],[12,-21],[12.4,-18.8]]);
  nPg('#c8b48a',[[11.2,-20.6],[9.4,-21.2],[7.4,-22.2],[6,-23.6],[5.6,-25],[6.8,-24.2],[7.2,-25.6],[8.2,-24.4],[8.8,-25.9],[9.8,-24.4],[10.6,-25.6],[11.2,-23.6],[12.4,-21.6],[12.2,-20.6]]);nPg('#a8946a',[[11.6,-21],[8,-22.4],[6.4,-23.8],[9,-22.6],[11.4,-21.8]]);Pp('#e8d8b0',8.8,-25.9);Pp('#e8d8b0',5.6,-25);Pp('#e8d8b0',10.6,-25.6);
  X.restore();
- Rr(D,-10.6,-15,1,2.4);leg(-6.4,Math.PI*1.5,B,0);leg(7.6,Math.PI*.5,B,1);Rr('rgba(0,0,0,.22)',-12,0,30,1);X.restore()}
+ Rr(D,-10.6,-15,1,2.4);X.restore();leg(-6.4,oHB,B,1);leg(7.6,oHF,B,0);X.restore();X.save();X.translate(x,y);Rr('rgba(0,0,0,.22)',-44+E.d*8,0,88,3);X.restore()}
 // bil i 1930-tallsstil: lang panser, høy kupé, buede skjermer, stigbrett, reservehjul bak
 function nCar(x,y,dir,sp,k=2.2){X.save();X.translate(x,y);X.scale(dir*k,k);const B='#1a1c22',H='#3a3e4a',P_=(c,p)=>{X.fillStyle=c;X.beginPath();p.forEach((q,i)=>i?X.lineTo(q[0],q[1]):X.moveTo(q[0],q[1]));X.fill()};
  Rr('rgba(0,0,0,.25)',-24,0,50,2);rdisc(-23,-10,4,'#0c0c0e');rdisc(-23,-10,2,'#4a4a50');
@@ -1664,7 +1694,7 @@ function nCar(x,y,dir,sp,k=2.2){X.save();X.translate(x,y);X.scale(dir*k,k);const
  Rr(B,-6,-5,13,2);Rr(H,-6,-5,13,1);X.restore()}
 function nBoat(x,y,dir){X.save();X.translate(x,y+Math.sin(T*1.5)*.7);X.scale(dir,1);Rr('#6a3a1e',-16,-4,32,4);for(let i=0;i<4;i++)Rr('#6a3a1e',-18+i*.5,-6+i,2,1),Rr('#6a3a1e',16-i*.5,-6+i,2,1);Rr('#e8e0d0',-16,-5,32,1);Rr('#3a2414',-1,-22,1,18);Rr('#d8ccb0',0,-21,10,12);X.restore()}
 function nSnow(gu){const[a,b]=RV,w=b-a,n=60+NB.s*240;for(let i=0;i<n;i++){const sp=12+i%5*6,x=a+((i*97+T*(10+gu*30+NB.s*120))%(w+60))-30,y=((i*53+T*sp*(1+NB.s*2))%275)-5;Pp(i%4?'#f4f8ff':'#c8d4e2',x+Math.sin(T*2+i)*2,y);if(NB.s>.3&&i%3==0)Rr('#eef4fa',x,y,3+NB.s*4,1)}}
-function nGround(){const[a,b]=RV,T1=[],T2=[];colFill('#dfe8f2',a-2,b+2,x=>{const y=200+Math.sin(x*.015)*3+Math.sin(x*.043)*1.5;T1.push(x,y,1,2);if((x*7)%11<1)T2.push(x,y+4+(x%9),1,1);return y},270);rects('#f4f8ff',T1);rects('#c8d4e2',T2);Rr('#b8b0a4',a-2,226,b-a+4,6);for(let x=(a|0)-((a|0)%14);x<b;x+=14)Rr('#cfc8bc',x,228,7,1)}
+function nGround(){const[a,b]=RV,T1=[],T2=[];colFill('#dfe8f2',a-2,b+2,x=>{const q=Math.max(0,Math.min(1,(x-KYST0+190)/190)),y=200+Math.sin(x*.015)*3+Math.sin(x*.043)*1.5+q*q*(3-2*q)*(29-Math.sin(x*.015)*3);T1.push(x,y,1,2);if((x*7)%11<1)T2.push(x,y+4+(x%9),1,1);return y},270);rects('#f4f8ff',T1);rects('#c8d4e2',T2);Rr('#b8b0a4',a-2,226,b-a+4,6);for(let x=(a|0)-((a|0)%14);x<b;x+=14)Rr('#cfc8bc',x,228,7,1)}
 const NFX=()=>(typeof naOn=='function'&&naOn()&&S.room=='norge')?1000:940;function nDrift(){if(S.f.fonn)return;const x=NFX()/2;if(!vis(x-20,50))return;for(let r=0;r<26;r++){const w=Math.round(22*Math.sqrt(1-(r/26)**2));Rr(r<2?'#f4f8ff':'#e4ecf6',x-w,230-r,w*2,1)}for(let i=0;i<6;i++)Pp('#c8d4e2',x-10+i*4,224-(i%3)*4)}
 // fotspor i snøen: dype og blå-grå, blir liggende lenge
 function nPrints(){if(P.path.length&&Math.abs(P.x-fpLast)>14){fpLast=P.x;FP.push({x:P.x/2,y:P.y/2+(FP.length%2?1:-1),a:1,d:P.dir});if(FP.length>120)FP.shift()}for(const f of FP){f.a-=.0006*(1+NB.s*8);X.globalAlpha=Math.max(0,f.a)*.8;Rr('#9aa8bc',f.x,f.y,3,1);Pp('#c8d4e2',f.x+(f.d>0?3:-1),f.y-1)}X.globalAlpha=1;for(let i=FP.length-1;i>=0;i--)if(FP[i].a<=0)FP.splice(i,1)}
@@ -1692,10 +1722,10 @@ R.norge={ww:NORW*2,region:1,prof:1,polar:1,walk:[[[30,440],[NORW*2-30,440],[NORW
   rsky();nAurora();nPeaks(120,70,.011,0,'#5a6478','#e8eef6',.12);nPeaks(150,60,.016,1.3,'#3e4658','#dfe8f2',.3);nFjord();nOrn();
   if(skyNow().night<.5)for(let i=0;i<3;i++)gull(X,RV[0]+((i*173+T*(9+i*3))%(RV[1]-RV[0]+60))-30,70+i*17+Math.sin(T*.5+i)*6,.6,T*.8+i*1.3,1,'#0e0e12');if(vis(700,140))gull(X,770+Math.cos(T*.35)*45,150+Math.sin(T*.7)*6,.55,T+2,Math.sin(T*.35)>0?-1:1);
   nTrollFjell(1246,204);nSkogtroll();
-  for(let x=0;x<1300;x+=19)nSpruce(x+(x*7)%9,200,22+(x*13)%14,x,gu*.7);for(let x=1600;x<2080;x+=11)nSpruce(x+(x*7)%5,199-(x%3),26+(x*13)%18,x,gu*.5);nMist();
+  for(let x=0;x<1300;x+=19)nSpruce(x+(x*7)%9,200,22+(x*13)%14,x,gu*.7);for(let x=1600;x<2080;x+=11)nSpruce(x+(x*7)%5,199-(x%3),26+(x*13)%18,x,gu*.5);/* v0.18.17: nMist fjernet her: de blege tåkeflakene la seg over havet og fikk bølgene til å se flate ut */
   big(nHouse,20,224,3.3,34,30,22,'#a8302a');big(nStabbur,150,226,3,40);big(nKirke,575,226,2.6,50);big(nHouse,720,224,3.3,32,28,20,'#c8a040');big(nHouse,826,224,3.3,34,30,22,'#f2f2ea');
   nGround();nKyst();if(vis(940,90)){Rr('#5a3a20',945,212,70,7);for(let i=0;i<7;i++)Rr('#3a2414',947+i*10,219,3,9)}nBoat(DRV&&DRV.v=='boat'?P.x/2:990,186,DRV?DRV.dir:1);
-  nSkogTjern();nVarde(2900);nMalstrom(3820);nFyr(4510);big(nHouse,3120,224,3.3,30,30,22,'#a8302a');big(nHouse,3420,224,3.3,30,30,22,'#c8a040');nHjell(3230,230);nHjell(3330,226);for(let x=3560;x<3720;x+=13)nSpruce(x+(x*7)%5,200,22+(x*13)%14,x,gu*.6);for(let x=4600;x<4780;x+=15)nSpruce(x,200,20+(x*13)%12,x,gu*.6);nVarde(4120);nVidda(gu);nLavvo(gu);nElv();nHulder();nNisse();nSpadeDraw();[[180,238],[505,240],[960,236],[1250,238],[2330,238],[2770,236],[2985,238]].forEach(([x,y],i)=>nBirch(x,y,26+i*3,i,gu));nElg();nDrift();
+  nSkogTjern();nVarde(2900);nMalstrom(3820);nFyr(4510);big(nHouse,3150,224,3.3,30,30,22,'#a8302a');nHjell(3262,230);nKystBj(gu);nVarde(4120);nVidda(gu);nLavvo(gu);nElv();nHulder();nNisse();nSpadeDraw();[[180,238],[505,240],[960,236],[1250,238],[2330,238],[2770,236],[2985,238]].forEach(([x,y],i)=>nBirch(x,y,26+i*3,i,gu));nElg();nDrift();
   if(!DRV||DRV.v!='car')nCar(360,236,1,0);else nCar(P.x/2,236,DRV.dir,1);nPrints();
   if(typeof naOn=='function'&&naOn()){const m0=naMark(),mx=m0&&m0.x!=null?m0.x:m0;if(mx!=null&&vis(mx-20,40))gMark(mx)}else{const st=NOR_SITES[norSite()];if(st&&vis(st.x-20,40))gMark(st.x)}
   X.restore()},
@@ -2002,6 +2032,9 @@ async function run(f){if(busy)return;busy=true;try{await f()}finally{busy=false;
 function combine(a,b){sel=null;const r=RECIPES[[a,b].sort().join('+')];run(async()=>{if(!r)return say('P','Those don\'t go together. Not even in an academic paper.');del(a);del(b);add(r[0]);await say('P',r[1])})}
 function lookItem(i){if(i=='dagbok'&&S.ch>=2)return run(async()=>{for(const t of notes2())await say('P',t)});if(i=='dagbok')return run(async()=>{const n=['Goal: the Sun Disc of Kukulcan, in the sunken temple.'];if(S.seen.pim?.includes(0))n.push('Pimenta wants something that ticks for the lens.');if(S.f.redd)n.push('Barnabas is terrified of crabs.');if(S.f.runer)n.push('The stone pillar: IV snake, II fish, III moon, I sun.');for(const t of n)await say('P',t)});run(()=>say('P',ILOOK[i]))}
 async function goRoom(r,from){sfx('door');if(irisV>0)await irisTo(0);room=R[r];S.room=r;const sp=room.spawn[from]||room.spawn.start||Object.values(room.spawn)[0];P.x=sp[0];P.y=sp[1];P.path=[];arrive=null;camSnap=1;save();await irisTo(1)}
+// 💡 Hint-knappen (v0.18.19): virker alltid. Mens noen snakker vises tipset som et banner nederst (avbryter ikke historien); i minispill = minispillets 3-nivå-tips; i kodevinduet = 💡 der.
+let hintBan=null;
+function hintBtn(){sfx('click');if(codeOpen){const b=$('cH');b&&b.click();return}if(mini){if(MG[mini])mGoal={k:mini,on:0};if(MH[mini]){const[bx,by,bw,bh]=mBtn();mTipTap(bx+bw/2,by+bh/2)}return}if(!busy)return hint();let g='';if(S.ch>=2){try{g=hint2()}catch(e){}}if(g){hintBan={t:g,l:7};return}const w=()=>busy?setTimeout(w,300):hint();w()}
 function hint(){const f=S.f;if(S.ch>=2)return run(()=>say('P',hint2()));const h=!f.linseGitt?(!S.seen.pim?.includes(0)?'Talk to Señora Pimenta about the lens.':'Pimenta wants something that ticks. Look in your bag.'):!f.tau?(!f.krabbe?(!f.botte?'Barnabas guards the rope. Maybe Pimenta knows something about him? And what about the bucket on the quay?':'The crab among the crates can be caught in the bucket.'):'Give Barnabas a nice surprise from the bucket.'):!f.bridge?(!f.krok?'The pirate skeleton in the jungle has a hook.':!has('gripe')?'Combine the rope and the hook in your bag.':'Use the grappling rope on the ravine.'):!f.gate?(!f.runer?'Look at the stone pillar by the botanist.':'Set the wheels in the gate in the order I, II, III, IV: sun, fish, moon, snake.'):!f.linse?'Put the lens in the holder in the sunbeam.':!f.speil?'Guide the beam from the left out to the right in the bottom row.':'Take the Sun Disc from the siren!';run(()=>say('P','Hmm... '+h))}
 
 function hint2(){const f=S.f,h=has;if(S.room=='norge'&&!S.f.fonn&&sahSite()>0)return has('spade')?'Shovel the snowdrift with the shovel. Stand by the drift and tap «⛏ Shovel».':'A snowdrift blocks the road. Fetch the shovel by the storehouse.';if(room&&room.region){const st=RSITES()[sahSite()];return'Follow the yellow marker to '+st.n.toLowerCase()+(Math.abs(st.x*2-P.x)<140?'. Trykk på det':st.x*2>P.x?', eastward →':', ← westward')+'.'}if(S.ch>=26)return xhint();if(S.ch>=6){const c=CH[S.ch];return !S.f.c?'Look at the stone tablet to understand the code, and try the code machine.':(c.code2&&!S.f.r)?'The radio: use the Morse table.':!S.f.m?'Solve the puzzle. The Archivist can give a tip.':'Go through the door.'}if(S.ch>=3&&typeof hint3=='function')return hint3();
@@ -2050,7 +2083,7 @@ function clickMini(x,y){const[bx,by,bw,bh]=MBOX();if(x>bx+bw-90&&y<by+50||x<bx||
  else{const i=Math.floor((x-210)/90),j=Math.floor((y-110)/90),k=MIR.findIndex(([a,b])=>a==i&&b==j);if(k>=0){S.m[k]^=1;sfx('click');if(beam().win){S.f.speil=1;flash=1;burst(770,180,'#ffd36b',60,260);sfx('ok');setTimeout(()=>{mini=null;run(async()=>{await say('P','The beam hits the siren! Something glows in her hands...');await say('P','The Sun Disc! It\'s been there all along, just invisible in the dark.')})},700)}}}save()}
 // ---------- UI ----------
 function setVerb(v){verb=v;if(v!='use')sel=null;ui()}
-let uiKey='';function ui(){S.hl??=5;const cx=S.room=='norge'?nCtx():null,key=JSON.stringify([verb,sel,S.inv,S.hl,cx&&cx[1]]);if(key==uiKey)return;uiKey=key;$('verbs').innerHTML='';VERBS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=k=='hint'?'🧭':n;if(k==verb&&!sel)b.className='on';b.onclick=()=>{if(busy)return;k=='hint'?hint():setVerb(k)};$('verbs').appendChild(b)});if(cx){const b=document.createElement('button');b.textContent=cx[1];b.className='ctx';b.onclick=()=>{if(!busy)return cx[2]();if(cx[0]!='ly'||mini||codeOpen)return;if(cur)cur.t=0;b.disabled=true;let n=0;const w=()=>{if(!busy){const c=nCtx();if(c&&c[0]=='ly')c[2]();ui()}else if(++n<80){if(cur)cur.t=0;setTimeout(w,100)}};w()};$('verbs').appendChild(b)}
+let uiKey='';function ui(){S.hl??=5;const cx=S.room=='norge'?nCtx():null,key=JSON.stringify([verb,sel,S.inv,S.hl,cx&&cx[1]]);if(key==uiKey)return;uiKey=key;$('verbs').innerHTML='';VERBS.forEach(([k,n])=>{const b=document.createElement('button');b.textContent=k=='hint'?'💡 Hint':n;if(k=='hint')b.style.cssText='background:#5a4210;border-color:#f2b544;color:#ffe9a0;font-weight:bold;white-space:nowrap';else if(k==verb&&!sel)b.className='on';b.onclick=()=>{if(k=='hint')return hintBtn();if(busy)return;setVerb(k)};$('verbs').appendChild(b)});if(cx){const b=document.createElement('button');b.textContent=cx[1];b.className='ctx';b.onclick=()=>{if(!busy)return cx[2]();if(cx[0]!='ly'||mini||codeOpen)return;if(cur)cur.t=0;b.disabled=true;let n=0;const w=()=>{if(!busy){const c=nCtx();if(c&&c[0]=='ly')c[2]();ui()}else if(++n<80){if(cur)cur.t=0;setTimeout(w,100)}};w()};$('verbs').appendChild(b)}
  $('inv').innerHTML='';S.inv.forEach(i=>{const b=document.createElement('button');b.className='it'+(sel==i?' on':'');{const e=document.createElement('b');e.textContent=ITEMS[i][0];b.append(e,ITEMS[i][1])}
   b.onclick=()=>{if(busy)return;if(sel&&sel!=i)return combine(sel,i);if(sel==i){sel=null;return ui()}if(verb=='look')return setVerb('walk'),lookItem(i);sel=i;verb='use';ui()};
   b.oncontextmenu=e=>{e.preventDefault();if(!busy)lookItem(i)};$('inv').appendChild(b)})}
@@ -2126,6 +2159,7 @@ function loop(ts){if(document.getElementById('lsf')&&document.getElementById('ls
  {X.setTransform(1,0,0,1,0,0);const fs=Math.max(15,ch*.026);X.font=`bold ${fs}px Georgia`;X.textAlign='right';X.lineWidth=4;X.strokeStyle='#000';const hb=hudB();X.strokeText('⭐ '+(S.st||0),cw-12,hb+fs*1.1);X.fillStyle='#ffe48a';X.fillText('⭐ '+(S.st||0),cw-12,hb+fs*1.1)}
  if(S.ch>=2&&!mini&&!codeOpen&&!(cur&&cur.who=='N')&&!$('end').style.display.includes('flex')){let g='';window.HUDQ=1;try{g=hint2()}catch(e){}window.HUDQ=0;const c=CH[S.ch],fs=Math.max(13,ch*.021),y0=Math.max(ch*.065+fs*2.6,hudB()+fs*2.4);X.textAlign='center';X.lineWidth=4;X.strokeStyle='#000';if(c&&(/^c\d/.test(S.room)||room&&room.region)){X.font=`bold ${fs*.9}px Georgia`;const t=(S.ch>LMAX?'Expedition '+(S.ch-LMAX):S.ch+'.')+' '+c.t+(c.tier!=null?' · '+TN[c.tier]:'');X.strokeText(t,cw/2,y0);X.fillStyle='#f2b544';X.fillText(t,cw/2,y0)}
   if(g){X.font=`bold ${fs}px Georgia`;const w=('🎯 '+g).split(' '),L=[''];w.forEach(x=>{const tt=(L[L.length-1]+' '+x).trim();if(X.measureText(tt).width>cw*.9)L.push(x);else L[L.length-1]=tt});L.forEach((l,i)=>{X.strokeText(l,cw/2,y0+fs*1.35*(i+1));X.fillStyle='#fff';X.fillText(l,cw/2,y0+fs*1.35*(i+1))})}}
+ if(hintBan&&(hintBan.l-=dt)>0){X.setTransform(1,0,0,1,0,0);const fs=Math.max(15,ch*.024);X.font=`bold ${fs}px Georgia`;const w=('💡 '+hintBan.t).split(' '),L=[''];w.forEach(x=>{const tt=(L[L.length-1]+' '+x).trim();if(X.measureText(tt).width>cw*.84)L.push(x);else L[L.length-1]=tt});const lh=fs*1.35,bh=L.length*lh+fs*.9,by=ch-bh-ch*.03;X.globalAlpha=Math.min(1,hintBan.l*2);X.fillStyle='rgba(20,14,4,.93)';X.fillRect(cw*.04,by,cw*.92,bh);X.strokeStyle='#f2b544';X.lineWidth=3;X.strokeRect(cw*.04,by,cw*.92,bh);X.textAlign='center';X.fillStyle='#ffe9a0';L.forEach((l,i)=>X.fillText(l,cw/2,by+fs*1.25+lh*i));X.globalAlpha=1}else hintBan=null;
  drawTravel(dt);drawPortal(dt);status();requestAnimationFrame(loop)}
 // Validerer lagret spill fra localStorage (kan være gammelt eller manipulert). Ugyldig -> null (nytt spill).
 function cleanSave(o){if(!o||typeof o!='object'||Array.isArray(o)||typeof o.room!='string'||!(Object.hasOwn(R,o.room)||/^(c\d{1,4}|lofoten|finnmark)$/.test(o.room)))return null;
@@ -3972,25 +4006,48 @@ function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;i
 // Vann i landene: rWaves(y0,y1,venstre,høyre,type). Typen styrer farge og hvor store bølger vannet kan få (HAVR).
 const HAVR={hav:[null,1],loch:['loch',.85],kanal:['elva',.12],bukt:['gulf',.3],elva:['elva',.3],havn:['elva',.6]};
 function rWaves(y0,y1,l,r,kind){const[a,b]=RV;l=Math.max(l,a-2);r=Math.min(r,b+2);if(l>=r||y1-y0<4)return;const s=skyNow(),K=HAVR[kind]||HAVR.hav,rm=S.room;
- havTegn(X,{x0:l,x1:r,y0,y1,t:T,st:typeof WX=='object'?WX.storm||0:0,wd:Math.max(0,Math.min(1,(gustW()-.45)/1.1)),pal:K[0]||(rm=='dubai'?'gulf':'nord'),mag:K[1],sky:s.c[2],night:s.night,px:1,step:2,refl:kind=='loch'?.6:kind=='kanal'?.4:0,shore:K[1]>=.9,rocks:rm=='norge'&&kind=='hav'&&y0<170?[KYST0+26,3505,3775,4545,4835,4414,4616]:null,ry:y1-3})}
+ havTegn(X,{x0:l,x1:r,y0,y1,t:T,st:typeof WX=='object'?WX.storm||0:0,wd:Math.max(0,Math.min(1,(gustW()-.45)/1.1)),pal:K[0]||(rm=='dubai'?'gulf':'nord'),mag:K[1],sky:s.c[2],night:s.night,px:1,step:2,refl:kind=='loch'?.6:kind=='kanal'?.4:0,sun:hMane(s),shore:K[1]>=.9,rocks:rm=='norge'&&kind=='hav'&&y0<170?[KYST0+26,3505,3775,4545,4835,4414,4616]:null,ry:y1-3})}
+// Månegate om natta (v0.18.17): når sola er nede, gir månen (samme plass som rsky tegner den) en sti av blink på bølgetoppene, så havet synes i mørketida
+function hMane(s){const sa=(s.h-6)/12;if(sa>-.05&&sa<1.05||s.night<.3)return null;const[a,b]=RV,w=b-a+4,ma=((s.h+24-18)%24)/12,st=typeof WX=='object'?WX.storm||0:0;return{x:a+w*.1+ma*w*.8,k:.6*s.night*(1-.8*st)}}
 // pWater tegnes nå helt av havmotoren; fargen kallet bruker forteller hva slags vann det er (innsjø, kanal, bukt)
 {const PK={'#141c22':'loch','#2a4a3a':'kanal','#1e5a6a':'bukt','#2a5a5a':'bukt'};pWater=function(y0,y1,dk,x0=-1e9,x1=1e9){const k=PK[dk]||'hav';rWaves(y0,k=='loch'?Math.min(y1,y0+20):y1,x0,x1,k)}}
-nFjord=function(){rWaves(176,206,-1e9,KYST0,'hav')};
+// v0.18.16 (Jørund: «havet ser todelt ut»): ETT sammenhengende hav langs hele Norge-regionen, samme horisont (y158), samme bølgefelt og vær.
+// Innlandet i vest ligger foran havet (bakken dekker nedre del), og bakken senker seg jevnt ned mot fjæra i øst – ingen skillevegg.
+// Sprutsøyler samles (HSPD) og tegnes bare ved fjæra i øst (nKyst); gamle søyler fra forrige bilde tømmes her.
+// v0.18.17 (Jørund: «er bølgene synlige i Bodø i det hele tatt?»): havet går helt inn til stien på kysten (y228), så brenningene bryter like bak professoren
+// og blir flere ganger større på skjermen. I vest dekker marka havets nedre del som før.
+nFjord=function(){HSPR.length=0;HSPD=1;rWaves(158,228,-1e9,1e9,'hav');HSPD=0};
 // Kysten i nord (Varden, tørrfiskhjellene, Malstrømmen, fyret): åpent hav helt inn til ei lav steinfjære, med fjellene på øyene bak
 // (slik Lofotveggen ser ut over Vestfjorden fra Bodø-kysten). Havet går fra horisonten (y158) til fjæra (y214). Et høyt nes med snø skjuler
 // overgangen mot innlandet, landtunger bærer skogholtene, og fyret står på en knaus som går ut i sjøen.
 const KYST0=2780;
-function nKyst(){const[a,b]=RV;if(b<KYST0-90)return;
- HSPD=1;rWaves(158,214,KYST0,1e9,'hav');HSPD=0;
- nDraug();
+function nKyst(){const[a,b]=RV;if(b<KYST0-90){HSPR.length=0;return}
+ nDraug();X.save();X.translate(0,12);nSkjaer();X.restore();
  for(const[x0,x1]of[[3540,3740],[4580,4800]])nTunge(x0,x1);
  if(vis(4400,230)){X.fillStyle='#3e3e44';X.beginPath();X.moveTo(4410,216);X.quadraticCurveTo(4420,200,4440,198);X.lineTo(4590,198);X.quadraticCurveTo(4610,202,4620,216);X.fill()}
- nFjaere(Math.max(a-2,KYST0),b+2);nNes(KYST0);havSprutFlush(X)}
+ for(const[x0,x1]of[[2872,2928],[3080,3340],[3500,3780],[4092,4148],[4398,4632],[4540,4840]])nOyr(x0,x1);X.save();X.translate(0,13);nFjaere(Math.max(a-2,KYST0),b+2);X.restore();for(let i=HSPR.length-1;i>=0;i--)if(HSPR[i][0]<KYST0-30)HSPR.splice(i,1);havSprutFlush(X)}
+// Lav, snødekt flate under hus, hjeller, varder, landtunger og fyrknausen, så de står på land og ikke i brenningene: sidene skråner ned i sjøen med mørk tang i vannkanten
+function nOyr(x0,x1){if(!vis(x0-30,x1-x0+60))return;const a=x0-26,b=x1+26,y=x=>{const e=Math.max(0,Math.min(1,(x-a)/26,(b-x)/26)),s=e*e*(3-2*e);return 228-s*(15+1.2*Math.sin(x*.21))};
+ X.fillStyle='#4a4a50';X.beginPath();X.moveTo(a,229);for(let x=a;x<=b;x+=2)X.lineTo(x,y(x)+1.5);X.lineTo(b,229);X.fill();
+ X.fillStyle='#dfe8f2';X.beginPath();X.moveTo(a+4,229);for(let x=a+4;x<=b-4;x+=2)X.lineTo(x,y(x));X.lineTo(b-4,229);X.fill();
+ for(let x=a;x<b;x+=3){const h=hsh(x*.53);if(h>.55)Rr('#9aa4b0',x,y(x)+2+((h*7)|0)%6,2,1);Rr('#2a2c2a',x,227+(h>.5),3,2)}}
+// Lave skjær der fjæra begynner (sjøen slår mot dem), i stedet for det høye neset som delte havet i to
+function nSkjaer(){for(const[x,w,h]of[[KYST0+26,30,9],[KYST0-36,18,5],[KYST0+70,12,4]]){if(!vis(x-w,2*w))continue;X.fillStyle='#3a3a40';X.beginPath();X.moveTo(x-w,215);X.quadraticCurveTo(x-w*.6,214-h,x-w*.1,213-h);X.quadraticCurveTo(x+w*.5,213-h*.8,x+w,215);X.fill();X.fillStyle='#55555c';X.beginPath();X.moveTo(x-w*.5,214-h*.7);X.quadraticCurveTo(x-w*.1,213-h,x+w*.3,213-h*.85);X.quadraticCurveTo(x,213-h*.6,x-w*.5,214-h*.7);X.fill();Rr('#e8eef6',x-w*.25,213-h,w*.35,1)}}
 // Landtunge: snødekt mark som stikker ut i sjøen, med mørk stein i vannkanten
-function nTunge(x0,x1){if(!vis(x0-40,x1-x0+80))return;X.fillStyle='#46464c';X.beginPath();X.moveTo(x0-40,215);X.quadraticCurveTo(x0-20,202,x0+8,197);X.lineTo(x1-8,197);X.quadraticCurveTo(x1+20,202,x1+40,215);X.fill();
- X.fillStyle='#dfe8f2';X.beginPath();X.moveTo(x0-26,206);X.quadraticCurveTo(x0-10,198,x0+10,196);X.lineTo(x1-10,196);X.quadraticCurveTo(x1+10,198,x1+26,206);X.quadraticCurveTo((x0+x1)/2,203,x0-26,206);X.fill()}
+// Ujevn, lav landtunge av svaberg og lyng (ingen rett snøkant): høyden varierer, snøen ligger i flekker i søkk, mørk tangkant i vannet
+function nTunge(x0,x1){if(!vis(x0-40,x1-x0+80))return;const a=x0-40,b=x1+40,y=x=>{const e=Math.max(0,Math.min(1,(x-a)/60,(b-x)/60)),s=e*e*(3-2*e);return 215-s*(15+3*Math.sin(x*.047)+2.5*Math.sin(x*.13+1)+1.5*Math.sin(x*.31))};
+ X.fillStyle='#46464c';X.beginPath();X.moveTo(a,215);for(let x=a;x<=b;x+=3)X.lineTo(x,y(x));X.lineTo(b,215);X.fill();
+ for(let x=a;x<b;x+=2){const t=y(x),h=hsh(x*.21);if(t<211){Rr(h>.35?'#dfe8f2':'#5a5a60',x,t,2,1+(h>.6)+(h>.85)*2);if(h<.2)Rr('#3a3a40',x,t+3+((x*7)%4),2,2)}Rr('#2a2c2a',x,213+(h>.5),2,2)}}
+// Kystbjørk: noen få lave, vindskjeve bjørker på tungene (Bodø-kysten har lite skog ute ved havet)
+function nKystBj(gu){[[3572,199,11],[3606,200,8],[3688,199,13],[4626,200,10],[4702,198,12],[4748,200,8]].forEach(([x,y,h],i)=>nBirch(x,y,h,i+3,gu*.5+.6))}
+// Lavt nes der havet slutter mot land: berg som stiger fra fjæra, med snø i søkkene, så havflaten aldri ender i en loddrett kant
+function kNes(x,yt,d){if(!vis(x-70,140))return;const p=[];for(let i=0;i<=28;i++){const u=i/28,xx=x-d*40+d*u*110,e=Math.min(1,u*2.2),yy=214-e*(214-yt+2)*(1-.5*Math.max(0,u-.6))+1.5*Math.sin(xx*.3);p.push([xx,yy])}
+ X.fillStyle='#4a4e58';X.beginPath();X.moveTo(x-d*40,215);p.forEach(([a,b])=>X.lineTo(a,b));X.lineTo(x+d*70,215);X.fill();p.forEach(([a,b],i)=>{if(i%2==0&&hsh(a*.7)>.3)Rr('#dfe8f2',Math.min(a,a+d*3),b,3,1+(hsh(a)>.6))});Rr('#2a2c2a',Math.min(x-d*40,x+d*70),213,110,2)}
 // Fjæra: rullestein og grus, våt mørk kant mot sjøen, tang og snøflekker
 function nFjaere(l,r){if(l>=r)return;for(let y=213;y<226;y++)Rr(mixC('#5a5650','#8a8478',(y-213)/13),l,y,r-l,1);Rr('#3a3834',l,213,r-l,2);
+ // overgang fra snømarka: snøen tynnes ut i flekker over de første 90 enhetene av fjæra
+ if(l<KYST0+110){X.fillStyle='#dfe8f2';X.beginPath();X.moveTo(KYST0-2,212);for(let x=KYST0;x<=KYST0+40;x+=4){const u=(x-KYST0)/40;X.lineTo(x,213+(1-u*u)*13-hsh(x*.7)*2)}X.lineTo(KYST0+40,226);X.lineTo(KYST0-2,226);X.fill();
+  for(let i=0;i<22;i++){const h=hsh(i*3.7+1),u=i/22,x=KYST0+20+u*90+h*8,y=215+hsh(i*1.9)*9,rx=(1-u)*7+2,ry=.8+(1-u)*1.4;X.fillStyle=i%3?'#dfe8f2':'#eef3fa';X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);X.fill()}}
  const S=[],W=[],G=[];for(let x=(l|0)-((l|0)%3);x<r;x+=3){const h=hsh(x*.37);if(h>.45)S.push(x,215+((h*97)|0)%9,2+(h>.8),1+(h>.7));if(hsh(x*.91)>.86)W.push(x,214+((x*7)%3),3,1);if(hsh(x*.13+5)>.9)G.push(x,219+((x*5)%5),4+((x*3)%4),2)}
  rects('#a8a294',S);rects('#2e3a22',W);rects('#eef2f6',G)}
 // Høyt nes ved overgangen fra innlandet til kysten: bratt fjell med snø på toppen som stuper ned i sjøen
@@ -5142,15 +5199,27 @@ function lHaug(x){if(!vis(x-160,320))return;PG('#c4d0db',[[x-160,214],[x-110,200
  if(naF('favn')&&!naF('bn1')){X.globalAlpha=.4+.3*Math.sin(T*3);fE('#ffe680',x,210,16,3);X.globalAlpha=1}}
 function lStein(x){if(!vis(x-10,20))return;PG('#6a6a74',[[x-7,214],[x-6,184],[x,178],[x+6,184],[x+7,214]]);Rr('#eef4fa',x-5,180,10,2);for(let i=0;i<4;i++)Rr('#3a3a44',x-3,188+i*5,6,1)}
 function lGubbe(){}
+// v0.18.18 (Jørund: «Ola står stille og blir dratt med»): Ola går selv. Han holder seg et par skritt bak professoren (på den siden professoren kommer fra),
+// går med beina i takt med farten (fasen drives av strekningen, så føttene ikke skøyter), snur seg dit han går og ser på professoren når han står.
+const OLAF={x:null,px:null,ph:0,d:1,lt:0,v:0};
+function olaF(W){const o=OLAF,dt=Math.max(0,Math.min(.1,T-(o.lt||T)));o.lt=T;const px=P.x/2,tg=Math.max(60,Math.min(W-40,px-34*(P.dir||1)));
+ if(o.x==null||Math.abs(tg-o.x)>300)o.x=tg;else{const d=tg-o.x,sp=Math.abs(d)<6?0:Math.min(70,Math.abs(d)*2.2);o.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt)}
+ const vx=dt>0&&o.px!=null?(o.x-o.px)/dt:0;o.px=o.x;o.v+=(Math.abs(vx)-o.v)*Math.min(1,dt*8);if(vx>3)o.d=1;else if(vx<-3)o.d=-1;else if(o.v<2)o.d=px>o.x?1:-1;
+ o.ph+=Math.abs(vx)*dt*.42;dPer(o.x,240,o.d,NA_OLA,o.ph,o.v>4?1:0)}
+// v0.18.17: havnene i Lofoten (Stamsund) og Tromsø: sjøen går inn til ei steinfjære rett bak stien (y228-233) fram til xe, der marka stiger opp til y214.
+// Rorbuene og kaiene står på påler ute i sjøen, slik de gjør. Professoren holdes på fjæra (P.y >= py) der sjøen går helt inn.
+function hStrand(xe,col,W,py){const yb=233;X.fillStyle=col;X.beginPath();X.moveTo(-10,yb);X.lineTo(xe-8,yb);X.quadraticCurveTo(xe+10,yb,xe+16,222);X.quadraticCurveTo(xe+22,214,xe+40,214);X.lineTo(W+10,214);X.lineTo(W+10,276);X.lineTo(-10,276);X.fill();
+ const[a,b]=RV;if(a<xe+20){const r=Math.min(b+2,xe+8);Rr('#2e3a30',a-2,228,r-a+2,1);for(let y=229;y<yb;y++)Rr(mixC('#4a4844','#7a766e',(y-229)/4),a-2,y,r-a+2,1);for(let x=(a|0)-((a|0)%3);x<r;x+=3){const h=hsh(x*.37);if(h>.5)Rr('#9a968c',x,229+((h*97)|0)%4,2,1);if(h<.12)Rr('#eef2f6',x,230+((x*7)%3),3,1)}}
+ if(!DRV&&P.x/2<xe+10){P.y=Math.max(py,P.y);if(P.path.length)P.path[P.path.length-1][1]=Math.max(py,P.path[P.path.length-1][1])}}
 function lDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1);
  lPeaks(186,LPK1,'#55606e',.1);lSnow(186,LPK1,.1);lPeaks(200,LPK2,'#3c4450',.22);lSnow(200,LPK2,.22);
- rWaves(196,214,RV[0],620,'hav');Rr('#e6edf3',620,200,LOW,14);
+ rWaves(186,228,RV[0],620,'hav');kNes(620,186,1);Rr('#e6edf3',640,200,LOW,14);
  for(let x=RV[0]-RV[0]%41;x<RV[1];x+=41)if(x>620)Rr('#cdd8e2',x,206+(x*3%5),14,1);
  // kai og rorbuer
  Rr('#4a3424',0,214,140,4);for(let i=0;i<7;i++)Rr('#3a2a1e',4+i*20,214,3,14);
  const bob=Math.sin(T*1.1)*1;PG('#2a3a4a',[[30,206+bob],[110,206+bob],[100,214+bob],[38,214+bob]]);Rr('#e8e8e0',40,198+bob,40,8);Rr('#c02a2a',56,190+bob,6,8);
  lRorbu(150,'#a82a20');lRorbu(300,'#b8402a');lRorbu(450,'#a82a20');lHjell(520);lHandel(640);
- Rr('#d8e2ea',0,214,LOW,30);for(let x=RV[0]-RV[0]%29;x<RV[1];x+=29)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,230,RV[1]-RV[0]+4,3);
+ hStrand(500,'#d8e2ea',LOW,470);for(let x=RV[0]-RV[0]%29;x<RV[1];x+=29)if(x>536)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,233,RV[1]-RV[0]+4,3);
  lFoss(1150);nKirke(1480,214);for(let i=0;i<12;i++)Rr('#5a4a3a',1440+i*14,206,2,8);lStein(1620);lHaug(2150);
  Rr('#e8b848',2440,182,60,32);PG('#3a2a2a',[[2436,183],[2470,166],[2504,183]]);PG('#eef4fa',[[2436,183],[2470,166],[2475,169],[2442,183]]);
  for(const x of[860,940,1010,1300,1360,1760,1840,2300,2560])gS(x,214,2.2,()=>sBirch(x,214,40+(x%5)*3,x%7));
@@ -5158,7 +5227,7 @@ function lDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAur
  const lx=1150;if(naF('tors')&&!naTd('slatt'))dPer(lx+40,236,-1,{skin:'#d8e4e0',coat:'#4a6a5a',leg:'#4a6a5a',hair:'#1a2a2a',robe:1,ex:br=>{X.strokeStyle='#8a5a2a';X.lineWidth=1.4;X.beginPath();X.moveTo(-3,-17+br);X.lineTo(4,-21+br);X.stroke();X.strokeStyle='#f0e0c0';X.lineWidth=.4;X.beginPath();X.moveTo(-5,-23+br+Math.sin(T*8));X.lineTo(5,-16+br);X.stroke()}});
  dPer(230,238,-1,NA_EDV);dPer(720,238,-1,NA_JOH);if(!naF('bn1'))dPer(380,238,1,NA_KRO);
  {const m=naMark();if(m!=null)gMark(m)}
- if(!naF('olaS')||naF('lunte'))dPer(Math.max(60,Math.min(LOW-40,P.x/2-34)),240,1,NA_OLA,0,0);else dPer(352,232,1,NA_OLA,0,0)}
+ if(!naF('olaS')||naF('lunte'))olaF(LOW);else dPer(352,232,1,NA_OLA,0,0)}
 mkReg('lofoten',{W:LOW,a:900,place:'Lofoten',trw:'snow',clim:[.3,.8,.2],sites:[],night:.5,intro:[],out:'Ut',outLook:'',snow:1,wx:()=>.15+.3*rnoise(T*.01+3),
  bg(){rsky()},draw:lDraw,front(){for(let x=RV[0]-RV[0]%37;x<RV[1];x+=37)Rr('#c8d4de',x,262+(x*5%7),12,2)},npcs:[],cr:[]});
 R.lofoten.polar=1;R.lofoten.npcs=()=>({edvard:[460,440],johan:[1440,440],krone:[760,440],ola:[P.x-68,450],grim:[2380,440]});
@@ -5269,10 +5338,10 @@ function fGlacier(x){if(!vis(x-20,600))return;PG('#5a6270',[[x,214],[x+40,120],[
  const dx=x+90;PG('#1e1e24',[[dx-14,214],[dx-13,180],[dx,174],[dx+13,180],[dx+14,214]]);if(naF('dor3')){X.globalAlpha=.6+.3*Math.sin(T*2);fE('#a0ffd0',dx,196,10,16);X.globalAlpha=1}else{for(let i=0;i<3;i++){X.globalAlpha=.3+.2*Math.sin(T*2+i);fE('#a0ffd0',dx-6+i*6,190,2,2);X.globalAlpha=1}}}
 function fDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1.3);
  lPeaks(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],'#4a5464',.12);lSnow(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],.12);
- rWaves(198,214,RV[0],900,'hav');rWaves(198,214,2000,3020,'hav');
- Rr('#dce5ec',0,214,FW,30);for(let x=RV[0]-RV[0]%31;x<RV[1];x+=31)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,230,RV[1]-RV[0]+4,3);
+ rWaves(190,228,RV[0],900,'hav');kNes(900,190,1);rWaves(190,214,2000,3020,'hav');kNes(2000,190,-1);kNes(3020,190,1);
+ hStrand(244,'#dce5ec',FW,470);for(let x=RV[0]-RV[0]%31;x<RV[1];x+=31)if(x>280)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,233,RV[1]-RV[0]+4,3);
  // Tromsø: kai, skute, trehus, domkirka (tre, 1861), observatoriet
- Rr('#4a3424',0,214,240,4);fSkute(40);[[260,'#c8a040'],[312,'#a83a2a'],[364,'#e8e4da'],[416,'#5a7a8a']].forEach(([x,c])=>fHouse(x,c));nKirke(480,214);fObs(640);
+ for(let i=0;i<12;i++)Rr('#3a2a1e',6+i*20,217,3,13);Rr('#4a3424',0,214,240,4);fSkute(40);[[260,'#c8a040'],[312,'#a83a2a'],[364,'#e8e4da'],[416,'#5a7a8a']].forEach(([x,c])=>fHouse(x,c));nKirke(480,214);fObs(640);
  for(let i=0;i<6;i++)Rr('#5a4a3a',900+i*6,200,2,14);
  // vidda: bjørkekratt, lavvo, rein, spor
  for(const x of[1040,1120,1260,1380,1520,1700,1880])gS(x,214,1.8,()=>sBirch(x,214,26+(x%5)*2,x%7));fLavvo(1300);
@@ -5289,7 +5358,7 @@ function fDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAur
  if(naF('bn2')||(naTd('nordlys')&&naTd('rein')&&naTd('duell')))fSkute(2900);fGlacier(3050);for(let i=0;i<5;i++)Rr('#eef3f8',3000+i*120,212,60,2);
  {const m=naMark();if(m!=null)gMark(m)}
  dPer(700,238,-1,NA_SOL);if(!naF('stein')&&S.ch<39)dPer(2400,238,1,NA_KRO);
- dPer(Math.max(60,Math.min(FW-40,P.x/2-34)),240,1,NA_OLA,0,0)}
+ olaF(FW)}
 mkReg('finnmark',{W:FW,a:920,place:'Finnmark',trw:'snow',clim:[.2,.7,.2],sites:[],night:.5,intro:[],out:'Ut',outLook:'',snow:1,wx:()=>.1+.3*rnoise(T*.01+9),bg(){rsky()},draw:fDraw,front(){for(let x=RV[0]-RV[0]%37;x<RV[1];x+=37)Rr('#c8d4de',x,262+(x*5%7),12,2)},npcs:[],cr:[]});
 R.finnmark.polar=1;let NA_LX=null;{const _f=R.finnmark.front;R.finnmark.front=function(){const z=x=>x<970?0:x<1970?1:x<2970?2:3,x=P.x/2;if(NA_LX!=null&&z(x)!=z(NA_LX)&&Math.abs(x-NA_LX)<60){P.x=NA_LX*2;P.path=[]}NA_LX=P.x/2;_f.call(this)}}
 R.finnmark.npcs=()=>({solveig:[1400,440],sam:[2740,440],ntroll:[5240,330],krone:[4800,440],ola:[P.x-68,450]});
@@ -5456,7 +5525,7 @@ function naElgCheck(){if(!naOn()||naAi(S.ch)!=0||!naF('elgf')||naF('bru')||busy|
  BF.ex0=Math.min(naElgX(),2040);BF.ex=BF.ex0;BF.hit=0;BF.spl=0;BF.t0=T;BF.on=1;await new Promise(r=>{const w=()=>{if(T-BF.t0>4.2)r();else setTimeout(w,60)};w()});
  naSet('bru');BF.on=0;NA_ELG=2104;CAMF=0;await say('P','Splash! Straight down the waterfall. The moose chews rowan twigs and has no idea it\'s a hero.');await naThread('bru','The moose was «the biggest billy goat». It butted the troll down the waterfall, and the way to Saltstraumen is open.')})}
 // over elva går veien bare over brua: på brua holdes professoren på brudekket
-{const _f3=R.norge.front;R.norge.front=function(){_f3.call(this);if(S.room=='norge'&&Math.abs(P.x/2-2150)<72&&!DRV){P.y=Math.max(466,Math.min(494,P.y));if(P.path.length)P.path[P.path.length-1][1]=Math.max(466,Math.min(494,P.path[P.path.length-1][1]))}}}
+{const _f3=R.norge.front;R.norge.front=function(){_f3.call(this);if(S.room=='norge'&&P.x/2>KYST0-30&&!DRV){P.y=Math.max(466,P.y);if(P.path.length)P.path[P.path.length-1][1]=Math.max(466,P.path[P.path.length-1][1])}if(S.room=='norge'&&Math.abs(P.x/2-2150)<72&&!DRV){P.y=Math.max(466,Math.min(494,P.y));if(P.path.length)P.path[P.path.length-1][1]=Math.max(466,Math.min(494,P.path[P.path.length-1][1]))}}}
 
 
 // Ante i lulesamisk gákti (SNL «Lulesamiske kofter»): blå kofte med grønn ståkrage og rød rute bak, rødt og gult på brystlappen,
@@ -5501,9 +5570,9 @@ function nAnte(x,y){if(!vis(x-30,60))return;X.save();X.translate(x,y);X.scale(2.
 // Saltstraumbrua er med etter ønske fra Jørund (2026-12-06), selv om den åpnet først i 1979 og spillet foregår i 1934.
 // Brua (Statens vegvesen/SNL): fritt frambygg i betong, 768 m lang, hovedspenn 160 m, seilingshøyde 41 m. Vi ser den fra siden et stykke unna:
 // brua står midt ute i sundet og dekker 440 enheter, så 41 m blir ca. 23 enheter over vannet og hovedspennet ca. 92 enheter (begge hovedpilarene synes i bildet). Kassebjelken er dypest over hovedpilarene.
-function nMalstrom(cx){if(!vis(cx-230,460))return;const s=skyNow(),x0=cx-220,x1=cx+220,yT=160,yB=206,fade=x=>Math.max(0,Math.min(1,(x-x0)/50,(x1-x)/50));
+function nMalstrom(cx){if(!vis(cx-230,460))return;const s=skyNow(),x0=cx-220,x1=cx+220,yT=160,yB=206,fade=x=>Math.max(0,Math.min(1,(x-x0)/120,(x1-x)/120));
  // fjern bredd (Knaplundsida): lave åser med snø, gran og et par hus
- for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;const h=16+8*Math.sin(x*.021)+5*Math.sin(x*.057+1);X.globalAlpha=f;Rr('#3c4652',x,yT-h,2,h+2);Rr('#e6edf4',x,yT-h,2,Math.max(1,h*.35));if(((x*13)%11)<4)Rr('#26302a',x,yT-h*.6+((x*7)%4),2,3+((x*5)%3))}
+ for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;const h=(16+8*Math.sin(x*.021)+5*Math.sin(x*.057+1))*Math.sqrt(f);X.globalAlpha=1;Rr('#3c4652',x,yT-h,2,h+2);Rr('#e6edf4',x,yT-h,2,Math.max(1,h*.35));if(((x*13)%11)<4)Rr('#26302a',x,yT-h*.6+((x*7)%4),2,3+((x*5)%3))}
  X.globalAlpha=fade(cx+60);Rr('#a8302a',cx+60,yT-5,5,4);Rr('#f2f2ea',cx+68,yT-4,4,3);X.globalAlpha=1;
  // vannet: strie, grønnblå strømmer, mørkere nær oss
  for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;X.globalAlpha=f;const g=X.createLinearGradient(0,yT,0,yB);g.addColorStop(0,'#5d7f86');g.addColorStop(.5,'#2f5a5e');g.addColorStop(1,'#1d3a40');X.fillStyle=g;X.fillRect(x,yT,2,yB-yT)}
