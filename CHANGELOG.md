@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.18 beta · 7. des 2026
+- Lofoten: i Stamsund går sjøen helt inn til ei steinfjære bak stien. Rorbuene står på påler ute i sjøen, slik de gjør, og bølgene ruller inn under dem.
+- Tromsø: ved kaia og skuta går sjøen også inn til fjæra, og kaia står på påler i vannet. Ved Nordkapp er havet som før, der står du på toppen av stupet.
+- Ola går selv i Lofoten og Tromsø: han holder seg et par skritt bak professoren, går med beina i takt, snur seg dit han går og ser på professoren når dere står stille. Før sto han stille og ble dratt med.
+
 ## 0.18.17 beta · 7. des 2026
 - Bølgene synes i Bodø: på kysten øst for lavvoen går havet helt inn til stien, så brenningene bryter like bak professoren og er flere ganger større på skjermen. Huset, hjellen, vardene og fyret står på snødekte flater med tang i vannkanten.
 - Tåkeflakene som lå over havet og fikk det til å se flatt og blekt ut, er borte.
