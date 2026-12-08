@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.24 beta · 8. des 2026
+- Skottland har fått ni nye mennesker, så Høylandet er like levende som Norge: reporter Duncan med fotoapparat på stativ, piper Hamish i kilt, gjeteren Ewan med blackface-sauer og bordercollie, sagnfortelleren gamle Calum, klatreren Fiona, fiskeren Donald fra Hebridene, postbudet Willie som går dalen rundt, pastor Fraser og slusevokter MacRae i Fort Augustus.
+- Hver av dem, sammen med Mairi og ghillien Angus, kan noe om ett av de 15 Skottland-kapitlene. Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
+- Alt er faktasjekket: kanonen på Edinburgh Castle skytes klokka ett siden 1861, massakren i Glencoe var 13. februar 1692, Telfords kanal åpnet i 1822, og pakkhestbrua i Carrbridge er fra 1717.
+
 ## 0.18.23 beta · 8. des 2026
 - Sahara har fått ni nye mennesker, så ørkenen er like levende som Norge: tuaregkvinnen Tamaït som spiller imzad foran teltet, vannmåleren Hadj Moussa ved brønnen, vannselgeren Brahim som går mellom brønnen og oasen, Fadma med dadelkurven i oasen, smeden Akhmed, den lærde Sidi Lamine ved kasbah-porten, saltkjøpmannen Mokhtar ved saltkaravanen, gjetergutten Ayyur med tre geiter og løytnant Marchand som tegner helleristningene.
 - Hver av dem kan noe om ett av de 15 Sahara-kapitlene (saltgruvene i Taoudenni, foggara-brønnene, klippemaleriene i Tassili, Timbuktu-manuskriptene, de syngende dynene og mer). Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
