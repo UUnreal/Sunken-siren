@@ -6,6 +6,8 @@ Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon>
 - Fjellene i Norge er ikke lenger grå trekanter. Nå er de tegnet som ekte vinterfjell: bratte vegger og egger av grått, brunt, rustent og mørkt berg, snø i rennene og på hyllene, steinur under stupene og naken bjørkeskog i lillabrunt nederst i liene.
 - Sola står lavt i mørketida, så toppene får rosa og oransje alpeglød, mens skyggene blir blå. Fjell langt borte er blåere og lysere enn de nære, slik lufta gjør det i virkeligheten. Om natta lyser snøen svakt i måneskinnet under nordlyset.
 - Hvert sted har sine egne fjell: Landegode og de taggete Børvasstindan over Saltfjorden i Bodø, den mørke Lofotveggen, pyramiden Tromsdalstinden ved Tromsø, lave runde åser på vidda og lagdelte fjell på Svalbard.
+- Bjørka i Lofoten og Troms står naken om vinteren, med rødbrune kvister og snø på greinene. Før hadde den gule høstblader i desember.
+- Isbreen på Svalbard er en ekte bretunge: den renner ned mellom tindene, har mørke midtmorener og tverrsprekker, og ender i en blå brefront.
 - Faktasjekket: Børvasstindan er 1177 m og består av glimmerskifer og glimmergneis, som forvitrer rustbrunt. Landegode er 802 m og ligger 10 km nordvest for Bodø.
 
 ## 0.18.27 beta · 8. des 2026
