@@ -35,7 +35,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.23 beta · 8 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.24 beta · 8 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -2392,7 +2392,7 @@ function mkReg(k,c){MK[k]=c;c.cr=c.cr||[];c.npcs=c.npcs||[];c.props=c.props||[];
   npcs:()=>{const o={};c.npcs.forEach(n=>o[n.id]=[n.x*2,n.y?n.y*2:400]);c.cr.forEach(q=>o[q.id]=[(q.px?q.px():q.x)*2,(q.y-q.h*.6)*2+90]);return o},
   draw(){const cl=camX/2;RV=[cl,cl+VW()/2];X.save();X.scale(2,2);try{const s0=rsky();Rr(s0.c[2],RV[0]-2,168,RV[1]-RV[0]+4,40);c.draw();c.npcs.forEach(n=>n.draw());
    if(c.ride){if(DRV)c.ride.draw(P.x/2,DRV.dir,1);else c.ride.draw(rideX(),c.ride.dir||1,0)}
-   const st=c.sites[sahSite()];if(st&&vis(st.x-20,40))gMark(st.x);}finally{X.restore()}},
+   const st=c.sites[sahSite()],mx=c.mark?c.mark():null;if(mx!=null){if(vis(mx-20,40))gMark(mx)}else if(st&&vis(st.x-20,40))gMark(st.x);}finally{X.restore()}},
   front(){const dt=Math.min(.1,T-(c.lt||T));c.lt=T;driveTick(dt);ui();X.save();X.scale(2,2);try{c.front&&c.front();const w=c.wx?c.wx():0;if(w>0)rRain(w,c.snow);const s=skyNow();if(s.night>0){X.fillStyle=`rgba(10,18,52,${(c.night||.42)*s.night})`;X.fillRect(RV[0]-2,0,RV[1]-RV[0]+4,270)}}finally{X.restore()}},
   hs(){const n=S.ch,si=sahSite(),H=[];
    c.sites.forEach((st,i)=>{const x=st.x*2;H.push({id:'site'+i,name:st.n+(i==si?' ✦':''),r:[x-60,300,120,200],at:[Math.max(60,x),482],look:()=>say('P',i==si?'Something is here. The yellow marker glows right above me.':'I have been here before. The trail points somewhere else.'),
@@ -3836,6 +3836,114 @@ A('pixiu',{w:36,h:46,d(){const s=Math.sin(T*1.5),B='#b0843a',D='#7a5a24',M='#5a3
  for(let k=0;k<7;k++)fS(M,[[10+Math.cos(k)*7,-30+Math.sin(k)*7],[10+Math.cos(k)*11,-30+Math.sin(k)*11],[10+Math.cos(k+.5)*7,-30+Math.sin(k+.5)*7]]);
  fE(B,16,-30,8,7);fS(D,[[18,-27],[27,-27],[27,-22],[18,-22]]);fS('#5a1a14',[[20,-25],[27,-25],[26,-23],[20,-23]]);for(let k=0;k<3;k++)fS('#f0f0e0',[[20+k*2.2,-25],[21+k*2.2,-23.4],[22+k*2.2,-25]]);fEye(18,-32,'#ffd23f');fS('#e8c860',[[15,-36],[18,-47],[21,-36]])}});
 }
+
+// ---------- Folk i landene (v0.18.24): mennesker etter Norge-standard i regionene som lages med mkReg (Skottland, så Japan og Kina) ----------
+// Samme mønster som Sahara (sahara-folk.js): hver figur er kjentmann for ett eller flere kapitler. Før gåterommet åpner seg, snakker
+// professoren med kjentmannen. Det gule merket og hint-knappen viser hvem. Figurer med walk:[a,b] går selv mellom a og b og stanser når professoren er nær.
+const RF={};
+function regFolk(k,o){const c=MK[k];RF[k]=o;o.walk={};
+ o.people.forEach(p=>{NPC[p.id]={name:p.name,col:p.col};VOX[p.id]=p.vox||[1,1];
+  if(p.walk)o.walk[p.id]={x:p.x,px:null,d:1,ph:0,v:0,lt:0,wait:2,a:p.walk[0],b:p.walk[1]};
+  c.npcs.push({id:p.id,name:p.name,col:p.col,x:p.x,y:p.by||null,look:p.look,lines:[p.line],draw(){rfDraw(k,p,this)}})})}
+const rfOn=k=>S.room==k&&regOf(S.ch)==k&&RF[k],rfDone=()=>!!S.f['sx'+S.ch],rfNear=(x)=>Math.abs(P.x/2-x)<60;
+function rfDraw(k,p,n){const w=RF[k].walk[p.id],talk=cur&&cur.who==p.id;
+ if(w){const dt=Math.max(0,Math.min(.1,T-(w.lt||T)));w.lt=T;if(talk||rfNear(w.x)){w.v=0;w.px=w.x}else if(w.wait>0){w.wait-=dt;w.v*=.8;w.px=w.x}else{const tg=w.d>0?w.b:w.a;if(sxStep(w,tg,p.sp||28,dt)){w.wait=5+Math.random()*4;w.d*=-1}}n.x=w.x}
+ const x=n.x,fd=w?((talk||rfNear(x))?(P.x/2>x?1:-1):w.d):(p.dir||-1);if(p.pre)p.pre(x,fd,w);dPer(x,p.y||234,fd,p.o,w?w.ph:0,w&&w.v>4?1:0);if(p.post)p.post(x,fd,w)}
+function rfExpert(k){const o=RF[k];return o&&o.SX[S.ch]}
+function rfName(k,id){const o=RF[k],p=o.people.find(q=>q.id==id);return p?p.call||p.name:(o.names&&o.names[id])||NPC[id].name}
+function rfHint(k){const o=RF[k],w=o.SX[S.ch],p=o.people.find(q=>q.id==w),wh=p?p.where:o.where[w],sh=p?p.she:(o.she||[]).includes(w);return'Talk to '+rfName(k,w)+' '+wh+(sh?'. She knows something about ':'. He knows something about ')+o.T[S.ch]+'.'}
+{const _h=hint2;hint2=function(){const k=S.room;if(RF[k]&&rfOn(k)&&!rfDone()&&rfExpert(k))return rfHint(k);return _h()}}
+function rfMark(k){if(!rfOn(k)||rfDone())return null;const w=rfExpert(k);if(!w)return null;const n=MK[k].npcs.find(q=>q.id==w);return n?n.x:null}
+async function rfTalk(k,id,orig){const o=RF[k],n=S.ch;if(rfOn(k)&&o.SX[n]==id&&o.L[n]){if(rfDone()){await say(id,o.L[n][1]);return say('P',hint2())}for(const t of o.L[n])await say(id,t);S.f['sx'+n]=1;save();sfx('ok');await say('P','Thank you. I will write that in my field journal.');return say('P',hint2())}
+ if(orig)return orig();const p=o.people.find(q=>q.id==id);await say(id,p.line);if(rfOn(k)&&!rfDone())await say('P',rfHint(k))}
+function rfHook(k){const c=MK[k];c.mark=()=>rfMark(k);const _hs=R[k].hs;R[k].hs=function(){const H=_hs.call(this),si=sahSite(),st=H.find(h=>h.id=='site'+si);
+ if(st){const g=st.go;st.go=()=>rfOn(k)&&!rfDone()&&rfExpert(k)?run(async()=>{await say('P','Not yet. Someone here knows something about this place. The yellow marker shows who.');await say('P',rfHint(k))}):g()}
+ c.npcs.forEach(n=>{const h=H.find(q=>q.id==n.id);if(!h)return;const own=RF[k].people.some(p=>p.id==n.id),t0=h.talk;h.talk=()=>rfTalk(k,n.id,own?null:t0);
+  if(own){const p=RF[k].people.find(q=>q.id==n.id),hh=p.h||136;h.r=[n.x*2-34,(p.y||234)*2-hh,68,hh+4];h.at=[Math.max(60,n.x*2+(P.x>n.x*2?60:-60)),482];h.go=()=>say('P','I say hello, and get a nod back.')}});return H}}
+// ----- dyr: skotsk blackface-sau (ca. 70 cm til skulder, kremhvit ull, svart ansikt og bein, krumme horn) og bordercollie (ca. 53 cm) -----
+function rfSheep(x,y,dir,ph,walk,gr){if(!vis(x-20,40))return;X.save();X.translate(Math.round(x),Math.round(y));X.scale(dir,1);
+ Rr('rgba(0,0,0,.2)',-12,0,24,1.2);qLeg(-7,-12,12,ph,Math.PI,walk,'#141414',1.5,0,'#0a0a0a');qLeg(7,-12,12,ph,0,walk,'#141414',1.5,1,'#0a0a0a');
+ X.fillStyle='#d8d0bc';X.beginPath();X.ellipse(0,-16,11.5,6.4,0,0,7);X.fill();X.fillStyle='#e8e2d2';for(let i=0;i<7;i++){X.beginPath();X.arc(-8+i*2.7,-20.4+(i%2),2.2,0,7);X.fill()}
+ qLeg(-6,-12,12,ph,0,walk,'#1e1e1e',1.6,0,'#0a0a0a');qLeg(8,-12,12,ph,Math.PI,walk,'#1e1e1e',1.6,1,'#0a0a0a');
+ const hx=gr?12:13,hy=gr?-6:-21;X.fillStyle='#1a1a1a';X.beginPath();X.ellipse(hx+1.4,hy+.4,3,2,gr?.9:.3,0,7);X.fill();X.strokeStyle='#b8a888';X.lineWidth=1.1;X.beginPath();X.arc(hx-.6,hy-.4,1.8,Math.PI*.9,Math.PI*2.3);X.stroke();Pp('#e8e0d0',hx+2.2,hy+.6);X.restore()}
+function rfCollie(x,y,dir,ph,walk){if(!vis(x-16,32))return;X.save();X.translate(Math.round(x),Math.round(y));X.scale(dir,1);
+ Rr('rgba(0,0,0,.2)',-9,0,18,1);qLeg(-5,-10,10,ph,Math.PI,walk,'#1a1a1a',1.3,0);qLeg(5,-10,10,ph,0,walk,'#f0f0ea',1.3,1);X.fillStyle='#1a1a1a';X.beginPath();X.ellipse(0,-12,8,3.6,0,0,7);X.fill();
+ X.fillStyle='#f0f0ea';X.beginPath();X.ellipse(5.4,-12,3,3.2,0,0,7);X.fill();qLeg(-4,-10,10,ph,0,walk,'#f0f0ea',1.3,0);qLeg(6,-10,10,ph,Math.PI,walk,'#f0f0ea',1.3,1);
+ X.fillStyle='#1a1a1a';X.beginPath();X.ellipse(9,-16,2.8,2.2,0,0,7);X.fill();Rr('#f0f0ea',9.4,-17.6,.8,3);nPg('#1a1a1a',[[8,-17.6],[9,-20],[9.8,-17.6]]);Rr('#1a1a1a',11,-15.6,1.6,1.2);
+ X.strokeStyle='#1a1a1a';X.lineWidth=1.4;X.beginPath();X.moveTo(-7.6,-12);X.quadraticCurveTo(-11,-9+Math.sin(T*6)*1.2,-11.6,-6);X.stroke();Pp('#f0f0ea',-11.6,-6);X.restore()}
+// ---------- SKOTTLAND (kapittel 101–115) ----------
+// Fakta: kanonen på Edinburgh Castle skytes kl. 13 hver dag unntatt søndag siden 1861; Royal Mile er omtrent én skotsk mil; massakren i Glencoe 13. februar 1692;
+// Ben Nevis 1345 m, observatoriet på toppen 1883–1904; Mendelssohn besøkte Fingals hule på Staffa i 1829 (Hebridene-ouverturen); Callanish-steinene er ca. 5000 år;
+// Caledonian Canal (Thomas Telford) åpnet 1822, med fem sluser etter hverandre i Fort Augustus; pakkhestbrua i Carrbridge ble bygd 1717 (Wikipedia «Carrbridge Packhorse Bridge»);
+// «kirurgens fotografi» av Nessie sto i Daily Mail 21. april 1934 (Wikipedia «Robert Kenneth Wilson»; avslørt som juks i 1994). Harris tweed vevd for hånd på Hebridene.
+regFolk('skott',{
+ SX:{101:'dunc',102:'ham',103:'dunc',104:'ewan',105:'angus',106:'mairi',107:'calum',108:'fiona',109:'don',110:'calum',111:'don',112:'macrae',113:'willie',114:'fraser',115:'angus'},
+ T:{101:'the arrival in Edinburgh',102:'Edinburgh Castle',103:'the Royal Mile',104:'the Highlands',105:'Loch Ness',106:'Urquhart Castle',107:'Glencoe',108:'Ben Nevis',109:'the Hebrides',110:'Fingal\'s Cave',111:'the Callanish Stones',112:'the locks at Fort Augustus',113:'den gamle broen',114:'kelpiens dam',115:'the Scotland fragment'},
+ where:{angus:'by the rowing boat on the shore',mairi:'by the crofts'},names:{angus:'Angus the ghillie',mairi:'Mairi'},she:['mairi'],
+ L:{101:['Duncan Shaw, The Scotsman. I came on the night train from Edinburgh, like all the others hunting the monster.','Edinburgh is the capital, built on seven hills. The Old Town lies on the ridge between the castle and Holyrood Palace.'],
+  102:['The castle stands on an old volcanic plug. Every day at one o\'clock they fire the gun, except on Sundays. They have done that since 1861.','The ships in the Firth of Forth set their clocks by the bang. Listen at one o\'clock and you might hear it.'],
+  103:['The Royal Mile is about one Scots mile, a little longer than an English one. It runs from the castle down to Holyrood.','In the narrow side alleys, the closes, people lived in ten-storey houses as long as three hundred years ago.'],
+  104:['Many families used to live in these glens. In the Clearances they were thrown out to make room for sheep. Many went to America.','Now it is the Blackface sheep that owns the Highlands. It takes wind, drizzle and snow better than anyone.'],
+  105:['Loch Ness is thirty-seven kilometres long and over two hundred metres deep. It holds more fresh water than all the lakes of England and Wales together.','The water is black with peat. If the monster exists, it has plenty of room to hide.'],
+  106:['Urquhart Castle was blown up in 1692 so the Jacobites could not use it. The great tower partly fell in a storm in 1715.','Grandmother said there is treasure under the castle. But nobody has found it. Maybe you will.'],
+  107:['Glencoe is the saddest glen in Scotland. On the thirteenth of February 1692, thirty-eight of the MacDonald clan were killed by their guests.','The soldiers had lived with them for twelve days and been given food and warmth. That is why it is called murder under trust.'],
+  108:['Ben Nevis is the highest mountain in the British Isles, one thousand three hundred and forty-five metres.','On the summit there was a weather observatory from 1883 to 1904. Up there it is foggy almost every day of the year.'],
+  109:['I am from Lewis in the Hebrides. There people weave Harris tweed by hand, in their own homes, from the wool of their sheep.','Out in the sea to the west the islands lie in a row. Gaelic is still the language we speak at home.'],
+  110:['Fingal\'s Cave on the island of Staffa is made of columns of black basalt, six-sided like honeycomb. The sea sings inside the cave.','The composer Mendelssohn was there in 1829 and wrote the Hebrides Overture afterwards. He was seasick, but the music turned out well.'],
+  111:['The Callanish Stones on Lewis were raised about five thousand years ago. That is older than the pyramids of Egypt.','The stones stand in a cross with a ring in the middle. Some say they follow the moon, which skims low over the hills every eighteen years.'],
+  112:['The Caledonian Canal was built by Thomas Telford and opened in 1822. It crosses Scotland from sea to sea.','Here at Fort Augustus there are five locks in a row, like a staircase for boats. I wind the gates open by hand.'],
+  113:['The packhorse bridge at Carrbridge was built in 1717. It is the oldest stone bridge in the Highlands.','People call it the coffin bridge. It was built so coffins could be carried across the river to the churchyard when the river was high.'],
+  114:['We tell of the kelpie to scare the children away from the water. It looks like a beautiful black horse.','Whoever sits on its back cannot get off again. Its hide is sticky as glue, and the horse runs straight into the deep.'],
+  115:['You have found the clues from Edinburgh to Fort Augustus. The last one lies where the loch is deepest.','Row quietly, professor. And don\'t fall in.']},
+ people:[
+  {id:'dunc',name:'Duncan the reporter',call:'Duncan the reporter',col:'#e0e0f0',vox:[1,1.08],x:760,where:'by the camera near the castle',
+   look:'A reporter in a grey suit and hat, with a camera on a tripod aimed at the loch. The papers pay well for a picture of Nessie.',
+   line:'In April the Daily Mail printed a picture of the monster, taken by a surgeon from London. I want a better picture. I am staying here until I get it.',
+   o:{skin:'#ecc8a8',coat:'#6a6a70',leg:'#5a5a60',k:2.35,belt:null,hair:'#5a3a24',shoe:'#2a1a10',hat:br=>{Rr('#3a3a40',-3.6,-25.4+br,7.4,.9);Rr('#3a3a40',-2.4,-27.8+br,5,2.6);Rr('#1a1a1e',-2.4,-25.9+br,5,.6);Rr('#f0f0e0',1.4,-27.4+br,1.4,1)}},
+   pre:(x)=>{X.strokeStyle='#4a3a2a';X.lineWidth=.8;[[-6,0],[0,0],[6,0]].forEach(([dx])=>{X.beginPath();X.moveTo(x-14,214);X.lineTo(x-14+dx,234);X.stroke()});Rr('#1a1a1e',x-20,206,12,8);Rr('#2a2a30',x-24,208,4,4);Pp('#c8d8f0',x-23,209);Rr('#6a5a3a',x-18,204,6,2)}},
+  {id:'ham',name:'Hamish the piper',call:'Hamish the piper',col:'#f0d0a0',vox:[.95,1],x:1010,where:'ved borgen',
+   look:'A piper in a kilt and green jacket plays the bagpipes. Three drones stick up over his shoulder, and the bag is covered in tartan.',
+   line:'The bagpipes are made to be heard over hills and glens. Inside a parlour they are almost too loud!',
+   o:{skin:'#e8c0a0',coat:'#1e3a2a',leg:'#e8e0d0',k:2.4,belt:'#2a1a10',hair:'#8a5a3a',shoe:'#1a1a1a',hat:br=>{nPg('#14142a',[[-2.8,-25.2+br],[2.8,-25.6+br],[2.2,-27.8+br],[-2.4,-27+br]]);Rr('#c02020',-2.8,-25.4+br,5.6,.5);Rr('#e8e8e8',-2.8,-24.9+br,5.6,.3)},
+    ex:(br,s)=>{nPg('#a02828',[[-3.2,-10.6],[3.2,-10.6],[3.8,-5.6],[-3.8,-5.6]]);for(let i=0;i<5;i++)Rr('#1e3a5a',-3.2+i*1.6,-10.6,.5,5);Rr('#1e3a5a',-3.6,-8.6,7.4,.5);Rr('#e8e0d0',-1.2,-10,1.6,2.4);
+     X.strokeStyle='#1a1a1a';X.lineWidth=.55;[[-8.4,-26.4],[-7.4,-29],[-5.6,-29.8]].forEach(([a,b])=>{X.beginPath();X.moveTo(-2.6,-18.6);X.lineTo(a,b);X.stroke();Rr('#e8e0c8',a-.4,b-.6,.9,.8)});X.strokeStyle='#a02828';X.lineWidth=.3;X.beginPath();X.moveTo(-8.4,-26.4);X.quadraticCurveTo(-6.4,-25.6,-5.6,-29.8);X.stroke();nPg('#a02828',[[-3.4,-19.4],[.4,-19],[.8,-15],[-3,-14.6]]);Rr('#1e3a5a',-3.2,-17.4,3.8,.4);X.strokeStyle='#1a1a1a';X.lineWidth=.55;X.beginPath();X.moveTo(.8,-15.4);X.lineTo(2.2,-11);X.stroke()}},
+   post:(x)=>{if(Math.sin(T*2.4)>.2&&!(cur&&cur.who=='ham')){X.globalAlpha=.6;const ty=196-(T%1.2)*14;Rr('#fff8d0',x+8+Math.sin(T*3)*2,ty,1,2.4);Rr('#fff8d0',x+9+Math.sin(T*3)*2,ty,1.6,.6);X.globalAlpha=1}}},
+  {id:'ewan',name:'Ewan the shepherd',call:'Ewan the shepherd',col:'#d0e8b0',vox:[.9,.95],x:1200,walk:[1130,1330],sp:22,where:'with the sheep by the loch',
+   look:'A shepherd in a tweed jacket and flat cap, with a crook and a border collie keeping the sheep together.',
+   line:'Bonnie, my dog, does the work. I just walk behind and talk to the sheep.',
+   o:{skin:'#e4b898',coat:'#7a6040',leg:'#5a4a34',k:2.35,belt:null,hair:'#6a4a2a',shoe:'#2a1a10',hat:br=>{nPg('#6a6a5a',[[-2.6,-25.6+br],[2.8,-25.8+br],[4,-24.6+br],[-2.4,-24.2+br]])},
+    ex:(br,s)=>{X.strokeStyle='#5a3a1a';X.lineWidth=.6;X.beginPath();X.moveTo(1.6+s*2,-12);X.lineTo(2.4+s*2,0);X.moveTo(1.6+s*2,-12);X.lineTo(2.2+s*2,-30);X.stroke();X.beginPath();X.arc(3.2+s*2,-30,1,Math.PI,Math.PI*2.2);X.stroke()}},
+   pre:(x,fd,w)=>{const mv=w&&w.v>4;for(let i=0;i<4;i++){const sx=x-fd*(26+i*16)+(i%2)*4,gr=!mv&&Math.sin(T*.5+i*1.7)>-.2;rfSheep(sx,232+(i%2)*3,fd,w?w.ph*1.3+i:0,mv?1:0,gr)}rfCollie(x+fd*(-12+Math.sin(T*.7)*30)-fd*60,237,fd,w?w.ph*1.6:0,mv?1:0)}},
+  {id:'calum',name:'Old Calum',call:'old Calum',col:'#e8d8c0',vox:[.75,.88],x:1800,where:'ved steinsirkelen',
+   look:'An old man with a white beard and a stick. He is a seanchaidh, a storyteller who knows hundreds of legends by heart.',
+   line:'The legends are older than the castles, and they last longer. The stones know it.',
+   o:{skin:'#e0b898',coat:'#3a3a44',leg:'#3a3a44',robe:1,k:2.25,hair:'#e8e8e8',shoe:'#2a1a10',hat:br=>{nPg('#4a5a3a',[[-2.6,-25.4+br],[2.8,-25.6+br],[3.8,-24.6+br],[-2.4,-24+br]]);nPg('#e8e8e8',[[-.4,-22+br],[2.7,-22.4+br],[2.6,-19.4+br],[1,-18.2+br],[-.5,-20+br]])},
+    ex:()=>{X.strokeStyle='#5a3a1a';X.lineWidth=.6;X.beginPath();X.moveTo(1.8,-12);X.lineTo(3,0);X.stroke()}}},
+  {id:'fiona',name:'Fiona the climber',call:'Fiona the climber',col:'#f0c0d0',vox:[1.2,1.05],x:2170,she:1,where:'ved bekken',
+   look:'A mountaineer in breeches and a tweed jacket, with an ice axe at her belt and a coiled rope over her shoulder. By 1934 many women were already climbing in Scotland.',
+   line:'I am going up Ben Nevis tomorrow, if the fog lifts. It rarely does.',
+   o:{skin:'#f0c8a8',coat:'#8a5a3a',leg:'#5a4a3a',k:2.2,belt:'#3a2a1a',hair:'#a0602a',shoe:'#2a1a10',hat:br=>{fE('#2a5a8a',.2,-25+br,2.5,1.4);Pp('#e8e8e8',.2,-26.6+br)},
+    ex:(br,s)=>{X.strokeStyle='#d8c890';X.lineWidth=.6;X.beginPath();X.moveTo(-2.6,-19.6+br);X.lineTo(2.6,-12.4);X.moveTo(-2.2,-19.8+br);X.lineTo(3,-12.8);X.stroke();X.beginPath();X.ellipse(-3,-11.6,1.4,1.8,0,0,7);X.stroke();Rr('#6a6a70',-3.4,-14,.6,4);Rr('#8a8a90',-4.4,-14.4,2.6,.6)}}},
+  {id:'don',name:'Donald the fisherman',call:'Donald the fisherman',col:'#b0d0f0',vox:[.9,.95],x:2560,where:'ved vannet vest for steinbua',
+   look:'A fisherman in a dark blue knitted gansey and a tweed cap, with a lobster creel at his feet. Each fishing village has its own gansey pattern.',
+   line:'Selkies are seals that can take off their skin and become people. Hide the skin, and the selkie must stay with you. But the sea always calls her back.',
+   o:{skin:'#e0b090',coat:'#1e2a4a',leg:'#2a2a34',k:2.35,belt:null,hair:'#3a2a1a',shoe:'#1a1a1a',hat:br=>{nPg('#6a5a40',[[-2.6,-25.6+br],[2.8,-25.8+br],[4,-24.6+br],[-2.4,-24.2+br]])},ex:br=>{for(let i=0;i<4;i++)Rr('#2a3a5a',-3,-18.4+i*1.6+br,6,.4)}},
+   pre:(x)=>{const cx=x+10;Rr('#5a3a1a',cx,228,10,1);X.strokeStyle='#6a4a2a';X.lineWidth=.7;X.beginPath();X.arc(cx+5,229,5,Math.PI,0);X.stroke();for(let i=1;i<4;i++){X.beginPath();X.moveTo(cx+i*2.5,229);X.lineTo(cx+i*2.5,224.6);X.stroke()}}},
+  {id:'willie',name:'Willie the postman',call:'Willie the postman',col:'#f0b0b0',vox:[1.05,1.1],x:2900,walk:[2880,3380],sp:34,where:'on the road by the bothy',
+   look:'The postman in a dark uniform with red piping and a peaked cap. He walks the whole glen on foot with a leather bag full of letters.',
+   line:'Twenty kilometres a day, in rain and sleet. The letters get through, that is what matters.',
+   o:{skin:'#ecc4a4',coat:'#1e2440',leg:'#1e2440',k:2.3,belt:'#c02020',hair:'#7a5030',shoe:'#1a1a1a',hat:br=>{Rr('#1e2440',-2.4,-27.4+br,5.2,2.2);Rr('#c02020',-2.4,-25.6+br,5.2,.4);Rr('#0a0a10',1.2,-25.3+br,2.6,.5)},
+    ex:(br,s)=>{X.strokeStyle='#6a3a1a';X.lineWidth=.5;X.beginPath();X.moveTo(-2.4,-20+br);X.lineTo(2.6,-12);X.stroke();Rr('#7a4a22',-4,-13.6,3.6,3.2);Rr('#5a3414',-4,-13.6,3.6,.8)}}},
+  {id:'fraser',name:'Reverend Fraser',call:'Reverend Fraser',col:'#e8e8ff',vox:[.85,.92],x:3700,where:'mellom fossen og slusene',
+   look:'A Church of Scotland minister in a black coat with white preaching bands and a black book under his arm.',
+   line:'On Sunday everything is closed here, even the playground. We keep the Sabbath holy in the Highlands.',
+   o:{skin:'#ecc8a8',coat:'#14141a',leg:'#14141a',robe:1,k:2.35,hair:'#9a9a9a',shoe:'#0a0a0a',hat:br=>{Rr('#0a0a10',-3.4,-25.2+br,7,.8);Rr('#0a0a10',-2.2,-27.4+br,4.6,2.4)},ex:br=>{Rr('#f4f4f4',.2,-20.4+br,.8,2.2);Rr('#f4f4f4',1,-20.4+br,.8,2.2);Rr('#2a1a10',1.8,-14,2.2,2.8)}}},
+  {id:'macrae',name:'MacRae the lock keeper',call:'MacRae the lock keeper',col:'#d0d0e8',vox:[.85,.95],x:3925,where:'by the locks at Fort Augustus',
+   look:'The lock keeper in a waistcoat and peaked cap, with a big windlass for opening the locks by hand.',
+   line:'A boat needs more than an hour through all five locks. That gives you time to chat.',
+   o:{skin:'#e4b898',coat:'#2a3a5a',leg:'#3a3a40',k:2.4,belt:null,hair:'#5a4a3a',shoe:'#1a1a1a',hat:br=>{Rr('#1e2a40',-2.4,-27+br,5.2,1.8);Rr('#0a0a10',1.2,-25.3+br,2.6,.5)},ex:br=>{Rr('#e8e0d0',-1,-20+br,2,6);Rr('#2a3a5a',-3,-20+br,2,6);Rr('#2a3a5a',1,-20+br,2,6)}},
+   pre:(x)=>{X.strokeStyle='#3a3a40';X.lineWidth=1.2;X.beginPath();X.moveTo(x+12,234);X.lineTo(x+12,222);X.lineTo(x+18,220);X.stroke();X.fillStyle='#5a5a60';X.beginPath();X.arc(x+12,222,2,0,7);X.fill()}}]});
+rfHook('skott');
 
 const FKP={sahara:[['ifrit',1250,232],['nasnas',1900,236],['ghul',2700,236],['kelessuf',3050,236],['aisha',3260,230]],dubai:[['khattaf',1500,206],['umduwais',2700,236],['salasil',3600,234]],usa:[['stormship',1150,196],['pukwudgie',2200,236],['jersey',2900,214],['wendigo',3500,236],['headless',4000,236]],pol:[['akhlut',2700,232],['nanurluk',3800,236],['mahaha',4300,236]],
  skott:[['selkie',2700,232],['brownie',3300,236],['cusith',4000,236]],japan:[['tanuki',2700,236],['tengu',3350,232],['yukionna',4100,232]],kina:[['huli',780,236],['pixiu',1180,236],['bixi',1960,236],['xiezhi',2380,236],['fenghuang',2750,200],['shishi',3350,236],['nian',4100,234]],
