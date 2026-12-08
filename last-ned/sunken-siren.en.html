@@ -30,7 +30,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.19 beta · 7 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.21 beta · 8 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -1151,9 +1151,9 @@ R.sahara={ww:SAHW*2,region:1,prof:1,walk:[[[30,440],[SAHW*2-30,440],[SAHW*2-30,5
   rridge(196,9,.009,1.7,'#e2ae6c','#f0c486',1);rridge(222,6,.013,3,'#d49a58','#e4ae6a',1);
   footprints();rrock(30,240,22,14);rrock(54,242,12,8);rtent(110,226);if(vis(430,30))rwell(430,228);rbones(300,246);rpot(360,236);rpot(370,238);rrock(640,244,18,10);if(vis(780,40))rstairs(780,240);
   if(vis(1300,120)){rstall(1300,232,'#c03030');rstall(1350,234,'#3060c0')}dCamel(250,238,1,0,0);camelWander();[60,250,420,610,900,1240,1500].forEach(x=>rgrass(x,236+(x%3)));rdevil(700);
-  if(vis(540,40))rtuareg(560,226,cur&&cur.who=='tua');
+  if(vis(540,40))rtuareg(560,226,cur&&cur.who=='tua');sxFolk();
   // markør over stedet der neste gåte venter
-  const st=SAH_SITES[sahSite()];if(st&&vis(st.x-20,40))gMark(st.x)
+  const st=SAH_SITES[sahSite()],sxm=sxMarkX();if(sxm!=null){if(vis(sxm-20,40))gMark(sxm)}else if(st&&vis(st.x-20,40))gMark(st.x)
   rsand();X.restore()},
  front(){weatherTick(Math.min(.1,T-(WX.lt||T)));WX.lt=T;X.save();X.scale(2,2);rlip();stormFx();const s=skyNow();if(s.night>0){X.fillStyle=`rgba(10,18,52,${.42*s.night})`;X.fillRect(RV[0]-2,0,RV[1]-RV[0]+4,270)}{const h=s.h,w=h>=5&&h<8?1-Math.abs(h-6.5)/1.5:h>=18&&h<21?1-Math.abs(h-19.5)/1.5:0;if(w>0){X.fillStyle=`rgba(255,90,40,${.22*w})`;X.fillRect(RV[0]-2,140,RV[1]-RV[0]+4,130)}}X.restore()},
  hs(){const n=S.ch,si=sahSite(),f=S.f;const H=[];
@@ -1163,6 +1163,127 @@ R.sahara={ww:SAHW*2,region:1,prof:1,walk:[[[30,440],[SAHW*2-30,440],[SAHW*2-30,5
   H.push({id:'djinn',name:'Dust devil',r:[devX()*2-60,300,120,200],at:[Math.max(60,devX()*2-150),482],look:()=>say('P','A dust devil. It spins against the wind. It should not be able to do that.'),talk:async()=>{DJ.show=9;await say('djinn','You can see me, little professor? Few can.');await say('djinn','I\'m a djinn, I am. They say we\'re made o\' smokeless fire. I\'ve watched the caravans come an\' go for a thousand years.');await say('djinn','Some advice, free of charge: ');await say('P',hint2())},go:async()=>{DJ.show=4;await say('P','It was as if the whirlwind looked at me. Two yellow eyes.')},take:()=>say('P','You do not take a djinn. A djinn takes you.')});
   H.push({id:'kamel',name:'Camel',r:[480,420,80,60],at:[540,482],look:()=>say('P','A dromedary. One hump. It stores fat, not water, in the hump.'),go:async()=>{await say('P','Up on the camel! It is faster.');P.x=Math.min(SAHW*2-60,SAH_SITES[si].x*2-40)}});
   return H}};
+// ---------- Folk i Sahara (v0.18.21): ni nye mennesker, Norge-standard (Jørund 2026-12-08 «Fiks mennesker også i andre land») ----------
+// Hver figur er kjentmann for ett eller flere av de 15 Sahara-kapitlene (SX). Før gåterommet åpner, snakker professoren med kjentmannen
+// (gult merke og hint viser hvem). Fakta kontrollert: imzad spilles av kvinner og menn bærer tagelmust (Wikipedia «Imzad», «Tuareg people»),
+// vannmålerne i foggara-oasene (UNESCO 2018 «water measurers of the foggaras»), saltkaravanen azalai fra Taoudenni til Timbuktu (Wikipedia «Azalai»),
+// vannselgeren guerrab med geiteskinnsekk og vid frynsehatt (Wikipedia «Tagarrabt»), løytnant Brenans og ristningene i Tassili/Oued Djerat (Wikipedia),
+// Aleksander hos Amon-oraklet i Siwa 331 f.Kr., pyramidene i Meroë, syngende dyner. Høyder: menn ca. 1,70 m (k 2.3–2.4), kvinner ca. 1,60 m, gutt ca. 1,25 m.
+Object.assign(NPC,{tam:{name:'Tamaït',col:'#c8b8ff'},mous:{name:'Hadj Moussa',col:'#e8f0ff'},brah:{name:'Brahim the water seller',col:'#ffb0a0'},mokh:{name:'Mokhtar',col:'#f0e0b0'},
+ akh:{name:'Akhmed the smith',col:'#b0c0e0'},sidi:{name:'Sidi Lamine',col:'#f8f0d8'},fadm:{name:'Fadma',col:'#ffc8a0'},ayy:{name:'Ayyur',col:'#d8f0a0'},marc:{name:'Lieutenant Marchand',col:'#e0d8b0'}});
+Object.assign(VOX,{tam:[1.25,1],mous:[.75,.9],brah:[1,1.1],mokh:[.85,.95],akh:[.9,1],sidi:[.8,.88],fadm:[1.2,1.05],ayy:[1.6,1.15],marc:[1,1.05]});
+const SX={41:'tua',42:'ayy',43:'tam',44:'fadm',45:'brah',46:'mokh',47:'marc',48:'tua',49:'mous',50:'tam',51:'akh',52:'sidi',53:'ayy',54:'sidi',55:'tua'};
+const SXW={tua:'between the well and the stairs in the sand',ayy:'with the goats in the dunes east of the salt caravan',tam:'foran nomadeteltet',fadm:'i oasen',brah:'on the road between the well and the oasis',mokh:'ved saltkaravanen',marc:'ved klippemaleriene',mous:'at the old well',akh:'ved markedsbodene',sidi:'at the kasbah gate'};
+const SXT={41:'the desert gate',42:'the dunes of Erg Chebbi',43:'tuaregenes leir',44:'the oasis of Siwa',45:'den begravde karavanen',46:'the salt mines of Taoudenni',47:'the rock paintings of the Tassili',48:'sandstormen',49:'the lost well',50:'nomadenes stjernekart',51:'kamelmarkedet',52:'the manuscripts of Timbuktu',53:'den syngende dynen',54:'the desert pyramid',55:'the Sahara fragment'};
+const sxOn=()=>S.room=='sahara'&&regOf(S.ch)=='sahara',sxDone=()=>!!S.f['sx'+S.ch];
+// Kjentmennenes replikker per kapittel (to replikker hver)
+const SXL={41:['The desert gate is not a door, professor. It is where the last well lies before the sand takes over.','We have set out from here with our caravans for a thousand years. Your trail begins at the nomad tent.'],
+ 42:['Erg Chebbi is a sea of sand in Morocco. The dunes there are up to a hundred and fifty metres high!','Grandfather says the dunes wander a little every year, when the wind pushes sand over the top. So no map stays right for long.'],
+ 43:['Among us it is the men who wear the veil, the tagelmust, and the women who show their faces. Many think it is the other way round.','And it is the women who play the imzad, the one-string fiddle. The songs remember where the camp has been.'],
+ 44:['Siwa lies far to the east, in Egypt. There are springs, dates and olives there in the middle of the desert.','In ancient times Alexander the Great travelled there to ask the oracle of Amun. That was in the year 331 BC.'],
+ 45:['The last caravan that came by would not buy water from me. They thought they had enough.','The sand can bury a whole caravan in one stormy night. Look for saddles and jars sticking up out of the sand.'],
+ 46:['My salt comes from Taoudenni, far south in the desert. There they cut salt out of an old seabed, in big slabs.','Each camel carries four slabs, and the caravan, the azalai, goes all the way to Timbuktu. People used to say salt was worth as much as gold.'],
+ 47:['A couple of years ago Lieutenant Brenans found thousands of pictures carved into the rock in the Tassili. I have seen them myself.','Giraffes, elephants and cattle, in the middle of the desert! The Sahara was green once, many thousands of years ago.'],
+ 48:['When the sky turns brown in the south, the sandstorm is coming. The hot wind that blows north, people call the sirocco.','That is why we wear the tagelmust. The veil keeps sand out of mouth and nose. Lie down in the lee of your camel, and wait.'],
+ 49:['I am the water measurer here. The water comes through the foggara, tunnels under the sand that bring water from the mountains.','With my copper plate I measure how much each garden gets. If you are looking for a lost well, follow the row of well shafts. They show where the tunnel runs.'],
+ 50:['When we travel at night, we steer by the stars. The North Star stands still, and everything else turns around it.','Orion we call Amanar, the guide. When he rises in the east, we know where to go.'],
+ 51:['I am a smith. I make silver crosses, and every town in the desert has its own pattern. The Agadez cross is the best known.','At the camel market people trade camels, salt and silver. A good riding camel costs more than everything I own.'],
+ 52:['I copy old books, the way they do in Timbuktu. There are tens of thousands of manuscripts there about stars, medicine and law.','Some are many hundreds of years old. Families hide them in leather chests and pass them on from father to son.'],
+ 53:['Have you heard the dune sing? When sand slides down from the top, the whole dune hums like an organ!','Grandfather says it is no spirit. It is millions of sand grains rubbing against each other. But it sounds like magic all the same.'],
+ 54:['People think of Egypt, but at Meroë in Sudan there are more than two hundred small, steep pyramids.','They were built by the kings of Kush. Whoever reads the old writings will find the way there.'],
+ 55:['You have walked the whole way, from the gate to the pyramid. The desert has given you its signs.','The fragment lies where the sand meets the stone. Go in peace, and share your water with the next one who comes.']};
+// Det professoren ser, og det figurene sier når de ikke er kjentmann for kapittelet
+const SXI={tam:['A Tuareg woman plays an imzad, a one-string fiddle with a gourd for a body. Her face is uncovered. Among the Tuareg it is the men who wear the veil.','Sit down, professor. My songs are older than any map.'],
+ mous:['An old man in a white gandoura with a shiny copper plate. He looks at the water as if it were gold.','Water is life. Every drop has an owner here, and I know who.'],
+ brah:['A water seller in red with a wide fringed hat, a goatskin bag and shiny brass cups. He rings a bell as he walks.','Water! Cold water from the well! A sip for a small coin, professor.'],
+ mokh:['A merchant in an indigo turban. The camels in his caravan carry big grey slabs of salt.','Salt from Taoudenni! Without salt neither people nor animals survive the heat.'],
+ akh:['A smith with a black veil hammers on a small anvil. Sparks bounce on the sand.','Silver goes soft when it is warm. So do people, I say.'],
+ sidi:['A scholar in white with an open handwritten book. The script is Arabic, in black and red ink.','A book is a garden you can carry in your pocket, we say.'],
+ fadm:['A woman carries a basket of dates on her head. The date palms in the oasis give food all year.','Taste a date, professor. You will not find anything sweeter on this side of the sea.'],
+ ayy:['A shepherd boy with a stick and three goats. The goats chew on everything, even things that are not food.','My goats find green where nobody else finds anything. They are smarter than the camels!'],
+ marc:['A French officer in khaki uniform and a white kepi. He is copying the rock carvings into a sketchbook.','Bonjour, professeur! I am mapping the Sahara for the French Méharistes, the camel riders.']};
+const SXN={tua:'Amastan',tam:'Tamaït',mous:'Hadj Moussa',brah:'Brahim',mokh:'Mokhtar',akh:'Akhmed',sidi:'Sidi Lamine',fadm:'Fadma',ayy:'Ayyur',marc:'Lieutenant Marchand'};
+function sxHint(){const w=SX[S.ch];return'Talk to '+SXN[w]+' '+SXW[w]+'. He knows something about '+SXT[S.ch]+'.'}
+const sxHintF=()=>{const w=SX[S.ch];return/^(tam|fadm)$/.test(w)?sxHint().replace('. He knows','. She knows'):sxHint()};
+{const _h=hint2;hint2=function(){if(sxOn()&&!sxDone()&&SX[S.ch])return sxHintF();return _h()}}
+async function sxTalk(w){const n=S.ch;if(sxOn()&&SX[n]==w&&SXL[n]){if(sxDone()){await say(w,SXL[n][1]);return say('P',hint2())}for(const t of SXL[n])await say(w,t);S.f['sx'+n]=1;save();sfx('ok');await say('P','Thank you. I will write that in my field journal.');return say('P',hint2())}
+ await say(w,SXI[w][1]);if(sxOn()&&!sxDone())await say('P',sxHintF())}
+// ----- figurene -----
+const SXB={x:330,px:null,d:1,ph:0,v:0,lt:0,wait:0},SXG={x:2040,tx:2040,px:null,d:1,ph:0,v:0,lt:0,wait:3,g:[0,0,0].map((_,i)=>({x:2020-i*16,ph:i,v:0,px:null,d:1,gr:0}))};
+function sxStep(o,tg,sp,dt){const d=tg-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),sp*dt);const vx=dt>0&&o.px!=null?(o.x-o.px)/dt:0;o.px=o.x;o.v+=(Math.abs(vx)-o.v)*Math.min(1,dt*8);if(vx>2)o.d=1;else if(vx<-2)o.d=-1;o.ph+=Math.abs(vx)*dt*.42;return Math.abs(d)<1}
+// står stille og ser på professoren når han snakker med dem eller står like ved (ingen jakt på figurer som går)
+const sxTk=(w)=>(cur&&cur.who==w)||(w=='brah'&&Math.abs(P.x/2-SXB.x)<60)||(w=='ayy'&&Math.abs(P.x/2-SXG.x)<60);
+// tuaregkvinne som sitter med imzad: kroppen tegnes senket og klippet ved bakken, kjortelen legges som en haug over beina
+const SXO={tam:{skin:'#9a6a48',coat:'#22306a',leg:'#22306a',robe:1,k:2.2,eye:'#2a1a10',hair:'#1a1210',
+  hat:br=>{nPg('#1a2250',[[-2.8,-24.6+br],[2.6,-26.2+br],[3,-24.4+br],[-1.6,-23.4+br],[-2.9,-19.8+br],[-3.4,-22.4+br]]);Pp('#d8d8e0',1.8,-21.2+br);Pp('#d8d8e0',-1.2,-20.4+br)},
+  ex:br=>{Rr('#d8d8e0',-1.4,-19.6+br,3.4,.5);Pp('#e8e8f0',.4,-19+br)}},
+ mous:{skin:'#a8724a',coat:'#ece8dc',leg:'#ece8dc',robe:1,k:2.3,hair:'#bdbdbd',
+  hat:br=>{fE('#f4f2ea',.1,-25+br,2.9,1.6);fE('#e2ded2',.4,-24.2+br,2.7,1);Rr('#d8d4c8',-2.6,-24.3+br,5.4,.5);nPg('#c8c8c8',[[-.4,-21.9+br],[2.7,-22.3+br],[2.5,-20+br],[.9,-18.9+br],[-.5,-20.4+br]])},
+  ex:(br,s)=>{X.fillStyle='#c87a3a';X.beginPath();X.ellipse(2.4,-12.6,1.7,.6,0,0,7);X.fill();Rr('#f0b070',1.6,-12.9,1.4,.3)}},
+ brah:{skin:'#b07a50',coat:'#b8282a',leg:'#7a1a1c',k:2.3,belt:'#e8c040',hair:'#1a1410',shoe:'#c8a060',
+  hat:br=>{const w=Math.sin(T*2)*.2;X.fillStyle='#d8b060';X.beginPath();X.ellipse(.2,-25.4+br,5.2,1.1,0,0,7);X.fill();nPg('#c89a40',[[-2,-25.4+br],[2.4,-25.4+br],[1.6,-29.4+br],[-1.2,-29.4+br]]);
+   ['#e03030','#30a040','#f0d040','#3060d0','#e070c0','#30a040','#e03030','#f0d040'].forEach((c,i)=>{const x=-4.8+i*1.4;Rr(c,x,-25+br,.5,1.6+((i+1)%3)*.3+w)});Rr('#e03030',-1.6,-28.6+br,3.6,.6)},
+  ex:(br,s)=>{X.fillStyle='#6a4a2a';X.beginPath();X.ellipse(-2.8,-12.2,2.4,3.2,.25,0,7);X.fill();Rr('#4a3018',-4,-15.6,.6,2);Rr('#e8c040',-1.6,-19.4+br,.6,8);[[-.6,-16.6],[.8,-15.8],[2,-16.6]].forEach(([x,y])=>{Rr('#f0c848',x,y+br,1,1.1);Pp('#fff0b0',x,y+br)});Pp('#f0d040',1.4+s,-13.2+(Math.sin(T*9)>0?.3:0))}},
+ mokh:{skin:'#8a5a38',coat:'#cbb68c',leg:'#cbb68c',robe:1,k:2.35,shoe:'#5a3a20',
+  hat:br=>{fE('#1e2a6a',-.1,-25.6+br,2.7,1.7);Rr('#2a3a80',-2.6,-25.2+br,5.2,.7);nPg('#1e2a6a',[[-2.3,-22.4+br],[1.4,-22.2+br],[2.6,-21.6+br],[2.2,-20.4+br],[-2.3,-20.6+br]]);nPg('#1e2a6a',[[-2.6,-25+br],[-1.6,-25+br],[-1.6,-21+br],[-2.6,-21+br]])},
+  ex:()=>{X.strokeStyle='#6a4a2a';X.lineWidth=.6;X.beginPath();X.moveTo(1.8,-14);X.lineTo(2.6,0);X.stroke()}},
+ akh:{skin:'#7a4e30',coat:'#33333f',leg:'#2a2a34',robe:1,k:2.35,shoe:'#6a4a2a',
+  hat:br=>{fE('#16161e',.1,-23.6+br,2.5,2.9);nPg('#16161e',[[-2.3,-22+br],[2.5,-22.4+br],[2.3,-20.2+br],[-2.3,-20.4+br]]);Rr('#7a4e30',.2,-24.3+br,2.3,.9);Rr('#c0c0c8',-2.4,-25.4+br,4.8,.3)},
+  ex:(br,s)=>{const a=-1.1+Math.max(0,Math.sin(T*5.5))*1.5,hx=1.6,hy=-12;X.strokeStyle='#5a3a20';X.lineWidth=.55;X.beginPath();X.moveTo(hx,hy);X.lineTo(hx+Math.cos(a)*3.4,hy+Math.sin(a)*3.4);X.stroke();X.save();X.translate(hx+Math.cos(a)*3.4,hy+Math.sin(a)*3.4);X.rotate(a);Rr('#7a7a84',-.4,-1,1,2);X.restore()}},
+ sidi:{skin:'#9a6640',coat:'#f2eee2',leg:'#f2eee2',robe:1,k:2.3,hair:'#2a2420',shoe:'#e8d8a0',
+  hat:br=>{fE('#ffffff',.1,-25.2+br,2.8,1.9);fE('#ececec',.5,-24.4+br,2.6,1.1);Rr('#e0e0e0',-2.4,-26.6+br,4.6,.4);nPg('#2a2420',[[-.3,-21.8+br],[2.6,-22.2+br],[2.2,-20.4+br],[.8,-19.8+br],[-.4,-20.6+br]])},
+  ex:(br,s)=>{X.save();X.translate(2.6,-13.6);X.rotate(-.35);Rr('#6a3a1a',-1.9,-.2,3.8,1.6);Rr('#f4ead0',-1.7,-.6,1.6,1.6);Rr('#f4ead0',.1,-.6,1.6,1.6);Rr('#1a1a1a',-1.4,-.1,1,.2);Rr('#b02020',.4,.3,1,.2);X.restore()}},
+ fadm:{skin:'#a06a44',coat:'#c0442a',leg:'#c0442a',robe:1,k:2.15,belt:'#2a6a5a',hair:'#1a1210',eye:'#2a1a10',
+  hat:br=>{nPg('#e8a030',[[-2.8,-24.4+br],[2.6,-26+br],[3,-24.2+br],[-1.6,-23.2+br],[-2.9,-19.8+br],[-3.4,-22.2+br]]);Pp('#2a6a5a',-1.8,-23+br);Pp('#2a6a5a',.6,-25+br);
+   X.fillStyle='#b88a48';X.beginPath();X.ellipse(.2,-27.8+br,3.6,1.3,0,0,7);X.fill();Rr('#8a6430',-3.4,-27.8+br,7.2,.4);for(let i=0;i<8;i++)Pp(i%2?'#5a2a12':'#7a3a18',-2.6+i*.75,-28.9+br+(i%3)*.2)},
+  ex:(br,s)=>{Rr('#e0c060',-1.6,-19.8+br,3.2,.4)}},
+ ayy:{skin:'#a8744a',coat:'#d8ccb0',leg:'#b8a888',robe:1,k:1.62,hair:'#1a1410',shoe:'#7a5a3a',
+  ex:(br,s)=>{X.strokeStyle='#7a5a3a';X.lineWidth=.55;X.beginPath();X.moveTo(1.6+s*2,-15);X.lineTo(2.2+s*2,0);X.stroke()}},
+ marc:{skin:'#e8c4a4',coat:'#a89a68',leg:'#8a7c52',k:2.4,belt:'#5a3a20',hair:'#5a3a24',shoe:'#3a2414',
+  hat:br=>{Rr('#f4f2ec',-2.3,-28+br,4.8,3);Rr('#e0ded6',-2.3,-25.4+br,4.8,.5);Rr('#1a1a1a',1.2,-25.2+br,2.4,.5);Rr('#5a3a24',.6,-21.9+br,2.2,.4)},
+  ex:(br,s)=>{X.save();X.translate(2.4,-13.4);X.rotate(-.5);Rr('#3a4a2a',-1.6,-1,3.2,2.2);Rr('#f4f0e0',-1.4,-.8,2.8,1.8);X.restore()}}};
+// geit: ca. 65 cm til skulder, mørk med lyse flekker, horn bakover, skjegg, halen opp (Sahel-/saharageiter er små og slanke)
+function sxGoat(x,y,dir,ph,walk,gr,c){if(!vis(x-20,40))return;X.save();X.translate(Math.round(x),Math.round(y));X.scale(dir,1);const D=mixC(c,'#000000',.3);
+ Rr('rgba(0,0,0,.2)',-11,0,22,1.2);qLeg(-7,-13,13,ph,Math.PI,walk,D,1.6,0,'#1a1410');qLeg(7,-13,13,ph,0,walk,D,1.6,1,'#1a1410');
+ X.fillStyle=c;X.beginPath();X.ellipse(0,-15,10,4.6,0,0,7);X.fill();Rr('#e8dccc',-3,-17,4,3);Rr(D,-10,-18.6,2,1.2);
+ qLeg(-6,-13,13,ph,0,walk,c,1.7,0,'#1a1410');qLeg(8,-13,13,ph,Math.PI,walk,c,1.7,1,'#1a1410');
+ const hy=gr?-6:-22,hx=gr?13:12.5;X.strokeStyle=c;X.lineWidth=3;X.beginPath();X.moveTo(8,-16);X.lineTo(hx,hy+2);X.stroke();
+ X.fillStyle=c;X.beginPath();X.ellipse(hx+1.6,hy+.6,3,1.8,gr?.9:.35,0,7);X.fill();Rr(D,hx-1,hy-1.2,1.4,3.2);
+ X.strokeStyle='#4a4038';X.lineWidth=.9;X.beginPath();X.moveTo(hx,hy-1.4);X.quadraticCurveTo(hx-2,hy-5,hx-4.4,hy-4);X.stroke();Pp('#100808',hx+1.4,hy-.4);Rr(D,hx+2.8,hy+1.6,.9,2.2);X.restore()}
+function sxFolk(){const dt=Math.max(0,Math.min(.1,T-(SXB.lt||T)));SXB.lt=T;
+ // Tamaït sitter foran teltet og spiller
+ {const x=165,y=233,k=2.2,o=SXO.tam;X.save();X.beginPath();X.rect(x-40,y-90,80,90);X.clip();dPer(x,y+10.6*k,1,o);X.restore();
+  X.fillStyle='#1e2a5e';X.beginPath();X.ellipse(x+1,y-2.6,7.4,3.2,0,Math.PI,0);X.fill();Rr('#151e48',x-6,y-1.4,13,1.4);Rr('rgba(0,0,0,.22)',x-9,y,19,1.2);
+  X.fillStyle='#8a5a2a';X.beginPath();X.ellipse(x+5.4,y-5.6,3.2,2.4,0,0,7);X.fill();X.fillStyle='#e8d6a8';X.beginPath();X.ellipse(x+5.4,y-6.2,2.6,1.7,0,0,7);X.fill();Rr('#6a4020',x+7.6,y-13.4,.7,8);
+  const bw=sxTk('tam')?0:Math.sin(T*3.4)*2.6;X.strokeStyle='#3a2a1a';X.lineWidth=.6;X.beginPath();X.moveTo(x+2.6+bw,y-8.6);X.quadraticCurveTo(x+5.4+bw,y-10.6,x+9.4+bw,y-8.4);X.stroke();
+  if(!sxTk('tam')&&(T%2.2)<1.1){X.globalAlpha=.6;Rr('#fff8d0',x+12,y-22-(T%1.1)*8,1,2);Rr('#fff8d0',x+13,y-22-(T%1.1)*8,1.6,.6);X.globalAlpha=1}}
+ // Hadj Moussa ved brønnen med kobberplata
+ dPer(500,231,-1,SXO.mous);
+ // Mokhtar ved saltkaravanen sin
+ dPer(1650,235,1,SXO.mokh);
+ // løytnant Marchand tegner av helleristningene i Tassili
+ dPer(2235,233,1,SXO.marc);
+ // Fadma i oasen med dadelkurven
+ dPer(1085,232,1,SXO.fadm);
+ // Akhmed smed ved ambolten med gnister
+ {const x=1160;Rr('#3a3a42',x+6,226,5,3);Rr('#55555e',x+5,224,7,2);Rr('#2a1a10',x+7,229,3,5);if(Math.sin(T*5.5)>.92&&!sxTk('akh'))for(let i=0;i<5;i++)Pp(i%2?'#ffd060':'#ff8030',x+8+((i*7+T*40)%9)-4,221-((i*5+T*30)%6));dPer(x,234,1,SXO.akh)}
+ // Sidi Lamine ved kasbah-porten
+ dPer(1452,231,-1,SXO.sidi);
+ // Brahim går mellom brønnen og oasen, stopper og roper ved hver ende
+ {const o=SXB;if(sxTk('brah'))o.v=0,o.px=o.x;else if(o.wait>0){o.wait-=dt;o.v*=.8;o.px=o.x}else{const tg=o.d>0?1080:340;if(sxStep(o,tg,30,dt)){o.wait=7;o.d*=-1}}const fd=sxTk('brah')?(P.x/2>o.x?1:-1):o.d;dPer(o.x,235,fd,SXO.brah,o.ph,o.v>4?1:0)}
+ // Ayyur og geitene i dynene øst for kasbahen
+ {const o=SXG;if(sxTk('ayy')){o.v=0;o.px=o.x}else if(o.wait>0){o.wait-=dt;o.v*=.8;o.px=o.x}else if(sxStep(o,o.tx,26,dt)){o.wait=5+Math.random()*6;o.tx=1975+Math.random()*150}
+  const C=['#3a2a22','#5a4030','#2a2420'];o.g.forEach((g,i)=>{const tg=o.x+(o.d>0?-1:1)*(18+i*15)+(i==1?6:0);const moving=Math.abs(tg-g.x)>6;if(moving)sxStep(g,tg,34,dt);else{g.v*=.8;g.px=g.x}g.gr=!moving&&Math.sin(T*.5+i*2)>-.2;sxGoat(g.x,236+i%2*2,g.d,g.ph,g.v>3?1:0,g.gr,C[i])});
+  const fd=sxTk('ayy')?(P.x/2>o.x?1:-1):o.d;dPer(o.x,235,fd,SXO.ayy,o.ph,o.v>4?1:0)}}
+// Gult merke: til kjentmannen hvis professoren ikke har snakket med ham i dette kapittelet
+const SXX={tua:560,tam:165,mous:500,mokh:1650,marc:2235,fadm:1085,akh:1160,sidi:1452};
+function sxMarkX(){if(!sxOn()||sxDone()||!SX[S.ch])return null;const w=SX[S.ch];return w=='brah'?SXB.x:w=='ayy'?SXG.x:SXX[w]}
+{const _n=R.sahara.npcs;R.sahara.npcs=function(){const o=_n.call(this);const Y=a=>2*a-40;Object.assign(o,{tam:[330,Y(222)],mous:[1000,Y(228)],mokh:[3300,Y(228)],marc:[4470,Y(226)],fadm:[2170,Y(226)],akh:[2320,Y(228)],sidi:[2904,Y(226)],brah:[SXB.x*2,Y(228)],ayy:[SXG.x*2,Y(236)]});return o}}
+{const _hs=R.sahara.hs;R.sahara.hs=function(){const H=_hs.call(this),si=sahSite();const st=H.find(h=>h.id=='site'+si);if(st){const g=st.go;st.go=()=>sxOn()&&!sxDone()&&SX[S.ch]?run(async()=>{await say('P','Not yet. Someone here knows something about this place. The yellow marker shows who.');await say('P',sxHintF())}):g()}
+ const tu=H.find(h=>h.id=='tua');if(tu){const t0=tu.talk;tu.talk=()=>sxOn()&&SX[S.ch]=='tua'?sxTalk('tua'):t0()}
+ const F=(id,x,y,h=128)=>{const w=SXN[id][0].toUpperCase()+SXN[id].slice(1);H.push({id,name:NPC[id].name,r:[x*2-34,y*2-h,68,h+4],at:[Math.max(60,x*2+(P.x>x*2?60:-60)),482],look:()=>say('P',SXI[id][0]),talk:()=>sxTalk(id),go:()=>say('P',w+' ser opp og nikker til meg.'),take:()=>say('P','You do not take people along as luggage. I can talk to '+(id=='tam'||id=='fadm'?'henne':'ham')+'.')})};
+ F('tam',165,233,70);F('mous',500,231);F('mokh',1650,235);F('marc',2235,233);F('fadm',1085,232,140);F('akh',1160,234);F('sidi',1452,231);F('brah',SXB.x,235,136);F('ayy',SXG.x,235,94);return H}}
+
 // Regionene (landskap man går gjennom). Ny region: legg den til her med kapittelområde og gåtesteder.
 const REGS={norge:{a:26,b:40,S:()=>NOR_SITES},sahara:{a:41,b:55,S:()=>SAH_SITES},dubai:{a:56,b:70,S:()=>DXB_SITES},usa:{a:71,b:85,S:()=>NYC_SITES},pol:{a:86,b:100,S:()=>POL_SITES}};
 const regOf=n=>{for(const k in REGS)if(n>=REGS[k].a&&n<=REGS[k].b)return k;return''},RSITES=()=>(REGS[regOf(S.ch)]||REGS.sahara).S(),sahSite=()=>{const r=REGS[regOf(S.ch)];return r?(S.ch-r.a)%r.S().length:0};
@@ -3859,25 +3980,30 @@ function havRad(o,k){const N=o.N,d=(k+1)/N,H=o.y1-o.y0,R=hsh(k*3.7+.5),st=(o.st|
   L=Math.max(10*px,H*(o.lk||1)*(.22+.9*d)*(1+1.5*st)*(.8+.45*R)),w=6.2832/L,p=1.15+.4*wd+.7*st,lean=.25*wd+.85*st;
  const Tp=havTp(o),om=6.2832/Tp,sc=Math.max(.03,(yb-o.y0)/H),ppm=(o.ppm||9/px)*sc,z=(o.z0||18)/sc,sd=o.seed||0,lf=o.lk||1;
  // bølgekomponentene i denne rekka: [bølgetall langs x (per enhet), fase fra avstanden, vinkelfrekvens, amplitude]
- const K=[],nc=d<.3?6:9,inn=!!o.shore;let an=0;
+ const K=[],KZ=[],nc=d<.3?6:9,inn=!!o.shore;let an=0;
  for(let i=0;i<nc;i++){const c=HAVJ[i*9/nc|0],h1=hsh(i*7.13+sd),h2=hsh(i*3.71+sd*1.3+.2),fr=c[0]*(.94+.12*h1),omi=om*fr,kk=omi*omi/9.81,
    // inn = havet sett fra land (brenninger): bølgene ruller inn mot oss rekke for rekke. Ellers (skip, båtreise, innsjøer) ser vi bølgene fra siden og de går bortover.
    // retning: bølgene kommer inn mot land (fase fra avstanden z), og langs rekka får de et bølgetall som følger rekkas synlige bølgelengde L
    // (kortere bølger ∝ fr², fordi k ∝ ω²). Noen komponenter går mot vinden, så sjøen krysser seg og blir urolig, aldri et jevnt mønster.
    sn=inn?(.35+.8*h2):Math.cos((h2-.5)*(.4+.8*Math.min(1,(fr-.8)/1.4))),kx=w*fr*fr*sn*(o.xl||1)*(inn?.3+.25*st:1),kz=kk*Math.cos(.22*(wd-.3)+(h2-.5)*(.5+.9*Math.min(1,(fr-.8)/1.4)));
-   const am=c[1]*(inn?1:Math.pow(c[0],-1.6));K.push(kx,(inn?kz*z:R*40+k*1.7)+h1*31.4+i*2.1,omi,am);an+=am*am/2}
+   const am=c[1]*(inn?1:Math.pow(c[0],-1.6));K.push(kx,(inn?0:R*40+k*1.7)+h1*31.4+i*2.1,omi,am);KZ.push(kz*z);an+=am*am/2}
  // amplitudene skaleres så summen har samme spredning uansett hvor mange bølger rekka har (fjerne rekker har færre)
  an=1/(1.5*Math.sqrt(an));for(let i=3;i<K.length;i+=4)K[i]*=an;
+ // v0.18.20 (Jørund: «havet beveger seg veldig fort til høyre og venstre, til tider superfort»): sett fra land skal bølgene rulle INN mot oss, ikke gli sidelengs.
+ // Før måtte hver kam gli langs rekka for å komme fram (opp mot 45 enheter/s, i begge retninger). Nå står kammene nesten på samme sted langs rekka og stiger og synker
+ // med fasen fra avstanden (kz·z), så toppene vandrer rekke for rekke inn mot fjæra. Igjen er bare en langsom drift langs land (15 %, samme vei for alle).
+ if(inn)for(let i=0,j=0;i<K.length;i+=4,j++){K[i+3]*=Math.cos(K[i+2]*o.t+KZ[j]);K[i+1]+=.15*K[i+2]*o.t;K[i+2]=0}
  // krapp sjø (vindbølger på 1–3 m) som river opp flatene, med fart fra spredningsrelasjonen
- const Lc=Math.max(5*px,L*(.3+.1*R)),kc=6.2832/Lc,cc=Math.sqrt(9.81*(Lc/ppm)/6.2832)*ppm*.6,amc=(.12+.16*wd+.05*st);
+ const Lc=Math.max(5*px,L*(.3+.1*R)),kc=6.2832/Lc,cc=Math.sqrt(9.81*(Lc/ppm)/6.2832)*ppm*(inn?.2:.6),amc=(.12+.16*wd+.05*st);
  // Bølgeformen (v0.18.14): ekte havbølger er ikke spisse trekanter. Etter Gerstner (1802) og Stokes (1847) beveger vannet seg i sirkler, så toppene blir
  // smale og avrundede og dalene brede og flate (trochoide). Vi flytter hvert punkt sidelengs med summen av sirkelbevegelsene (Gerstner), holder
  // brattheten under knekkpunktet (k·a < 0,8, ellers blir toppen en spiss), og i vind lener toppen seg framover så fronten blir bratt og baksiden slak,
  // slik bølger ser ut rett før de brekker. Til slutt måles høyden på nytt i jevne punkter langs rekka.
  let GB=0;for(let i=0;i<K.length;i+=4)GB+=Math.abs(K[i])*A*.525*K[i+3];
- const GQ=Math.min(1,.8/Math.max(1e-6,GB))*(.6+.25*st+.15*wd),GL=lean*A*(inn?.12:.3),
+ // sett fra land går vannets sirkelbevegelse inn mot oss, ikke sidelengs: Gerstner-forskyvningen langs rekka er nesten borte i inn-modus (ellers skvalper hele flaten fram og tilbake)
+ const GQ=Math.min(1,.8/Math.max(1e-6,GB))*(.6+.25*st+.15*wd)*(inn?.12:1),GL=lean*A*(inn?.05:.3),
   rest=(e,x)=>{const h=Math.max(0,Math.min(1.25,(e+1)*.5)),pc=h*(1+.12*st*(h-1)),
-    c2=(1+Math.cos(kc*(x-cc*o.t)+R*20))*.5,c3=(1+Math.cos(kc*1.71*(x+cc*.55*o.t)+R*9))*.5,
+    c2=(1+Math.cos(kc*(x-cc*o.t)+R*20))*.5,c3=(1+Math.cos(kc*1.71*(x+(inn?-1:1)*cc*.55*o.t)+R*9))*.5,
     // skumtoppene kommer og går: en langsom flekkvis variasjon langs rekka (et par sekunders levetid) bestemmer hvor kammen brekker
     n=.5+.5*Math.sin(x*w*1.9+o.t*om*.9+R*13)*Math.cos(x*w*.73-o.t*om*.37+R*7);
    return[pc,(c2*c2*.7+c3*c3*c3*.3)*amc*(.4+.6*n),Math.min(1,Math.pow(h,p)*(.45+.6*n))]};
@@ -3935,7 +4061,7 @@ function havTegn(g,o){havInit(o);const x0=o.x0,x1=o.x1,y0=o.y0,y1=o.y1,H=y1-y0;i
    // små krusninger på flatene (kapillærbølger) bryter speilingen opp
    if(d>.3&&hsh(Math.floor(x/(step*3))*1.7+k*9.1+Math.floor(t*R.om*.4))>.86)LI[0].push(x,y+A*(.35+hsh(x+k)*.4)+px,step*2,px);
    // solglitter: en sti av blink under sola, bredere jo nærmere
-   if(o.sun&&o.sun.k>0){const sw=(10+70*d)*px*(1+wd);if(Math.abs(x-o.sun.x)<sw&&hsh(x*.71+k*5.3+Math.floor(t*6+x))>.55-.3*(1-Math.abs(x-o.sun.x)/sw))SU.push(x,y+A*hsh(x+k*2)*.6,step,hl)}
+   if(o.sun&&o.sun.k>0){const sw=(10+70*d)*px*(1+wd);if(Math.abs(x-o.sun.x)<sw&&hsh(x*.71+k*5.3+Math.floor(t*2+x*.31))>.55-.3*(1-Math.abs(x-o.sun.x)/sw))SU.push(x,y+A*hsh(x+k*2)*.6,step,hl)}
    // skumtopper: ingen i stille vær, spredte i frisk bris, overalt i storm (selve skummet tegnes som sammenhengende flak etter løkka)
    const th=wd<.35&&st<.05?(o.shore&&o.mag>=1&&d>.55?.84:2):1.04-.28*wd-.55*st;if(b<=th)continue;const z=Math.min(1,(b-th)/(1-th+.001));
    // sprut som vinden river av toppene
@@ -5574,9 +5700,8 @@ function nMalstrom(cx){if(!vis(cx-230,460))return;const s=skyNow(),x0=cx-220,x1=
  // fjern bredd (Knaplundsida): lave åser med snø, gran og et par hus
  for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;const h=(16+8*Math.sin(x*.021)+5*Math.sin(x*.057+1))*Math.sqrt(f);X.globalAlpha=1;Rr('#3c4652',x,yT-h,2,h+2);Rr('#e6edf4',x,yT-h,2,Math.max(1,h*.35));if(((x*13)%11)<4)Rr('#26302a',x,yT-h*.6+((x*7)%4),2,3+((x*5)%3))}
  X.globalAlpha=fade(cx+60);Rr('#a8302a',cx+60,yT-5,5,4);Rr('#f2f2ea',cx+68,yT-4,4,3);X.globalAlpha=1;
- // vannet: strie, grønnblå strømmer, mørkere nær oss
- for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;X.globalAlpha=f;const g=X.createLinearGradient(0,yT,0,yB);g.addColorStop(0,'#5d7f86');g.addColorStop(.5,'#2f5a5e');g.addColorStop(1,'#1d3a40');X.fillStyle=g;X.fillRect(x,yT,2,yB-yT)}
- X.globalAlpha=1;
+ // v0.18.20 (Jørund: «havet har 2 skiller, beveger seg superfort til sidene»): sundet har ikke lenger sitt eget, ugjennomsiktige vann oppå havet.
+ // Havmotoren tegner det samme havet under hele kysten; her legges bare strømmen, kokene og malstrømmene halvgjennomsiktig oppå, så det ikke blir noen kant.
  // Saltstraumbrua: L = 380 enheter = 768 m, dvs. ca. 0,495 enhet per meter
  {const L=440,bx=cx+10-L/2,yW=yT+9,m=L/768,dy=t=>yW-8-(41*m-8)*(1-(2*t-1)**2), // brua står midt ute i sundet, 440 enheter = 768 m: dekket stiger i en jevn bue fra landkarene til 41 m over vannet midt i hovedspennet
   dk=t=>{const u=Math.abs(t-.5),p=.104;return u<p?2.6+4*(u/p)**2:Math.max(2.2,6.6-(u-p)*12)}; // kassebjelkens dybde: tykk ved hovedpilarene, slank midt i spennet (hovedspenn 160 m = 0,208 av lengden)
@@ -5588,21 +5713,18 @@ function nMalstrom(cx){if(!vis(cx-230,460))return;const s=skyNow(),x0=cx-220,x1=
   for(let i=0;i<=L;i+=1){const t=i/L,x=bx+i,y=dy(t),d=dk(t);Rr('#d6dade',x,y,1,1.2);Rr('#b4babe',x,y+1.2,1,d-1.2);Rr('#868c92',x,y+d-.8,1,.8);if(i%3==0)Rr('#eef2f4',x,y-1,1,.6)}
   // lys på brua om natta
   if(s.night>.3)for(let i=6;i<L;i+=12){const t=i/L;X.globalAlpha=s.night;C_('#ffe8a0',bx+i,dy(t)-2,.9);X.globalAlpha=1}}
- // strømstriper: fart øker mot oss (perspektiv); flo går mot øst
- for(let i=0;i<140;i++){const d=(i*37%46)/46,y=yT+1+d*(yB-yT-3),sp=20+d*120,L=3+d*12,x=x0+((i*97+T*sp)%(x1-x0));const f=fade(x);if(!f)continue;X.globalAlpha=f*(.35+.4*((i*7)%3)/2);Rr(i%5?'#cfe6ea':'#ffffff',x,y,L,d>.6?2:1)}
+ // strømstriper: Saltstraumen går opp mot 20 knop (ca. 10 m/s). Med 0,5 enhet per meter ved brua er det ca. 5 enheter/s langt ute og opp mot 16 nærmest; flo går mot øst
+ for(let i=0;i<90;i++){const d=(i*37%46)/46,y=yT+1+d*(yB-yT-3),sp=4+d*12,L=3+d*10,x=x0+((i*97+T*sp)%(x1-x0));const f=fade(x);if(!f)continue;X.globalAlpha=f*(.16+.16*((i*7)%3)/2)*(1-.6*s.night);Rr(i%5?'#cfe6ea':'#ffffff',x,y,L,d>.6?2:1)}
  // stående bølger og kok
- for(let i=0;i<18;i++){const d=(i*53%40)/40,y=yT+3+d*(yB-yT-6),x=x0+30+((i*71)%(x1-x0-60)),f=fade(x);X.globalAlpha=f*(.25+.2*Math.sin(T*3+i));X.fillStyle='#e8f4f6';X.beginPath();X.ellipse(x,y,4+d*10,1+d*1.6,0,0,7);X.fill()}
+ for(let i=0;i<18;i++){const d=(i*53%40)/40,y=yT+3+d*(yB-yT-6),x=x0+30+((i*71)%(x1-x0-60)),f=fade(x);X.globalAlpha=f*(.12+.1*Math.sin(T*1.2+i))*(1-.5*s.night);X.fillStyle='#e8f4f6';X.beginPath();X.ellipse(x,y,4+d*10,1+d*1.6,0,0,7);X.fill()}
  X.globalAlpha=1;
  // malstrømmer: [x, y, radius]; den nærmeste er ca. 10 m bred
- [[cx-110,168,16],[cx+70,172,24],[cx+150,166,12],[cx-40,190,62]].forEach(([wx,wy,rx],k)=>{const f=fade(wx);if(!f)return;const ry=rx*(.1+(wy-yT)*.006),sp=2.4-k*.2;X.globalAlpha=f;
+ [[cx-110,168,16],[cx+70,172,24],[cx+150,166,12],[cx-40,190,62]].forEach(([wx,wy,rx],k)=>{const f=fade(wx);if(!f)return;const ry=rx*(.1+(wy-yT)*.006),sp=.9-k*.1;X.globalAlpha=f;
   X.fillStyle='rgba(8,22,30,.7)';X.beginPath();X.ellipse(wx,wy,rx*.42,ry*.42,0,0,7);X.fill();X.fillStyle='rgba(14,34,42,.5)';X.beginPath();X.ellipse(wx,wy,rx*.75,ry*.75,0,0,7);X.fill();
   for(let a=0;a<3;a++)for(let i=0;i<48;i++){const t=i/48,ang=T*sp+a*2.094+t*5.2,r=rx*(.2+.85*t);X.globalAlpha=f*(.25+.65*t);Rr(t>.7?'#ffffff':'#bfdce2',wx+Math.cos(ang)*r,wy+Math.sin(ang)*r*(ry/rx),rx>40?3:2,1)}
   X.globalAlpha=f*.7;X.strokeStyle='#eaf6f8';X.lineWidth=1;X.beginPath();X.ellipse(wx,wy,rx,ry,0,0,7);X.stroke()});
  X.globalAlpha=1;
- // brenning mot steinene på vår side
- for(let x=x0;x<x1;x+=3){const f=fade(x);if(!f)continue;X.globalAlpha=f;Rr('#4a4e54',x,yB-2+((x*7)%3),3,4);X.globalAlpha=f*(.5+.4*Math.sin(T*4+x*.3));Rr('#f4fafc',x,yB-3+Math.sin(T*3+x*.2),3,1)}
- // natt: samme mørke som resten av landskapet
- if(s.night>.05)for(let x=x0;x<x1;x+=2){const f=fade(x);if(!f)continue;X.globalAlpha=f*s.night*.45;Rr('#060e1c',x,yT,2,yB-yT+2)}
+ // (steinraden ved y206 og nattmørket over sundet er fjernet: de laget en vannrett kant tvers over havet; brenningene kommer nå fra havmotoren)
  X.globalAlpha=1}
 const NFYR_K=.72;
 function nFyr(x){if(!vis(x-80,340))return;const s=skyNow(),stm=(typeof NB!='undefined'&&NB.s>.2)||(typeof WX!='undefined'&&WX.storm>.3),dark=Math.max(s.night,stm?.6:0);
