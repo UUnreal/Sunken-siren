@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.19 beta · 7. des 2026
+- Hint-knappen er tilbake og lett å finne: den gule «💡 Hint»-knappen ligger nederst ved siden av Gå, Se på, Ta, Bruk og Snakk, i alle land. Før var den bare et lite kompass uten tekst.
+- Knappen virker alltid. Trykker du mens noen snakker, kommer tipset som en gul boks nederst på skjermen, uten å avbryte historien. Før skjedde det ingenting.
+- I minispill gir den samme knappen minispillets tips i tre nivåer, og i kodevinduet åpner den tipset der.
+
 ## 0.18.18 beta · 7. des 2026
 - Lofoten: i Stamsund går sjøen helt inn til ei steinfjære bak stien. Rorbuene står på påler ute i sjøen, slik de gjør, og bølgene ruller inn under dem.
 - Tromsø: ved kaia og skuta går sjøen også inn til fjæra, og kaia står på påler i vannet. Ved Nordkapp er havet som før, der står du på toppen av stupet.
