@@ -35,14 +35,14 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Karibia, 1934. Professor Julian Vance jakter på Solskiven fra det sunkne tempelet. Han er dramatisk overkvalifisert for alt unntatt det fysiske.</p>
 <p style="opacity:.75;font-size:14px">Trykk for å gå. Velg et verb, så en ting. Trykk på én ting i sekken og så en annen for å kombinere. 👁 viser alt du kan trykke på. Lyd på!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">Nytt spill</button> <button id="bCont" style="display:none">Fortsett</button> <button id="bKode">💾 Har kode</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.27 beta · 8. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Musikk laget med Meta MusicGen (CC-BY-NC 4.0) · Naturlyder: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend m.fl.)</div></div></div>
+<div><button id="bNew">Nytt spill</button> <button id="bCont" style="display:none">Fortsett</button> <button id="bKode">💾 Har kode</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.29 beta · 8. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Musikk laget med Meta MusicGen (CC-BY-NC 4.0) · Naturlyder: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend m.fl.)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Spill av signalet</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Svar</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Søk</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Leksikon</button> <button id="cX" style="background:var(--vb)">Lukk</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 Reisen rundt jorda</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Lukk</button></div>
 <div class="ov" id="end" style="display:none"><h1 id="endH"></h1><p id="endTxt" style="white-space:pre-line"></p><button id="endB"></button></div>
 <script id="imu" src="lyd/intro.js" async></script>
 <script id="vo">(function(){var D=["norge", "norge2", "karibia", "sahara", "skott", "japan", "kina"],c=26;try{c=JSON.parse(localStorage.getItem('siren')).ch||26}catch(e){}var r=c<=25?'karibia':c<=30?'norge':c<=40?'norge2':c<=55?'sahara':c<=115?'skott':c<=130?'japan':c<=145?'kina':'norge',i=D.indexOf(r),o=[r,'resten'].concat(D.slice(i+1),D.slice(0,i));window.VO=window.VO||{};window.VOP=o.length;(function n(){var f=o.shift();if(!f){window.VOP=0;return}var s=document.createElement('script');s.src='lyd/stemmer-'+f+'.js';s.onload=s.onerror=function(){window.VOP=o.length;if(!window.MU&&!document.getElementById('mu')){var m=document.createElement('script');m.id='mu';m.src='lyd/musikk.js';document.head.appendChild(m)}n()};document.head.appendChild(s)})()})()</script>
-<script type="text/plain" id="js-en">(function(){var M={"Relic of the": "Relic of the", "Sunken Siren": "Sunken Siren", "Karibia, 1934. Professor Julian Vance jakter på Solskiven fra det sunkne tempelet. Han er dramatisk overkvalifisert for alt unntatt det fysiske.": "Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.", "Trykk for å gå. Velg et verb, så en ting. Trykk på én ting i sekken og så en annen for å kombinere. 👁 viser alt du kan trykke på. Lyd på!": "Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!", "Nytt spill": "New game", "Fortsett": "Continue", "💾 Har kode": "💾 I have a code", "▶ Spill av signalet": "▶ Play the signal", "Svar": "Answer", "💡 Hint": "💡 Hint", "🔎 Søk": "🔎 Search", "📖 Wikipedia": "📖 Wikipedia", "📚 Leksikon": "📚 Encyclopedia", "Lukk": "Close", "Tilbake": "Back", "🇳🇴 Norsk": "🇳🇴 Norsk", "🇬🇧 English": "🇬🇧 English", "🌍 Reisen rundt jorda": "🌍 The journey around the world", "Kloden": "Globe", "Avslutt": "Quit", "Lagre": "Save", "Musikk laget med Meta MusicGen (CC-BY-NC 4.0) · Naturlyder: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend m.fl.)": "Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)", "Versjon 0.18.27 beta · 8. des 2026": "Version 0.18.27 beta · 8 Dec 2026"},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())if(M[n.nodeValue])n.nodeValue=M[n.nodeValue];document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(function(e){['aria-label','title','placeholder'].forEach(function(a){var v=e.getAttribute(a);if(v&&M[v])e.setAttribute(a,M[v])})})})();
+<script type="text/plain" id="js-en">(function(){var M={"Relic of the": "Relic of the", "Sunken Siren": "Sunken Siren", "Karibia, 1934. Professor Julian Vance jakter på Solskiven fra det sunkne tempelet. Han er dramatisk overkvalifisert for alt unntatt det fysiske.": "Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.", "Trykk for å gå. Velg et verb, så en ting. Trykk på én ting i sekken og så en annen for å kombinere. 👁 viser alt du kan trykke på. Lyd på!": "Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!", "Nytt spill": "New game", "Fortsett": "Continue", "💾 Har kode": "💾 I have a code", "▶ Spill av signalet": "▶ Play the signal", "Svar": "Answer", "💡 Hint": "💡 Hint", "🔎 Søk": "🔎 Search", "📖 Wikipedia": "📖 Wikipedia", "📚 Leksikon": "📚 Encyclopedia", "Lukk": "Close", "Tilbake": "Back", "🇳🇴 Norsk": "🇳🇴 Norsk", "🇬🇧 English": "🇬🇧 English", "🌍 Reisen rundt jorda": "🌍 The journey around the world", "Kloden": "Globe", "Avslutt": "Quit", "Lagre": "Save", "Musikk laget med Meta MusicGen (CC-BY-NC 4.0) · Naturlyder: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend m.fl.)": "Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)", "Versjon 0.18.29 beta · 8. des 2026": "Version 0.18.29 beta · 8 Dec 2026"},w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode())if(M[n.nodeValue])n.nodeValue=M[n.nodeValue];document.querySelectorAll('[aria-label],[title],[placeholder]').forEach(function(e){['aria-label','title','placeholder'].forEach(function(a){var v=e.getAttribute(a);if(v&&M[v])e.setAttribute(a,M[v])})})})();
 
 // Del 1 = kapittel 1-100 (Karibia til Nordpolen), Del 2 = 101-LMAX (sju nye land). Etter LMAX kommer ekspedisjonsmodus.
 const LMAX=205;
@@ -1411,7 +1411,7 @@ function nAurora(ka=1){const s=skyNow(),mo=new Date().getMonth();if(s.night<.5||
    const p=(y*W+i)*4;d[p]=Math.min(255,d[p]+R*v);d[p+1]=Math.min(255,d[p+1]+G*v);d[p+2]=Math.min(255,d[p+2]+B*v);d[p+3]=255}}}
  AUC.getContext('2d').putImageData(AUD,0,0);X.save();X.imageSmoothingEnabled=true;X.globalCompositeOperation='lighter';X.globalAlpha=ka;X.drawImage(AUC,a,4,b-a,H*3.2);X.restore()}
 // takkete fjell med snø på toppen. f = parallakse (0 = står stille, 1 = følger bakken)
-function nPeaks(base,amp,fr,ph,c,sn,f){const[a,b]=RV,o=a*(1-f),sl=base-amp*.5,S1=[],S2=[],yf=x=>{const wx=x-o,t=Math.abs(((wx*fr+ph)%2+2)%2-1),y=base-amp*(1-t)-Math.sin(wx*fr*3.1+ph)*amp*.18-(rnoise(wx*.08)-.5)*amp*.25;if(y<sl){S1.push(x,y,1,Math.min(sl-y,6+((wx*7)%5)));if(((wx|0)%3)==0)S2.push(x,y+3+((wx*3)%4),1,1)}return y};colFill(c,a-2,b+2,yf,200);rects(sn,S1);rects('#9aa8bc',S2)}
+function nPeaks(base,amp,fr,ph,c,sn,f){/* v0.18.28: grå trekanter byttet ut med fjellmotoren fjTegn (naturtro berg, snø, bjørk, alpeglød) */const k=base<135?'nFjern':'nNaer';fjTegn(k,FJL[k])}
 function nFjord(){const[a,b]=RV,s=skyNow();for(let y=176;y<206;y++){const c=mixC(s.c[2],'#0e2238',Math.min(.95,.55+(y-176)*.025));Rr(c,a-2,y,b-a+4,1)}for(let i=0;i<40;i++){const x=a-10+(i*53.7)%(b-a+20)+Math.sin(T*.6+i)*3,y=178+(i*7)%13,tw=Math.sin(T*(1.2+(i%5)*.33)+i*2.3);if(tw>0){X.globalAlpha=tw;Rr('rgba(220,235,255,.4)',x,y,3+(i%4),1)}}X.globalAlpha=1}
 function nSpruce(x,y,h,ph,gu){if(!vis(x-12,24))return;const sw=Math.round((Math.sin(T*1.3+ph)*gu*.8+gu*.6)*2)/2,hw=Math.ceil(h*.32+3+Math.abs(sw));x=Math.round(x);y=Math.round(y);
  sprAt('sp'+h+'|'+sw+'|'+nsnowC[0]+nsnowC[1],x,y,hw*2,h+8,hw,h+5,()=>{Rr('#3a2414',-1,-4,2,5);for(let i=0;i<h;i++){const t=i/h,w=Math.round((1-t)*h*.32+1),ox=sw*t*t;const c=i%4<2?'#1e3a2a':'#24442e';Rr(c,-w+ox,-4-i,w*2,1);if(i%4==0)Rr(nsnowC[(i/4)%2|0],-w+ox,-4-i,w*2-1,1)}Rr('#eef4fa',-1+sw,-4-h,2,2)})}
@@ -5691,7 +5691,7 @@ function hStrand(xe,col,W,py){const yb=233;X.fillStyle=col;X.beginPath();X.moveT
  const[a,b]=RV;if(a<xe+20){const r=Math.min(b+2,xe+8);Rr('#2e3a30',a-2,228,r-a+2,1);for(let y=229;y<yb;y++)Rr(mixC('#4a4844','#7a766e',(y-229)/4),a-2,y,r-a+2,1);for(let x=(a|0)-((a|0)%3);x<r;x+=3){const h=hsh(x*.37);if(h>.5)Rr('#9a968c',x,229+((h*97)|0)%4,2,1);if(h<.12)Rr('#eef2f6',x,230+((x*7)%3),3,1)}}
  if(!DRV&&P.x/2<xe+10){P.y=Math.max(py,P.y);if(P.path.length)P.path[P.path.length-1][1]=Math.max(py,P.path[P.path.length-1][1])}}
 function lDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1);
- lPeaks(186,LPK1,'#55606e',.1);lSnow(186,LPK1,.1);lPeaks(200,LPK2,'#3c4450',.22);lSnow(200,LPK2,.22);
+ fjTegn('lFjern',FJL.lFjern);fjTegn('lNaer',FJL.lNaer);
  rWaves(186,228,RV[0],620,'hav');kNes(620,186,1);Rr('#e6edf3',640,200,LOW,14);
  for(let x=RV[0]-RV[0]%41;x<RV[1];x+=41)if(x>620)Rr('#cdd8e2',x,206+(x*3%5),14,1);
  // kai og rorbuer
@@ -5813,10 +5813,10 @@ function fLavvo(x){const R0=RV;RV=[R0[0]-(x-2640),R0[1]-(x-2640)];X.save();X.tra
 function fCliff(x){if(!vis(x-20,960))return;// Nordkapp-platået: vi står på toppen; under oss stuper berget 300 m ned i havet
  PG('#5a6270',[[x+40,198],[x+120,190],[x+200,192],[x+260,196],[x+280,198]]);PG('#4e5664',[[x+420,198],[x+500,186],[x+560,184],[x+640,192],[x+700,198]]);
  PG('#2e3036',[[x+760,214],[x+770,206],[x+800,204],[x+830,212],[x+860,230],[x+900,244],[x+900,214]]);for(let i=0;i<6;i++)Rr('#24262c',x+776+i*18,208+i*3,2,20)}
-function fGlacier(x){if(!vis(x-20,600))return;PG('#5a6270',[[x,214],[x+40,120],[x+120,90],[x+220,110],[x+300,80],[x+420,104],[x+560,214]]);PG('#dfeaf4',[[x+150,214],[x+200,140],[x+300,120],[x+380,150],[x+420,214]]);for(let i=0;i<8;i++)Rr('#b8cce0',x+190+i*26,160+(i*11)%40,2,50);
+function fGlacier(x){if(!vis(x-20,600))return;fjTegn('fSval',FJL.fSval);/* v0.18.28: grå polygon byttet ut med fjellmotoren */PG('#dfeaf4',[[x+150,214],[x+200,140],[x+300,120],[x+380,150],[x+420,214]]);for(let i=0;i<8;i++)Rr('#b8cce0',x+190+i*26,160+(i*11)%40,2,50);
  const dx=x+90;PG('#1e1e24',[[dx-14,214],[dx-13,180],[dx,174],[dx+13,180],[dx+14,214]]);if(naF('dor3')){X.globalAlpha=.6+.3*Math.sin(T*2);fE('#a0ffd0',dx,196,10,16);X.globalAlpha=1}else{for(let i=0;i<3;i++){X.globalAlpha=.3+.2*Math.sin(T*2+i);fE('#a0ffd0',dx-6+i*6,190,2,2);X.globalAlpha=1}}}
 function fDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1.3);
- lPeaks(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],'#4a5464',.12);lSnow(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],.12);
+ fjTegn('fFjern',FJL.fFjern);
  rWaves(190,228,RV[0],900,'hav');kNes(900,190,1);rWaves(190,214,2000,3020,'hav');kNes(2000,190,-1);kNes(3020,190,1);
  hStrand(244,'#dce5ec',FW,470);for(let x=RV[0]-RV[0]%31;x<RV[1];x+=31)if(x>280)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,233,RV[1]-RV[0]+4,3);
  // Tromsø: kai, skute, trehus, domkirka (tre, 1861), observatoriet
@@ -6106,6 +6106,78 @@ function nFyr(x){if(!vis(x-80,340))return;const s=skyNow(),stm=(typeof NB!='unde
  const fl=Math.max(0,-sn);const fl2=fl**6;if(fl2>.02){const rg=X.createRadialGradient(x,25,0,x,25,40+60*fl2);rg.addColorStop(0,'rgba(255,248,210,'+(fl2*vis_*1.2)+')');rg.addColorStop(1,'rgba(255,240,170,0)');X.fillStyle=rg;X.fillRect(x-110,-75,220,200)}
  X.globalAlpha=.4*vis_;C_('#fff3c0',x,25,6);X.restore();
  X.restore()}
+// ----- v0.18.28 Fjellmotor (fjTegn): naturtro fjell i Norge -----
+// Jørund: «Fjellene i Norge er bare grå. Lag de så naturtro som mulig.» Erstatter nPeaks (Bodø + kapittelbakgrunn) og lPeaks/lSnow (Lofoten, Tromsø/Finnmark).
+// Fakta (sjekket): Børvasstindan (SNL) 1177 m, sør for Saltfjorden sett fra Bodø, to parallelle rygger med skarpe tinder, glimmerskifer/glimmergneis
+// (forvitrer rustbrun). Landegode (Wikipedia) 802 m, øy 10 km nordvest for Bodø, 11 x 5 km. Lofotveggen: mørk gabbro/granitt rett opp av havet.
+// Tromsdalstinden 1238 m, pyramide øst for Tromsø. Finnmarksvidda: lave, runde åser. Svalbard: tinder med isbreer.
+// Vinter i Bodø (desember, mørketid 15.–28. des, ellers sol ca. 10.30–13.15): snø helt ned til sjøen, men bratte vegger, egger og ribber holder
+// seg bare (grå, brune, rustne og mørke berg) med snø i renner og på hyller. Bjørkeskogen under tregrensa (ca. 300–400 m) står naken: lillabrune
+// prikker over snø. Lav sol gir rosa/oransje alpeglød på toppene og blå skygger; fjerne fjell blir blåere og lysere (luftperspektiv).
+// Slik virker motoren: hvert fjellag deles i fliser på 128 kolonner. En flis regner ut én gang hva hver piksel er (snø, berg, bjørk), hvor lys den er
+// (vifte av ribber og renner fra toppen, sol fra venstre, hyller) og bergfargen. Fargene settes på nytt (billig) bare når himmelfargen endres.
+// Lag: fjTegn(id,lag) der lag={base,bot,f,pk:[[x,høyde,halvbredde,type]],pal,tre,hz,sn}. Typer: 't' tind, 'k' kuppel, 'p' platå, 'y' pyramide.
+const FJP={ // bergfarger: grå gneis, brun/rust glimmerskifer, mørkt vått berg
+ bodo:[[50,50,54],[92,92,96],[106,98,90],[122,92,68]],
+ lofot:[[36,36,40],[64,66,72],[82,80,78],[100,86,72]],
+ nord:[[56,56,60],[98,98,102],[112,104,94],[118,98,80]]},FJC={};
+const fjI=(a,b)=>{let h=Math.imul(a,374761393)+Math.imul(b,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+function fjN(x,y){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,h=fjI,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fjH(x,y){return fjI(x|0,(y|0)+7919)}
+function fjF(x,y,o){let s=0,m=.5,f=1,t=0;for(let i=0;i<o;i++){s+=fjN(x*f+i*17.3,y*f)*m;t+=m;f*=2.03;m*=.5}return s/t}
+// høyde over basen i x, og hvilken topp som eier kolonnen
+function fjPk(wx,pk){let y=0,ip=-1;for(let i=0;i<pk.length;i++){const[px,h,w,t]=pk[i],u=Math.abs(wx-px)/w;if(u>=1)continue;let v;
+ if(t=='k')v=h*Math.pow(1-u*u,.8);else if(t=='p')v=h*(u<.55?1-.08*u:Math.pow((1-u)/.45,.6)*.956);else if(t=='y')v=h*Math.pow(1-u,1.08);
+ else v=h*Math.pow(1-u,1.3)*(1+.15*Math.sin(wx*.09+px)+.07*Math.sin(wx*.31+px));
+ const j=t=='t'||t=='y'?.11:.04;v+=(fjF(wx*.07,px*.01,3)-.5)*h*j*(1-u*.5)+(t=='t'?(fjN(wx*.45,px)-.5)*3:0);if(v>y){y=v;ip=i}}return[y,ip]}
+function fjTile(L,ti){const W=128,x0=L.wx0+ti*W,top=L.top,Hh=L.bot-top,PR=new Float32Array(Hh).fill(-1),K=new Uint8Array(W*Hh),S=new Uint8Array(W*Hh),C=new Uint8Array(W*Hh),E=new Uint8Array(W*Hh),pk=L.pk;
+ for(let i=0;i<W;i++){const wx=x0+i,[hh,ip]=fjPk(wx,pk);if(ip<0)continue;const yt=Math.round(L.base-hh),[px,h,w,t]=pk[ip],ptop=L.base-h,
+  h0=fjPk(wx,pk)[0],stp=Math.min(2,(Math.abs(fjPk(wx+2,pk)[0]-h0)+Math.abs(h0-fjPk(wx-2,pk)[0]))/4),soft=t=='k'||t=='p'?1:0,sd=wx<px?1:-1,sx=Math.min(1,Math.abs(wx-px)/(w*.3));
+  for(let y=Math.max(top,yt);y<L.bot;y++){const k=(y-top)*W+i,dy=y-ptop+6,e=Math.max(0,Math.min(1,(L.base-y)/h)),wp=(fjF(wx*.035,y*.035,2)-.5)*.5,
+   pj=px+(fjN(y*.13,ip)-.5)*5,an=(wx-pj)/dy+wp,q=fjF(an*6.5+ip*3.1,dy*.05,3),rib=1-Math.abs(2*q-1),pr=PR[y-top],dS=pr<0?0:rib-pr;PR[y-top]=rib;const fine=fjF(wx*.23,y*.23,2),
+   band=fjF(wx*.018+ip,y*.11,3),cliff=Math.max(0,(band-.56)*4),tn=L.tre+(fjN(wx*.06,3)-.5)*.1;
+   // sola fra venstre (sør-vest) og ribbenes egne sider; snø i skygge blir blå, berg blir mørkt
+   let sh=.55+.2*sd*sx+(fine-.5)*.12+(y-yt<2?.15:0);const shR=sh+Math.max(-.22,Math.min(.22,dS*5))+(fine-.5)*.32+(fjH(wx,y)-.5)*.16-cliff*.1;
+   const rk=.72*Math.pow(rib,1.6)+.34*Math.min(1,cliff)+.3*stp-.28*soft+(fjF(wx*.12,y*.12,2)-.5)*.26+(fjF(wx*.04,y*.03,2)-.5)*.3+(y-yt<2&&stp>1.1?.25:0)-(L.sn||0)+(L.rk||0)-(e>.85&&soft?.2:0);
+   let kind=rk>.6?1:2;if(kind==1)sh=shR;else sh+=Math.max(-.08,Math.min(.08,dS*3));
+   if(e<tn){const fd=fjF(wx*.045,y*.07,3),dn=Math.pow(1-e/tn,.8)*Math.max(0,.1+1.1*(fd-.3))+.3*Math.pow(1-e/tn,2.5),r=fjH(wx,y);const r2=fjH(wx+911,y+37);kind=(r<dn*.8||r2<dn*.35)?3:4;sh=kind==4?.32+(fine-.5)*.2+.12*sd*sx:.5+(fjH(wx+5,y)-.5)*.5}
+   else if(kind==2&&e<tn+.14&&stp>.65&&fjN(wx*.9,y*.9)>.7)kind=1;
+  K[k]=kind;S[k]=Math.max(0,Math.min(255,sh*200));C[k]=Math.max(0,Math.min(255,fjF(wx*.011+ip*.7,y*.02,3)*255));E[k]=e*255}}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=Hh;return{K,S,C,E,cv,g:cv.getContext('2d'),id:cv.getContext('2d').createImageData(W,Hh),lk:''}}
+const fjRGB=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function fjLys(L,t,s){const p=FJP[L.pal]||FJP.bodo,n=s.night,c0=fjRGB(s.c[0]),c1=fjRGB(s.c[1]),c2=fjRGB(s.c[2]),D=t.id.data,K=t.K,S=t.S,C=t.C,E=t.E,hz=L.hz,
+ mx=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u],
+ lit=mx(mx([246,248,251],c2,.3),[150,170,205],n*.55),glow=mx(c2,[255,190,170],.25),shd=mx(mx([150,166,192],c1,.3),[60,76,112],n*.6),
+ bir=[[62,54,60],[78,66,68],[50,46,54]],nk=1-.55*n,hzc=mx(mx(c2,c1,.45),[150,166,192],.35);
+ for(let k=0;k<K.length;k++){const kind=K[k];if(!kind){D[k*4+3]=0;continue}const sh=S[k]/200,e=E[k]/255;let r,g,b;
+  if(kind==2||kind==4){const u=Math.min(1,sh*(kind==4?.9:1));r=shd[0]+(lit[0]-shd[0])*u;g=shd[1]+(lit[1]-shd[1])*u;b=shd[2]+(lit[2]-shd[2])*u;
+   const ag=(1-n)*Math.max(0,e-.45)*.6*u;r+=(glow[0]-r)*ag;g+=(glow[1]-g)*ag;b+=(glow[2]-b)*ag}
+  else if(kind==1){const ci=C[k]/255*3.999,i0=ci|0,f=ci-i0,i1=Math.min(3,i0+1),a=p[i0],c=p[i1],m=(.34+.66*sh)*nk;
+   r=(a[0]+(c[0]-a[0])*f)*m;g=(a[1]+(c[1]-a[1])*f)*m;b=(a[2]+(c[2]-a[2])*f)*m;r+=(c1[0]-r)*.05;g+=(c1[1]-g)*.06;b+=(c1[2]-b)*.1}
+  else{const a=bir[(S[k]*7+C[k])%3],m=(.7+.5*sh)*nk;r=a[0]*m;g=a[1]*m;b=a[2]*m}
+  const hh=Math.min(.85,hz*(.55+.75*(1-e)));r+=(hzc[0]-r)*hh;g+=(hzc[1]-g)*hh;b+=(hzc[2]-b)*hh;
+  D[k*4]=r;D[k*4+1]=g;D[k*4+2]=b;D[k*4+3]=255}
+ t.g.putImageData(t.id,0,0)}
+function fjTegn(id,L){if(!FJC[id]){let mh=0;for(const q of L.pk)mh=Math.max(mh,q[1]);FJC[id]=Object.assign({wx0:-260,top:Math.floor(L.base-mh*1.2-6),T:{}},L)}
+ const Q=FJC[id],[a,b]=RV,o=a*(1-Q.f),s=skyNow(),lk=s.c.map(c=>fjRGB(c).map(v=>v>>3).join()).join()+'|'+Math.round(s.night*16),x0=Math.floor(a-2),x1=Math.ceil(b+2);
+ X.imageSmoothingEnabled=false;const t0=Math.floor((x0-o-Q.wx0)/128);let ti=t0;
+ for(;ti*128+Q.wx0+o<x1;ti++){if(ti<0)continue;let t=Q.T[ti];if(!t)t=Q.T[ti]=fjTile(Q,ti);if(t.lk!=lk){fjLys(Q,t,s);t.lk=lk}
+  X.drawImage(t.cv,Math.round(Q.wx0+ti*128+o),Q.top)}
+ // bygg naboflisene når nettleseren har ledig tid, så det ikke hakker når man går
+ if(!Q.busy)for(const n of[ti,t0-1,ti+1])if(n>=0&&!Q.T[n]){Q.busy=1;(window.requestIdleCallback||setTimeout)(()=>{if(!Q.T[n])Q.T[n]=fjTile(Q,n);Q.busy=0});break}}
+// Ferdige lag for hvert sted. Koordinatene er lagets egne (parallaks f): synlig del er x fra a*f til a*f+skjermbredde.
+const FJL={
+ // Bodø, fjernt: Landegode (taggete granittøy i vest, Rypdalstinden 802 m), så Børvasstindan (taggete rygger sør for Saltfjorden) og fjellene innover mot Saltstraumen
+ nFjern:{base:120,bot:200,f:.12,pal:'bodo',tre:.16,hz:.34,sn:.08,pk:[[-80,30,120,'k'],[50,40,55,'t'],[108,52,50,'t'],[160,46,52,'y'],[214,40,56,'t'],[262,30,50,'k'],[320,62,62,'t'],[380,72,55,'t'],[432,64,48,'t'],[488,76,62,'t'],[548,68,52,'t'],[604,73,58,'t'],[668,62,64,'t'],[740,66,80,'t'],[830,58,90,'k'],[930,70,70,'t'],[1020,54,100,'k'],[1120,64,80,'t'],[1240,60,90,'k'],[1360,66,80,'t'],[1480,56,100,'k'],[1600,62,90,'t']]},
+ // Bodø, nær: lave kystfjell med bjørkeskog, knauser og bratte vegger (Keiservarden-typen)
+ nNaer:{base:150,bot:200,f:.3,pal:'bodo',tre:.58,hz:.14,sn:0,rk:.12,pk:(()=>{const A=[],T=['k','t','k','y','k','t','p','k'];for(let i=0;i<24;i++){const x=-160+i*118+((i*53)%37),h=26+((i*29)%30),w=72+((i*41)%44);A.push([x,h,w,T[i%8]])}return A})()},
+ // Lofotveggen: mørk gabbro rett opp av havet
+ lFjern:{base:186,bot:212,f:.1,pal:'lofot',tre:.08,hz:.3,sn:.04,pk:LPK1.map(([x,h,w])=>[x,h*.9,w*.8,'t'])},
+ lNaer:{base:200,bot:212,f:.22,pal:'lofot',tre:.14,hz:.12,sn:0,pk:LPK2.map(([x,h,w],i)=>[x,h,w*.85,i%3==2?'y':'t'])},
+ // Troms og Finnmark: Floya/Storsteinen og pyramiden Tromsdalstinden ved Tromsø, lave runde vidda-åser, Svalbard-tinder lengst øst
+ // Svalbard (fGlacier): mørke lagdelte sedimentfjell med snøbånd, sett på nært hold (f=1, ingen parallaks)
+ fSval:{base:214,bot:216,f:1,pal:'nord',tre:0,hz:.06,sn:.1,rk:.04,pk:[[3092,84,62,'t'],[3170,118,78,'t'],[3266,100,66,'t'],[3350,128,80,'y'],[3466,106,92,'t'],[3566,72,84,'t']]},
+ fFjern:{base:190,bot:212,f:.12,pal:'nord',tre:.2,hz:.28,sn:.06,pk:[[-60,46,150,'k'],[150,78,120,'y'],[290,34,110,'k'],[390,30,120,'k'],[480,36,100,'k'],[560,70,60,'t'],[620,84,58,'t'],[690,72,70,'t'],[780,60,90,'t'],[880,64,80,'t'],[980,74,70,'t'],[1080,60,90,'k'],[1200,70,80,'t'],[1320,58,100,'k'],[1440,66,90,'t']]}};
 
 </script>
 <script id="langload">(function(){var l='no';try{l=window.__L||(location.hash.match(/lang=(\w+)/)||[])[1]||localStorage.getItem('lang')||'no'}catch(e){}var t=document.getElementById('js-'+l);if(l=='no'||!t)return;document.documentElement.lang=l;addEventListener('error',function(e){if(/already been declared|redecl/i.test(e.message||'')){e.preventDefault();e.stopImmediatePropagation()}},true);if(/^http/.test(location.protocol)){var v=document.createElement('script');v.src='lyd/stemmer.'+l+'.js';v.async=true;document.head.appendChild(v)}var s=document.createElement('script');s.textContent=t.textContent;document.body.appendChild(s)})();</script>
@@ -7477,7 +7549,7 @@ function nAurora(ka=1){const s=skyNow(),mo=new Date().getMonth();if(s.night<.5||
    const p=(y*W+i)*4;d[p]=Math.min(255,d[p]+R*v);d[p+1]=Math.min(255,d[p+1]+G*v);d[p+2]=Math.min(255,d[p+2]+B*v);d[p+3]=255}}}
  AUC.getContext('2d').putImageData(AUD,0,0);X.save();X.imageSmoothingEnabled=true;X.globalCompositeOperation='lighter';X.globalAlpha=ka;X.drawImage(AUC,a,4,b-a,H*3.2);X.restore()}
 // takkete fjell med snø på toppen. f = parallakse (0 = står stille, 1 = følger bakken)
-function nPeaks(base,amp,fr,ph,c,sn,f){const[a,b]=RV,o=a*(1-f),sl=base-amp*.5,S1=[],S2=[],yf=x=>{const wx=x-o,t=Math.abs(((wx*fr+ph)%2+2)%2-1),y=base-amp*(1-t)-Math.sin(wx*fr*3.1+ph)*amp*.18-(rnoise(wx*.08)-.5)*amp*.25;if(y<sl){S1.push(x,y,1,Math.min(sl-y,6+((wx*7)%5)));if(((wx|0)%3)==0)S2.push(x,y+3+((wx*3)%4),1,1)}return y};colFill(c,a-2,b+2,yf,200);rects(sn,S1);rects('#9aa8bc',S2)}
+function nPeaks(base,amp,fr,ph,c,sn,f){/* v0.18.28: grå trekanter byttet ut med fjellmotoren fjTegn (naturtro berg, snø, bjørk, alpeglød) */const k=base<135?'nFjern':'nNaer';fjTegn(k,FJL[k])}
 function nFjord(){const[a,b]=RV,s=skyNow();for(let y=176;y<206;y++){const c=mixC(s.c[2],'#0e2238',Math.min(.95,.55+(y-176)*.025));Rr(c,a-2,y,b-a+4,1)}for(let i=0;i<40;i++){const x=a-10+(i*53.7)%(b-a+20)+Math.sin(T*.6+i)*3,y=178+(i*7)%13,tw=Math.sin(T*(1.2+(i%5)*.33)+i*2.3);if(tw>0){X.globalAlpha=tw;Rr('rgba(220,235,255,.4)',x,y,3+(i%4),1)}}X.globalAlpha=1}
 function nSpruce(x,y,h,ph,gu){if(!vis(x-12,24))return;const sw=Math.round((Math.sin(T*1.3+ph)*gu*.8+gu*.6)*2)/2,hw=Math.ceil(h*.32+3+Math.abs(sw));x=Math.round(x);y=Math.round(y);
  sprAt('sp'+h+'|'+sw+'|'+nsnowC[0]+nsnowC[1],x,y,hw*2,h+8,hw,h+5,()=>{Rr('#3a2414',-1,-4,2,5);for(let i=0;i<h;i++){const t=i/h,w=Math.round((1-t)*h*.32+1),ox=sw*t*t;const c=i%4<2?'#1e3a2a':'#24442e';Rr(c,-w+ox,-4-i,w*2,1);if(i%4==0)Rr(nsnowC[(i/4)%2|0],-w+ox,-4-i,w*2-1,1)}Rr('#eef4fa',-1+sw,-4-h,2,2)})}
@@ -11757,7 +11829,7 @@ function hStrand(xe,col,W,py){const yb=233;X.fillStyle=col;X.beginPath();X.moveT
  const[a,b]=RV;if(a<xe+20){const r=Math.min(b+2,xe+8);Rr('#2e3a30',a-2,228,r-a+2,1);for(let y=229;y<yb;y++)Rr(mixC('#4a4844','#7a766e',(y-229)/4),a-2,y,r-a+2,1);for(let x=(a|0)-((a|0)%3);x<r;x+=3){const h=hsh(x*.37);if(h>.5)Rr('#9a968c',x,229+((h*97)|0)%4,2,1);if(h<.12)Rr('#eef2f6',x,230+((x*7)%3),3,1)}}
  if(!DRV&&P.x/2<xe+10){P.y=Math.max(py,P.y);if(P.path.length)P.path[P.path.length-1][1]=Math.max(py,P.path[P.path.length-1][1])}}
 function lDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1);
- lPeaks(186,LPK1,'#55606e',.1);lSnow(186,LPK1,.1);lPeaks(200,LPK2,'#3c4450',.22);lSnow(200,LPK2,.22);
+ fjTegn('lFjern',FJL.lFjern);fjTegn('lNaer',FJL.lNaer);
  rWaves(186,228,RV[0],620,'hav');kNes(620,186,1);Rr('#e6edf3',640,200,LOW,14);
  for(let x=RV[0]-RV[0]%41;x<RV[1];x+=41)if(x>620)Rr('#cdd8e2',x,206+(x*3%5),14,1);
  // kai og rorbuer
@@ -11879,10 +11951,10 @@ function fLavvo(x){const R0=RV;RV=[R0[0]-(x-2640),R0[1]-(x-2640)];X.save();X.tra
 function fCliff(x){if(!vis(x-20,960))return;// Nordkapp-platået: vi står på toppen; under oss stuper berget 300 m ned i havet
  PG('#5a6270',[[x+40,198],[x+120,190],[x+200,192],[x+260,196],[x+280,198]]);PG('#4e5664',[[x+420,198],[x+500,186],[x+560,184],[x+640,192],[x+700,198]]);
  PG('#2e3036',[[x+760,214],[x+770,206],[x+800,204],[x+830,212],[x+860,230],[x+900,244],[x+900,214]]);for(let i=0;i<6;i++)Rr('#24262c',x+776+i*18,208+i*3,2,20)}
-function fGlacier(x){if(!vis(x-20,600))return;PG('#5a6270',[[x,214],[x+40,120],[x+120,90],[x+220,110],[x+300,80],[x+420,104],[x+560,214]]);PG('#dfeaf4',[[x+150,214],[x+200,140],[x+300,120],[x+380,150],[x+420,214]]);for(let i=0;i<8;i++)Rr('#b8cce0',x+190+i*26,160+(i*11)%40,2,50);
+function fGlacier(x){if(!vis(x-20,600))return;fjTegn('fSval',FJL.fSval);/* v0.18.28: grå polygon byttet ut med fjellmotoren */PG('#dfeaf4',[[x+150,214],[x+200,140],[x+300,120],[x+380,150],[x+420,214]]);for(let i=0;i<8;i++)Rr('#b8cce0',x+190+i*26,160+(i*11)%40,2,50);
  const dx=x+90;PG('#1e1e24',[[dx-14,214],[dx-13,180],[dx,174],[dx+13,180],[dx+14,214]]);if(naF('dor3')){X.globalAlpha=.6+.3*Math.sin(T*2);fE('#a0ffd0',dx,196,10,16);X.globalAlpha=1}else{for(let i=0;i<3;i++){X.globalAlpha=.3+.2*Math.sin(T*2+i);fE('#a0ffd0',dx-6+i*6,190,2,2);X.globalAlpha=1}}}
 function fDraw(){const s=skyNow();if(s.night>.4&&typeof nAurora=='function')nAurora(1.3);
- lPeaks(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],'#4a5464',.12);lSnow(190,[[-100,60,200],[400,70,220],[900,54,200],[1500,30,300],[2300,40,260],[3100,110,200],[3500,90,220]],.12);
+ fjTegn('fFjern',FJL.fFjern);
  rWaves(190,228,RV[0],900,'hav');kNes(900,190,1);rWaves(190,214,2000,3020,'hav');kNes(2000,190,-1);kNes(3020,190,1);
  hStrand(244,'#dce5ec',FW,470);for(let x=RV[0]-RV[0]%31;x<RV[1];x+=31)if(x>280)Rr('#c4d0dc',x,224+(x*5%9),10,1);Rr('#bac6d0',RV[0]-2,233,RV[1]-RV[0]+4,3);
  // Tromsø: kai, skute, trehus, domkirka (tre, 1861), observatoriet
@@ -12172,5 +12244,77 @@ function nFyr(x){if(!vis(x-80,340))return;const s=skyNow(),stm=(typeof NB!='unde
  const fl=Math.max(0,-sn);const fl2=fl**6;if(fl2>.02){const rg=X.createRadialGradient(x,25,0,x,25,40+60*fl2);rg.addColorStop(0,'rgba(255,248,210,'+(fl2*vis_*1.2)+')');rg.addColorStop(1,'rgba(255,240,170,0)');X.fillStyle=rg;X.fillRect(x-110,-75,220,200)}
  X.globalAlpha=.4*vis_;C_('#fff3c0',x,25,6);X.restore();
  X.restore()}
+// ----- v0.18.28 Fjellmotor (fjTegn): naturtro fjell i Norge -----
+// Jørund: «Fjellene i Norge er bare grå. Lag de så naturtro som mulig.» Erstatter nPeaks (Bodø + kapittelbakgrunn) og lPeaks/lSnow (Lofoten, Tromsø/Finnmark).
+// Fakta (sjekket): Børvasstindan (SNL) 1177 m, sør for Saltfjorden sett fra Bodø, to parallelle rygger med skarpe tinder, glimmerskifer/glimmergneis
+// (forvitrer rustbrun). Landegode (Wikipedia) 802 m, øy 10 km nordvest for Bodø, 11 x 5 km. Lofotveggen: mørk gabbro/granitt rett opp av havet.
+// Tromsdalstinden 1238 m, pyramide øst for Tromsø. Finnmarksvidda: lave, runde åser. Svalbard: tinder med isbreer.
+// Vinter i Bodø (desember, mørketid 15.–28. des, ellers sol ca. 10.30–13.15): snø helt ned til sjøen, men bratte vegger, egger og ribber holder
+// seg bare (grå, brune, rustne og mørke berg) med snø i renner og på hyller. Bjørkeskogen under tregrensa (ca. 300–400 m) står naken: lillabrune
+// prikker over snø. Lav sol gir rosa/oransje alpeglød på toppene og blå skygger; fjerne fjell blir blåere og lysere (luftperspektiv).
+// Slik virker motoren: hvert fjellag deles i fliser på 128 kolonner. En flis regner ut én gang hva hver piksel er (snø, berg, bjørk), hvor lys den er
+// (vifte av ribber og renner fra toppen, sol fra venstre, hyller) og bergfargen. Fargene settes på nytt (billig) bare når himmelfargen endres.
+// Lag: fjTegn(id,lag) der lag={base,bot,f,pk:[[x,høyde,halvbredde,type]],pal,tre,hz,sn}. Typer: 't' tind, 'k' kuppel, 'p' platå, 'y' pyramide.
+const FJP={ // bergfarger: grå gneis, brun/rust glimmerskifer, mørkt vått berg
+ bodo:[[50,50,54],[92,92,96],[106,98,90],[122,92,68]],
+ lofot:[[36,36,40],[64,66,72],[82,80,78],[100,86,72]],
+ nord:[[56,56,60],[98,98,102],[112,104,94],[118,98,80]]},FJC={};
+const fjI=(a,b)=>{let h=Math.imul(a,374761393)+Math.imul(b,668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+function fjN(x,y){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,h=fjI,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=h(xi,yi),b=h(xi+1,yi),c=h(xi,yi+1),d=h(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function fjH(x,y){return fjI(x|0,(y|0)+7919)}
+function fjF(x,y,o){let s=0,m=.5,f=1,t=0;for(let i=0;i<o;i++){s+=fjN(x*f+i*17.3,y*f)*m;t+=m;f*=2.03;m*=.5}return s/t}
+// høyde over basen i x, og hvilken topp som eier kolonnen
+function fjPk(wx,pk){let y=0,ip=-1;for(let i=0;i<pk.length;i++){const[px,h,w,t]=pk[i],u=Math.abs(wx-px)/w;if(u>=1)continue;let v;
+ if(t=='k')v=h*Math.pow(1-u*u,.8);else if(t=='p')v=h*(u<.55?1-.08*u:Math.pow((1-u)/.45,.6)*.956);else if(t=='y')v=h*Math.pow(1-u,1.08);
+ else v=h*Math.pow(1-u,1.3)*(1+.15*Math.sin(wx*.09+px)+.07*Math.sin(wx*.31+px));
+ const j=t=='t'||t=='y'?.11:.04;v+=(fjF(wx*.07,px*.01,3)-.5)*h*j*(1-u*.5)+(t=='t'?(fjN(wx*.45,px)-.5)*3:0);if(v>y){y=v;ip=i}}return[y,ip]}
+function fjTile(L,ti){const W=128,x0=L.wx0+ti*W,top=L.top,Hh=L.bot-top,PR=new Float32Array(Hh).fill(-1),K=new Uint8Array(W*Hh),S=new Uint8Array(W*Hh),C=new Uint8Array(W*Hh),E=new Uint8Array(W*Hh),pk=L.pk;
+ for(let i=0;i<W;i++){const wx=x0+i,[hh,ip]=fjPk(wx,pk);if(ip<0)continue;const yt=Math.round(L.base-hh),[px,h,w,t]=pk[ip],ptop=L.base-h,
+  h0=fjPk(wx,pk)[0],stp=Math.min(2,(Math.abs(fjPk(wx+2,pk)[0]-h0)+Math.abs(h0-fjPk(wx-2,pk)[0]))/4),soft=t=='k'||t=='p'?1:0,sd=wx<px?1:-1,sx=Math.min(1,Math.abs(wx-px)/(w*.3));
+  for(let y=Math.max(top,yt);y<L.bot;y++){const k=(y-top)*W+i,dy=y-ptop+6,e=Math.max(0,Math.min(1,(L.base-y)/h)),wp=(fjF(wx*.035,y*.035,2)-.5)*.5,
+   pj=px+(fjN(y*.13,ip)-.5)*5,an=(wx-pj)/dy+wp,q=fjF(an*6.5+ip*3.1,dy*.05,3),rib=1-Math.abs(2*q-1),pr=PR[y-top],dS=pr<0?0:rib-pr;PR[y-top]=rib;const fine=fjF(wx*.23,y*.23,2),
+   band=fjF(wx*.018+ip,y*.11,3),cliff=Math.max(0,(band-.56)*4),tn=L.tre+(fjN(wx*.06,3)-.5)*.1;
+   // sola fra venstre (sør-vest) og ribbenes egne sider; snø i skygge blir blå, berg blir mørkt
+   let sh=.55+.2*sd*sx+(fine-.5)*.12+(y-yt<2?.15:0);const shR=sh+Math.max(-.22,Math.min(.22,dS*5))+(fine-.5)*.32+(fjH(wx,y)-.5)*.16-cliff*.1;
+   const rk=.72*Math.pow(rib,1.6)+.34*Math.min(1,cliff)+.3*stp-.28*soft+(fjF(wx*.12,y*.12,2)-.5)*.26+(fjF(wx*.04,y*.03,2)-.5)*.3+(y-yt<2&&stp>1.1?.25:0)-(L.sn||0)+(L.rk||0)-(e>.85&&soft?.2:0);
+   let kind=rk>.6?1:2;if(kind==1)sh=shR;else sh+=Math.max(-.08,Math.min(.08,dS*3));
+   if(e<tn){const fd=fjF(wx*.045,y*.07,3),dn=Math.pow(1-e/tn,.8)*Math.max(0,.1+1.1*(fd-.3))+.3*Math.pow(1-e/tn,2.5),r=fjH(wx,y);const r2=fjH(wx+911,y+37);kind=(r<dn*.8||r2<dn*.35)?3:4;sh=kind==4?.32+(fine-.5)*.2+.12*sd*sx:.5+(fjH(wx+5,y)-.5)*.5}
+   else if(kind==2&&e<tn+.14&&stp>.65&&fjN(wx*.9,y*.9)>.7)kind=1;
+  K[k]=kind;S[k]=Math.max(0,Math.min(255,sh*200));C[k]=Math.max(0,Math.min(255,fjF(wx*.011+ip*.7,y*.02,3)*255));E[k]=e*255}}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=Hh;return{K,S,C,E,cv,g:cv.getContext('2d'),id:cv.getContext('2d').createImageData(W,Hh),lk:''}}
+const fjRGB=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+function fjLys(L,t,s){const p=FJP[L.pal]||FJP.bodo,n=s.night,c0=fjRGB(s.c[0]),c1=fjRGB(s.c[1]),c2=fjRGB(s.c[2]),D=t.id.data,K=t.K,S=t.S,C=t.C,E=t.E,hz=L.hz,
+ mx=(a,b,u)=>[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u],
+ lit=mx(mx([246,248,251],c2,.3),[150,170,205],n*.55),glow=mx(c2,[255,190,170],.25),shd=mx(mx([150,166,192],c1,.3),[60,76,112],n*.6),
+ bir=[[62,54,60],[78,66,68],[50,46,54]],nk=1-.55*n,hzc=mx(mx(c2,c1,.45),[150,166,192],.35);
+ for(let k=0;k<K.length;k++){const kind=K[k];if(!kind){D[k*4+3]=0;continue}const sh=S[k]/200,e=E[k]/255;let r,g,b;
+  if(kind==2||kind==4){const u=Math.min(1,sh*(kind==4?.9:1));r=shd[0]+(lit[0]-shd[0])*u;g=shd[1]+(lit[1]-shd[1])*u;b=shd[2]+(lit[2]-shd[2])*u;
+   const ag=(1-n)*Math.max(0,e-.45)*.6*u;r+=(glow[0]-r)*ag;g+=(glow[1]-g)*ag;b+=(glow[2]-b)*ag}
+  else if(kind==1){const ci=C[k]/255*3.999,i0=ci|0,f=ci-i0,i1=Math.min(3,i0+1),a=p[i0],c=p[i1],m=(.34+.66*sh)*nk;
+   r=(a[0]+(c[0]-a[0])*f)*m;g=(a[1]+(c[1]-a[1])*f)*m;b=(a[2]+(c[2]-a[2])*f)*m;r+=(c1[0]-r)*.05;g+=(c1[1]-g)*.06;b+=(c1[2]-b)*.1}
+  else{const a=bir[(S[k]*7+C[k])%3],m=(.7+.5*sh)*nk;r=a[0]*m;g=a[1]*m;b=a[2]*m}
+  const hh=Math.min(.85,hz*(.55+.75*(1-e)));r+=(hzc[0]-r)*hh;g+=(hzc[1]-g)*hh;b+=(hzc[2]-b)*hh;
+  D[k*4]=r;D[k*4+1]=g;D[k*4+2]=b;D[k*4+3]=255}
+ t.g.putImageData(t.id,0,0)}
+function fjTegn(id,L){if(!FJC[id]){let mh=0;for(const q of L.pk)mh=Math.max(mh,q[1]);FJC[id]=Object.assign({wx0:-260,top:Math.floor(L.base-mh*1.2-6),T:{}},L)}
+ const Q=FJC[id],[a,b]=RV,o=a*(1-Q.f),s=skyNow(),lk=s.c.map(c=>fjRGB(c).map(v=>v>>3).join()).join()+'|'+Math.round(s.night*16),x0=Math.floor(a-2),x1=Math.ceil(b+2);
+ X.imageSmoothingEnabled=false;const t0=Math.floor((x0-o-Q.wx0)/128);let ti=t0;
+ for(;ti*128+Q.wx0+o<x1;ti++){if(ti<0)continue;let t=Q.T[ti];if(!t)t=Q.T[ti]=fjTile(Q,ti);if(t.lk!=lk){fjLys(Q,t,s);t.lk=lk}
+  X.drawImage(t.cv,Math.round(Q.wx0+ti*128+o),Q.top)}
+ // bygg naboflisene når nettleseren har ledig tid, så det ikke hakker når man går
+ if(!Q.busy)for(const n of[ti,t0-1,ti+1])if(n>=0&&!Q.T[n]){Q.busy=1;(window.requestIdleCallback||setTimeout)(()=>{if(!Q.T[n])Q.T[n]=fjTile(Q,n);Q.busy=0});break}}
+// Ferdige lag for hvert sted. Koordinatene er lagets egne (parallaks f): synlig del er x fra a*f til a*f+skjermbredde.
+const FJL={
+ // Bodø, fjernt: Landegode (taggete granittøy i vest, Rypdalstinden 802 m), så Børvasstindan (taggete rygger sør for Saltfjorden) og fjellene innover mot Saltstraumen
+ nFjern:{base:120,bot:200,f:.12,pal:'bodo',tre:.16,hz:.34,sn:.08,pk:[[-80,30,120,'k'],[50,40,55,'t'],[108,52,50,'t'],[160,46,52,'y'],[214,40,56,'t'],[262,30,50,'k'],[320,62,62,'t'],[380,72,55,'t'],[432,64,48,'t'],[488,76,62,'t'],[548,68,52,'t'],[604,73,58,'t'],[668,62,64,'t'],[740,66,80,'t'],[830,58,90,'k'],[930,70,70,'t'],[1020,54,100,'k'],[1120,64,80,'t'],[1240,60,90,'k'],[1360,66,80,'t'],[1480,56,100,'k'],[1600,62,90,'t']]},
+ // Bodø, nær: lave kystfjell med bjørkeskog, knauser og bratte vegger (Keiservarden-typen)
+ nNaer:{base:150,bot:200,f:.3,pal:'bodo',tre:.58,hz:.14,sn:0,rk:.12,pk:(()=>{const A=[],T=['k','t','k','y','k','t','p','k'];for(let i=0;i<24;i++){const x=-160+i*118+((i*53)%37),h=26+((i*29)%30),w=72+((i*41)%44);A.push([x,h,w,T[i%8]])}return A})()},
+ // Lofotveggen: mørk gabbro rett opp av havet
+ lFjern:{base:186,bot:212,f:.1,pal:'lofot',tre:.08,hz:.3,sn:.04,pk:LPK1.map(([x,h,w])=>[x,h*.9,w*.8,'t'])},
+ lNaer:{base:200,bot:212,f:.22,pal:'lofot',tre:.14,hz:.12,sn:0,pk:LPK2.map(([x,h,w],i)=>[x,h,w*.85,i%3==2?'y':'t'])},
+ // Troms og Finnmark: Floya/Storsteinen og pyramiden Tromsdalstinden ved Tromsø, lave runde vidda-åser, Svalbard-tinder lengst øst
+ // Svalbard (fGlacier): mørke lagdelte sedimentfjell med snøbånd, sett på nært hold (f=1, ingen parallaks)
+ fSval:{base:214,bot:216,f:1,pal:'nord',tre:0,hz:.06,sn:.1,rk:.04,pk:[[3092,84,62,'t'],[3170,118,78,'t'],[3266,100,66,'t'],[3350,128,80,'y'],[3466,106,92,'t'],[3566,72,84,'t']]},
+ fFjern:{base:190,bot:212,f:.12,pal:'nord',tre:.2,hz:.28,sn:.06,pk:[[-60,46,150,'k'],[150,78,120,'y'],[290,34,110,'k'],[390,30,120,'k'],[480,36,100,'k'],[560,70,60,'t'],[620,84,58,'t'],[690,72,70,'t'],[780,60,90,'t'],[880,64,80,'t'],[980,74,70,'t'],[1080,60,90,'k'],[1200,70,80,'t'],[1320,58,100,'k'],[1440,66,90,'t']]}};
 
 </script><script>if('serviceWorker'in navigator){const h=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{const t=document.getElementById('title');if(h&&t&&getComputedStyle(t).display!=='none'&&!window.__introTap&&!document.getElementById('intro'))location.reload()});navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(()=>{})}</script></body></html>
