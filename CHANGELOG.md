@@ -2,10 +2,13 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
-## 0.18.21 beta · 8. des 2026
-- Sahara har fått ni nye mennesker, så ørkenen er like levende som Norge: tuaregkvinnen Tamaït som spiller imzad foran teltet, vannmåleren Hadj Moussa ved brønnen, vannselgeren Brahim som går mellom brønnen og oasen, Fadma med dadelkurven i oasen, smeden Akhmed, den lærde Sidi Lamine ved kasbah-porten, saltkjøpmannen Mokhtar ved saltkaravanen, gjetergutten Ayyur med tre geiter og løytnant Marchand som tegner helleristningene.
-- Hver av dem kan noe om ett av de 15 Sahara-kapitlene (saltgruvene i Taoudenni, foggara-brønnene, klippemaleriene i Tassili, Timbuktu-manuskriptene, de syngende dynene og mer). Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
-- Alt er faktasjekket: hos tuaregene er det mennene som bærer slør og kvinnene som spiller imzad, saltplatene fra Taoudenni bæres fire på hver kamel, og Aleksander den store besøkte oraklet i Siwa i 331 f.Kr.
+## 0.18.22 beta · 8. des 2026
+- Naturlyder: ekte opptak av bølgeskvulp mot steinstranda, brenning i storm, vind, uvær, foss, reinflokk med bjeller, gråmåker, ravn, havørn, kattugle og kirkeklokker. Lyden følger det du ser: mer hav på skjermen gir mer bølgelyd, og storm bytter rolig skvulp med brenning og ul.
+- Torden kommer alltid litt etter lynet, som i virkeligheten.
+- Sagnvesenene høres når du er nær dem: trollet ved brua brummer («Kem e det som trippe på brua mi?»), nøkken spiller fele ved tjernet, huldra synger i skogen og draugen skriker i storm.
+- Lydene kommer og går med pauser, aldri to oppå hverandre, og alt dempes når noen snakker.
+- Nytt lydpanel under 🔊: lyd av/på og egen glidebryter for naturlyd.
+- Fortellerstemmen ble forvrengt (klippet) når den kom oppå musikken. Nå er den ren.
 
 ## 0.18.20 beta · 8. des 2026
 - Havet ved Saltstraumen har ingen skiller lengre. Sundet hadde sitt eget, grønnere vann lagt oppå havet, med kanter på begge sider og en steinrad tvers over. Nå er det samme hav hele veien, og strømmen, kokene og malstrømmene ligger oppå.
