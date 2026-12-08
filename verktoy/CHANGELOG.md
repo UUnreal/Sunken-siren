@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.27 beta · 8. des 2026
+- Alle som snakker i Norge har fått sin egen stemme: Ola og andre barn har barnestemme, bestemor Gunda eldre damestemme, Solveig ung damestemme, Hansine voksen damestemme, Edvard en gammel, dyp mannsstemme, Lars og klokkeren eldre menn, Johan, Ante og Dr. Krone yngre menn. Professoren og fortelleren er som før.
+- Trollene har dype, rungende røster med fjellekko, huldra og nøkken har en svak klang, nissen en liten, lys stemme.
+- Første utkast: Sahara, Skottland, Japan, Kina og Karibia kommer i neste versjon.
+
 ## 0.18.26 beta · 8. des 2026
 - Kina har fått åtte nye mennesker, så Peiping i 1934 er like levende som Norge: studenten Lin Hua fra Shanghai, gamle Sun som lufter fuglen sin i bambusbur, lille Lan som sparker jianzi i hutongen, fengshui-mester Zhou med luopan-kompasset, tehandleren Chen fra Hangzhou, fortelleren Lao Li på Tianqiao-markedet, bonden Gao med trillebåra full av vinterkål og daoistpresten Qingyun ved Åndeveien.
 - Hver av dem, sammen med teselgeren Mei og kameldriveren Lao Wang, kan noe om ett av de 15 Kina-kapitlene. Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
