@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.20 beta · 8. des 2026
+- Havet ved Saltstraumen har ingen skiller lengre. Sundet hadde sitt eget, grønnere vann lagt oppå havet, med kanter på begge sider og en steinrad tvers over. Nå er det samme hav hele veien, og strømmen, kokene og malstrømmene ligger oppå.
+- Strømmen i Saltstraumen går i ekte fart (opp mot 20 knop) og ikke lenger lynraskt sidelengs. Malstrømmene snurrer roligere.
+- Bølgene sett fra land ruller inn mot fjæra i stedet for å gli fort til høyre og venstre, og hele havflaten skvalper ikke lenger fram og tilbake. Det gjelder alle kyster.
+
 ## 0.18.19 beta · 7. des 2026
 - Hint-knappen er tilbake og lett å finne: den gule «💡 Hint»-knappen ligger nederst ved siden av Gå, Se på, Ta, Bruk og Snakk, i alle land. Før var den bare et lite kompass uten tekst.
 - Knappen virker alltid. Trykker du mens noen snakker, kommer tipset som en gul boks nederst på skjermen, uten å avbryte historien. Før skjedde det ingenting.
