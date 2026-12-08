@@ -2,6 +2,13 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.25 beta · 8. des 2026
+- Japan har fått åtte nye mennesker, så Japan er like levende som Norge: tempeljomfruen Aiko som feier ved toriiporten, munken Jōshin ved pagoden, skolegutten Tarō som går til skolen, bondekona Hana ved risåkrene, maleren Takeo ved staffeliet med Fuji, potetselgeren Genji med steinovn-vogna, vertinne Fumiko ved den varme kilden og kendo-lærer Mori nedenfor borgen.
+- Rickshawtrekkeren Kenji synes nå ved vogna (han ble aldri tegnet før), og rickshawen har riktig størrelse.
+- Hver av dem, sammen med Kenji og tehusvertinnen Haru, kan noe om ett av de 15 Japan-kapitlene. Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
+- Trykk på en person treffer nå personen og ikke huset, porten eller vogna bak, også i Skottland.
+- Faktasjekket: Fuji er 3776 m og hadde sist utbrudd i 1707, Kinkaku-ji ble bygd i 1397, sverdforbudet kom i 1876, og pagodenes frie midtstolpe shinbashira holder dem oppe i jordskjelv.
+
 ## 0.18.24 beta · 8. des 2026
 - Skottland har fått ni nye mennesker, så Høylandet er like levende som Norge: reporter Duncan med fotoapparat på stativ, piper Hamish i kilt, gjeteren Ewan med blackface-sauer og bordercollie, sagnfortelleren gamle Calum, klatreren Fiona, fiskeren Donald fra Hebridene, postbudet Willie som går dalen rundt, pastor Fraser og slusevokter MacRae i Fort Augustus.
 - Hver av dem, sammen med Mairi og ghillien Angus, kan noe om ett av de 15 Skottland-kapitlene. Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
