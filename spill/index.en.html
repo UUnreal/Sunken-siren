@@ -35,7 +35,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.25 beta · 8. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.26 beta · 8. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -1258,7 +1258,7 @@ Object.assign(NPC,{tam:{name:'Tamaït',col:'#c8b8ff'},mous:{name:'Hadj Moussa',c
  akh:{name:'Akhmed the smith',col:'#b0c0e0'},sidi:{name:'Sidi Lamine',col:'#f8f0d8'},fadm:{name:'Fadma',col:'#ffc8a0'},ayy:{name:'Ayyur',col:'#d8f0a0'},marc:{name:'Lieutenant Marchand',col:'#e0d8b0'}});
 Object.assign(VOX,{tam:[1.25,1],mous:[.75,.9],brah:[1,1.1],mokh:[.85,.95],akh:[.9,1],sidi:[.8,.88],fadm:[1.2,1.05],ayy:[1.6,1.15],marc:[1,1.05]});
 const SX={41:'tua',42:'ayy',43:'tam',44:'fadm',45:'brah',46:'mokh',47:'marc',48:'tua',49:'mous',50:'tam',51:'akh',52:'sidi',53:'ayy',54:'sidi',55:'tua'};
-const SXW={tua:'between the well and the stairs in the sand',ayy:'with the goats in the dunes east of the salt caravan',tam:'foran nomadeteltet',fadm:'i oasen',brah:'on the road between the well and the oasis',mokh:'ved saltkaravanen',marc:'ved klippemaleriene',mous:'at the old well',akh:'ved markedsbodene',sidi:'at the kasbah gate'};
+const SXW={tua:'between the well and the stairs in the sand',ayy:'with the goats in the dunes east of the salt caravan',tam:'in front of the nomad tent',fadm:'in the oasis',brah:'on the road between the well and the oasis',mokh:'by the salt caravan',marc:'by the rock paintings',mous:'at the old well',akh:'by the market stalls',sidi:'at the kasbah gate'};
 const SXT={41:'the desert gate',42:'the dunes of Erg Chebbi',43:'tuaregenes leir',44:'the oasis of Siwa',45:'den begravde karavanen',46:'the salt mines of Taoudenni',47:'the rock paintings of the Tassili',48:'sandstormen',49:'the lost well',50:'nomadenes stjernekart',51:'kamelmarkedet',52:'the manuscripts of Timbuktu',53:'den syngende dynen',54:'the desert pyramid',55:'the Sahara fragment'};
 const sxOn=()=>S.room=='sahara'&&regOf(S.ch)=='sahara',sxDone=()=>!!S.f['sx'+S.ch];
 // Kjentmennenes replikker per kapittel (to replikker hver)
@@ -3903,7 +3903,7 @@ regFolk('skott',{
    line:'In April the Daily Mail printed a picture of the monster, taken by a surgeon from London. I want a better picture. I am staying here until I get it.',
    o:{skin:'#ecc8a8',coat:'#6a6a70',leg:'#5a5a60',k:2.35,belt:null,hair:'#5a3a24',shoe:'#2a1a10',hat:br=>{Rr('#3a3a40',-3.6,-25.4+br,7.4,.9);Rr('#3a3a40',-2.4,-27.8+br,5,2.6);Rr('#1a1a1e',-2.4,-25.9+br,5,.6);Rr('#f0f0e0',1.4,-27.4+br,1.4,1)}},
    pre:(x)=>{X.strokeStyle='#4a3a2a';X.lineWidth=.8;[[-6,0],[0,0],[6,0]].forEach(([dx])=>{X.beginPath();X.moveTo(x-14,214);X.lineTo(x-14+dx,234);X.stroke()});Rr('#1a1a1e',x-20,206,12,8);Rr('#2a2a30',x-24,208,4,4);Pp('#c8d8f0',x-23,209);Rr('#6a5a3a',x-18,204,6,2)}},
-  {id:'ham',name:'Hamish the piper',call:'Hamish the piper',col:'#f0d0a0',vox:[.95,1],x:1010,where:'ved borgen',
+  {id:'ham',name:'Hamish the piper',call:'Hamish the piper',col:'#f0d0a0',vox:[.95,1],x:1010,where:'by the castle',
    look:'A piper in a kilt and green jacket plays the bagpipes. Three drones stick up over his shoulder, and the bag is covered in tartan.',
    line:'The bagpipes are made to be heard over hills and glens. Inside a parlour they are almost too loud!',
    o:{skin:'#e8c0a0',coat:'#1e3a2a',leg:'#e8e0d0',k:2.4,belt:'#2a1a10',hair:'#8a5a3a',shoe:'#1a1a1a',hat:br=>{nPg('#14142a',[[-2.8,-25.2+br],[2.8,-25.6+br],[2.2,-27.8+br],[-2.4,-27+br]]);Rr('#c02020',-2.8,-25.4+br,5.6,.5);Rr('#e8e8e8',-2.8,-24.9+br,5.6,.3)},
@@ -3916,17 +3916,17 @@ regFolk('skott',{
    o:{skin:'#e4b898',coat:'#7a6040',leg:'#5a4a34',k:2.35,belt:null,hair:'#6a4a2a',shoe:'#2a1a10',hat:br=>{nPg('#6a6a5a',[[-2.6,-25.6+br],[2.8,-25.8+br],[4,-24.6+br],[-2.4,-24.2+br]])},
     ex:(br,s)=>{X.strokeStyle='#5a3a1a';X.lineWidth=.6;X.beginPath();X.moveTo(1.6+s*2,-12);X.lineTo(2.4+s*2,0);X.moveTo(1.6+s*2,-12);X.lineTo(2.2+s*2,-30);X.stroke();X.beginPath();X.arc(3.2+s*2,-30,1,Math.PI,Math.PI*2.2);X.stroke()}},
    pre:(x,fd,w)=>{const mv=w&&w.v>4;for(let i=0;i<4;i++){const sx=x-fd*(26+i*16)+(i%2)*4,gr=!mv&&Math.sin(T*.5+i*1.7)>-.2;rfSheep(sx,232+(i%2)*3,fd,w?w.ph*1.3+i:0,mv?1:0,gr)}rfCollie(x+fd*(-12+Math.sin(T*.7)*30)-fd*60,237,fd,w?w.ph*1.6:0,mv?1:0)}},
-  {id:'calum',name:'Old Calum',call:'old Calum',col:'#e8d8c0',vox:[.75,.88],x:1800,where:'ved steinsirkelen',
+  {id:'calum',name:'Old Calum',call:'old Calum',col:'#e8d8c0',vox:[.75,.88],x:1800,where:'by the stone circle',
    look:'An old man with a white beard and a stick. He is a seanchaidh, a storyteller who knows hundreds of legends by heart.',
    line:'The legends are older than the castles, and they last longer. The stones know it.',
    o:{skin:'#e0b898',coat:'#3a3a44',leg:'#3a3a44',robe:1,k:2.25,hair:'#e8e8e8',shoe:'#2a1a10',hat:br=>{nPg('#4a5a3a',[[-2.6,-25.4+br],[2.8,-25.6+br],[3.8,-24.6+br],[-2.4,-24+br]]);nPg('#e8e8e8',[[-.4,-22+br],[2.7,-22.4+br],[2.6,-19.4+br],[1,-18.2+br],[-.5,-20+br]])},
     ex:()=>{X.strokeStyle='#5a3a1a';X.lineWidth=.6;X.beginPath();X.moveTo(1.8,-12);X.lineTo(3,0);X.stroke()}}},
-  {id:'fiona',name:'Fiona the climber',call:'Fiona the climber',col:'#f0c0d0',vox:[1.2,1.05],x:2170,she:1,where:'ved bekken',
+  {id:'fiona',name:'Fiona the climber',call:'Fiona the climber',col:'#f0c0d0',vox:[1.2,1.05],x:2170,she:1,where:'by the stream',
    look:'A mountaineer in breeches and a tweed jacket, with an ice axe at her belt and a coiled rope over her shoulder. By 1934 many women were already climbing in Scotland.',
    line:'I am going up Ben Nevis tomorrow, if the fog lifts. It rarely does.',
    o:{skin:'#f0c8a8',coat:'#8a5a3a',leg:'#5a4a3a',k:2.2,belt:'#3a2a1a',hair:'#a0602a',shoe:'#2a1a10',hat:br=>{fE('#2a5a8a',.2,-25+br,2.5,1.4);Pp('#e8e8e8',.2,-26.6+br)},
     ex:(br,s)=>{X.strokeStyle='#d8c890';X.lineWidth=.6;X.beginPath();X.moveTo(-2.6,-19.6+br);X.lineTo(2.6,-12.4);X.moveTo(-2.2,-19.8+br);X.lineTo(3,-12.8);X.stroke();X.beginPath();X.ellipse(-3,-11.6,1.4,1.8,0,0,7);X.stroke();Rr('#6a6a70',-3.4,-14,.6,4);Rr('#8a8a90',-4.4,-14.4,2.6,.6)}}},
-  {id:'don',name:'Donald the fisherman',call:'Donald the fisherman',col:'#b0d0f0',vox:[.9,.95],x:2560,where:'ved vannet vest for steinbua',
+  {id:'don',name:'Donald the fisherman',call:'Donald the fisherman',col:'#b0d0f0',vox:[.9,.95],x:2560,where:'by the water west of the bothy',
    look:'A fisherman in a dark blue knitted gansey and a tweed cap, with a lobster creel at his feet. Each fishing village has its own gansey pattern.',
    line:'Selkies are seals that can take off their skin and become people. Hide the skin, and the selkie must stay with you. But the sea always calls her back.',
    o:{skin:'#e0b090',coat:'#1e2a4a',leg:'#2a2a34',k:2.35,belt:null,hair:'#3a2a1a',shoe:'#1a1a1a',hat:br=>{nPg('#6a5a40',[[-2.6,-25.6+br],[2.8,-25.8+br],[4,-24.6+br],[-2.4,-24.2+br]])},ex:br=>{for(let i=0;i<4;i++)Rr('#2a3a5a',-3,-18.4+i*1.6+br,6,.4)}},
@@ -3936,7 +3936,7 @@ regFolk('skott',{
    line:'Twenty kilometres a day, in rain and sleet. The letters get through, that is what matters.',
    o:{skin:'#ecc4a4',coat:'#1e2440',leg:'#1e2440',k:2.3,belt:'#c02020',hair:'#7a5030',shoe:'#1a1a1a',hat:br=>{Rr('#1e2440',-2.4,-27.4+br,5.2,2.2);Rr('#c02020',-2.4,-25.6+br,5.2,.4);Rr('#0a0a10',1.2,-25.3+br,2.6,.5)},
     ex:(br,s)=>{X.strokeStyle='#6a3a1a';X.lineWidth=.5;X.beginPath();X.moveTo(-2.4,-20+br);X.lineTo(2.6,-12);X.stroke();Rr('#7a4a22',-4,-13.6,3.6,3.2);Rr('#5a3414',-4,-13.6,3.6,.8)}}},
-  {id:'fraser',name:'Reverend Fraser',call:'Reverend Fraser',col:'#e8e8ff',vox:[.85,.92],x:3700,where:'mellom fossen og slusene',
+  {id:'fraser',name:'Reverend Fraser',call:'Reverend Fraser',col:'#e8e8ff',vox:[.85,.92],x:3700,where:'between the waterfall and the locks',
    look:'A Church of Scotland minister in a black coat with white preaching bands and a black book under his arm.',
    line:'On Sunday everything is closed here, even the playground. We keep the Sabbath holy in the Highlands.',
    o:{skin:'#ecc8a8',coat:'#14141a',leg:'#14141a',robe:1,k:2.35,hair:'#9a9a9a',shoe:'#0a0a0a',hat:br=>{Rr('#0a0a10',-3.4,-25.2+br,7,.8);Rr('#0a0a10',-2.2,-27.4+br,4.6,2.4)},ex:br=>{Rr('#f4f4f4',.2,-20.4+br,.8,2.2);Rr('#f4f4f4',1,-20.4+br,.8,2.2);Rr('#2a1a10',1.8,-14,2.2,2.8)}}},
@@ -3956,7 +3956,7 @@ rfHook('skott');
 regFolk('japan',{
  SX:{116:'kenji',117:'take',118:'josh',119:'josh',120:'aiko',121:'taro',122:'taro',123:'mori',124:'haru',125:'fumi',126:'hana',127:'aiko',128:'genji',129:'josh',130:'kenji'},
  T:{116:'the arrival in Yokohama',117:'Mount Fuji',118:'Kyoto',119:'det gylne tempelet',120:'toriiporten',121:'bambusskogen',122:'the deer of Nara',123:'samuraiborgen',124:'tehuset',125:'sakura-hagen',126:'kappa-elva',127:'revens helligdom',128:'lanternefestivalen',129:'den skjulte pagoden',130:'the Japan fragment'},
- where:{kenji:'ved rickshawen i landsbyen',haru:'ved tehuset'},names:{kenji:'Kenji the rickshaw puller',haru:'Haru the teahouse hostess'},she:['haru'],
+ where:{kenji:'by the rickshaw in the village',haru:'by the teahouse'},names:{kenji:'Kenji the rickshaw puller',haru:'Haru the teahouse hostess'},she:['haru'],
  L:{116:['Yokohama was just a fishing village before the port opened to foreigners in 1859. Now it\'s one of the biggest ports in Japan.','The rickshaw is Japanese, made here around 1869. I\'ve pulled professors before. They\'re heavier than they look.'],
   117:['Fuji is three thousand seven hundred and seventy-six metres high. It last erupted in 1707, and the ash fell over Edo.','Hokusai made thirty-six pictures of Fuji a hundred years ago. I\'m trying to make the thirty-seventh.'],
   118:['Kyoto was the emperor\'s capital for over a thousand years, from 794 to 1868. The city has over a thousand temples.','The streets are laid out in a grid, like a chessboard, on a Chinese pattern.'],
@@ -3973,12 +3973,12 @@ regFolk('japan',{
   129:['The pagoda has five roofs, one for each element: earth, water, fire, wind and sky.','In the middle stands a post, the shinbashira, that hangs free. That\'s why pagodas stay standing when the earth shakes. Hōryū-ji has stood for over a thousand years.'],
   130:['You have found every clue from Yokohama to the castle, professor.','The last one lies where Fuji is mirrored. Hop in, I\'ll pull you there.']},
  people:[
-  {id:'aiko',name:'Aiko the shrine maiden',call:'Aiko the shrine maiden',col:'#ffd0d0',vox:[1.25,1.05],x:780,she:1,where:'ved toriiportene',
+  {id:'aiko',name:'Aiko the shrine maiden',call:'Aiko the shrine maiden',col:'#ffd0d0',vox:[1.25,1.05],x:780,she:1,where:'by the torii gates',
    look:'A miko, a shrine maiden, in a white kimono and red hakama trousers. She is sweeping with a bamboo broom.',
    line:'I sweep the path every morning, so the gods can walk on clean ground.',
    o:{skin:'#f2d4bc',coat:'#f6f4ee',leg:'#c02020',robe:1,k:2.15,hair:'#141010',eye:'#1a1010',hat:br=>{Rr('#141010',-2.8,-23.6+br,1.2,6);Rr('#f6f4ee',-2.9,-21.6+br,1.4,.8)},
     ex:(br,s)=>{nPg('#c62020',[[-3.4,-12.4],[3.4,-12.4],[4.6,-1.4],[-4.6,-1.4]]);Rr('#a01818',-.3,-12,.6,10.6);X.strokeStyle='#8a6a3a';X.lineWidth=.5;X.beginPath();X.moveTo(1.6,-12);X.lineTo(4.4,-1);X.stroke();for(let i=0;i<5;i++)Rr('#b89a5a',3.6+i*.4,-1.6,.3,1.4)}}},
-  {id:'josh',name:'Jōshin the monk',call:'Jōshin the monk',col:'#f0e0b0',vox:[.8,.88],x:1290,where:'ved pagoden',
+  {id:'josh',name:'Jōshin the monk',call:'Jōshin the monk',col:'#f0e0b0',vox:[.8,.88],x:1290,where:'by the pagoda',
    look:'A Buddhist monk with a shaved head, in a dark robe with an ochre kesa over his shoulder. He is counting prayer beads.',
    line:'Patience is like bamboo. It bends, but it doesn\'t break.',
    o:{skin:'#e4bc98',coat:'#2a2a30',leg:'#2a2a30',robe:1,k:2.3,hair:null,eye:'#1a1010',hat:br=>{Rr('#c8a080',-.6,-25.6+br,2.6,.6)},
@@ -3988,7 +3988,7 @@ regFolk('japan',{
    line:'I\'m going to be a pilot when I grow up! Or a rickshaw puller, like Kenji.',
    o:{skin:'#f0d0b4',coat:'#16161e',leg:'#16161e',k:1.58,hair:'#141010',eye:'#1a1010',shoe:'#2a1a10',hat:br=>{Rr('#16161e',-2.4,-26.6+br,5,1.8);Rr('#0a0a0e',1,-25,3,.5);Pp('#e8c040',0,-26+br)},
     ex:(br,s)=>{for(let i=0;i<4;i++)Pp('#e8c040',1.6,-18.6+i*1.8+br);Rr('#7a4a22',-4.4,-19.4+br,2.6,6);Rr('#5a3414',-4.4,-19.4+br,2.6,1)}}},
-  {id:'hana',name:'Hana the farmer',call:'Hana the farmer',col:'#f0e0c0',vox:[1.15,1],x:2060,she:1,where:'ved elva',
+  {id:'hana',name:'Hana the farmer',call:'Hana the farmer',col:'#f0e0c0',vox:[1.15,1],x:2060,she:1,where:'by the river',
    look:'A farm woman in dark blue work trousers, mompe, with a white scarf on her head and a bundle of rice straw under her arm.',
    line:'The rice is harvested and hangs drying on the racks. Now the fields rest until spring.',
    o:{skin:'#e0b48e',coat:'#2a3a5a',leg:'#2a3a5a',k:2.1,hair:'#141010',eye:'#1a1010',shoe:'#c8a878',hat:br=>{nPg('#f4f2ea',[[-2.6,-25.4+br],[2.4,-26.6+br],[2.6,-25+br],[-1.4,-24.4+br],[-3,-22.4+br],[-3.2,-24+br]])},
@@ -4006,12 +4006,12 @@ regFolk('japan',{
    pre:(x,fd,w)=>{const cx=x-fd*20,mv=w&&w.v>4;X.save();X.translate(cx,0);X.scale(fd,1);Rr('#7a5a3a',-12,214,18,10);Rr('#5a3a1a',-12,212,18,2);Rr('#4a4a50',-9,206,8,6);Rr('#3a3a40',-6,198,2,8);Rr('#7a5a3a',6,218,9,1);
     X.strokeStyle='#3a2a1a';X.lineWidth=1.2;X.beginPath();X.arc(-3,229,5,0,7);X.stroke();X.save();X.translate(-3,229);X.rotate(mv?w.ph*.8:0);Rr('#3a2a1a',-.4,-5,.8,10);Rr('#3a2a1a',-5,-.4,10,.8);X.restore();X.restore();
     for(let i=0;i<4;i++){const t=(T*.6+i*.25)%1;X.globalAlpha=.35*(1-t);fE('#e8e8e8',cx-fd*5+Math.sin(T+i)*2,196-t*20,2+t*4,2+t*3)}X.globalAlpha=1}},
-  {id:'fumi',name:'Fumiko the hostess',call:'Fumiko the hostess',col:'#f0c8e8',vox:[1.2,1],x:3410,she:1,where:'ved den varme kilden',
+  {id:'fumi',name:'Fumiko the hostess',call:'Fumiko the hostess',col:'#f0c8e8',vox:[1.2,1],x:3410,she:1,where:'by the hot spring',
    look:'The hostess of the hot spring, in a purple kimono with a wide obi sash and her hair pinned up. She has a white towel over her arm.',
    line:'Hot springs come from the volcanoes beneath us. Japan has thousands of them. Welcome to the bath, professor!',
    o:{skin:'#f2d0b4',coat:'#7a4a8a',leg:'#7a4a8a',robe:1,k:2.15,hair:'#141010',eye:'#1a1010',hat:br=>{fE('#141010',-.6,-26.4+br,2,1.4);Rr('#e8c040',-1.4,-27.4+br,.6,1.6)},
     ex:(br,s)=>{Rr('#e8c040',-3.3,-15.4,6.8,2.6);Rr('#c0302a',-3.3,-14.4,6.8,.5);Rr('#f4f4f4',1.2,-13.6,2.2,3)}}},
-  {id:'mori',name:'Mori the kendo teacher',call:'Mori the kendo teacher',col:'#c8d8ff',vox:[.85,.92],x:3940,where:'nedenfor borgen',
+  {id:'mori',name:'Mori the kendo teacher',call:'Mori the kendo teacher',col:'#c8d8ff',vox:[.85,.92],x:3940,where:'below the castle',
    look:'A kendo teacher in an indigo jacket and wide hakama, with a bamboo sword, a shinai, in his hand.',
    line:'Kendo is the way of the sword. We don\'t fight each other, but our own fear.',
    o:{skin:'#e4bc98',coat:'#1e2a5a',leg:'#14183a',robe:1,k:2.35,hair:'#141010',eye:'#1a1010',hat:br=>{fE('#141010',-1.4,-25.2+br,1.2,1)},
@@ -4022,6 +4022,87 @@ regFolk('japan',{
  dPer(x+50*dir,232,dir,{skin:'#d8a878',coat:'#24345e',leg:'#1e2a48',shoe:'#2a2a2a',k:2.25,hair:'#141010',eye:'#1a1010',belt:'#e8e0d0',
   hat:br=>{Rr('#e8e8e8',-2.8,-26.4+br,5.6,.9);nPg('#c8a860',[[-6.4,-26.6+br],[6.4,-26.6+br],[0,-30.8+br]]);X.strokeStyle='#8a6a30';X.lineWidth=.4;X.beginPath();X.moveTo(-6.4,-26.6+br);X.lineTo(6.4,-26.6+br);X.stroke()}},m?T*8:0,m?1:0)}}
 rfHook('japan');
+
+// ---------- KINA (kapittel 131–145): Peiping (Beijing) i november 1934 ----------
+// Fakta (sjekket): byen het Peiping (Beiping) fra 1928, da hovedstaden flyttet til Nanjing; Puyi ble kastet ut av Den forbudte by i november 1924,
+// og palasset åpnet som Palassmuseet 10. oktober 1925; Den forbudte by ble bygd 1406–1420 og har ca. 9000 rom ifølge tradisjonen (rundt 8700 i dag);
+// hver november kjøper Beijing-folk vinterkål (dabaicai) i store mengder og stabler den i hutongene; Tianqiao var markedet for fortellere, akrobater og operaartister;
+// fortelleren slår en treklosse, xingmu, i bordet; Sima Qian skrev rundt 100 f.Kr. om den første keiseren Qin Shi Huangs grav med elver av kvikksølv
+// (terrakottahæren ble ikke funnet før 1974, så ingen i 1934 vet om den); Yangtze er ca. 6300 km, Asias lengste elv; dampbåter gikk fra Shanghai opp til Hankou;
+// Kjempepandaen ble beskrevet for europeisk vitenskap av Armand David i 1869, men ingen panda var ennå tatt ut av Kina; Qu Yuan druknet seg rundt 278 f.Kr.,
+// og dragebåtfesten feires den 5. dagen i den 5. månemåneden; Longjing-te kommer fra Hangzhou; risterrassene i Yuanyang (hani-folket) og Longji (zhuang/yao) er flere hundre år gamle;
+// Kinas sinan-kompass (en skje av magnetstein på en bronseplate) er fra Han-tida, og fengshui-mesteren bruker luopan; Baiyun guan (Den hvite skyens tempel) er hovedtemplet for Quanzhen-daoismen;
+// jianzi (fjærball man sparker med foten) er en vinterlek; gamle menn i Beijing lufter fuglene sine i bur om morgenen.
+regFolk('kina',{
+ SX:{131:'lin',132:'wang',133:'sun',134:'gao',135:'lin',136:'li',137:'lan',138:'wang',139:'qing',140:'chen',141:'li',142:'chen',143:'zhou',144:'qing',145:'mei'},
+ T:{131:'the arrival in Shanghai',132:'The Great Wall of China',133:'the Forbidden City',134:'Beijing',135:'the Yangtze River',136:'the terracotta army',137:'pandaskogen',138:'the Silk Road',139:'templet',140:'risterrassene',141:'the dragon boats',142:'tehagen',143:'kompasset',144:'dragens hule',145:'the China fragment'},
+ where:{mei:'by the tea stall in the hutong',wang:'by the camel caravan'},names:{mei:'Mei the tea seller',wang:'Lao Wang the camel driver'},she:['mei'],
+ L:{131:['I was born in Shanghai. Along the riverbank, the Bund, the banks and hotels stand in a row, and ships come from all over the world.','Shanghai is the biggest city in China. I took the train here to study at the university.'],
+  132:['The wall here is from the Ming era. But people have built walls against the north for over two thousand years, bit by bit.','The wall is built of stone, brick and rammed earth. From the watchtowers, soldiers sent smoke signals when the enemy came.'],
+  133:['The Forbidden City was built from 1406 to 1420. They say it has nine thousand rooms.','I served in the palace until Emperor Puyi had to move out in 1924. Now it is a museum, and anyone can go in.'],
+  134:['Every November the whole city buys winter cabbage and stacks it in the courtyards. It has to last until spring.','Now the city is called Peiping, because the capital moved to Nanjing. But to us it is Beijing.'],
+  135:['The Yangtze is Asia\'s longest river, over six thousand kilometres. I travelled up the river from Shanghai by steamer.','One in three Chinese people lives along the river. It gives water to the rice and a road for the boats.'],
+  136:['The first emperor, Qin Shi Huang, united China. He wanted to live forever and searched for an elixir of immortality.','The historian Sima Qian wrote that his tomb has rivers of mercury. Nobody has opened it. Maybe there is more down there!'],
+  137:['Grandpa comes from the mountains of Sichuan. The bamboo bear lives there, black and white, eating bamboo all day long.','A French priest wrote about him in 1869, but no foreigner has seen a living panda. Grandpa has!'],
+  138:['The Silk Road ran from Chang’an to the Mediterranean. Silk, tea and porcelain went west, and horses and glass came east.','Nobody travelled the whole way. The goods passed from caravan to caravan, just like my camels do today.'],
+  139:['This is a Taoist temple. Dao means the way. We try to live in step with nature.','Yin and yang, dark and light, must be in balance. That goes for temples and people alike.'],
+  140:['In the south, people build rice terraces up the mountainsides, like stairs to heaven. Some are several hundred years old.','The water runs from terrace to terrace. I have seen them in Yunnan when I bought tea there.'],
+  141:['The poet Qu Yuan drowned himself in the river over two thousand years ago. The people rowed out to find him.','That\'s why we paddle dragon boats every summer and throw rice balls wrapped in bamboo leaves into the water, so the fish leave him alone.'],
+  142:['The best green tea, Longjing, comes from the hills near Hangzhou. The leaves are picked by hand in spring.','Tea was drunk in China long before the rest of the world. The word tea comes from China too.'],
+  143:['The compass was invented here in China. The first one was a spoon of lodestone on a bronze plate, and the handle pointed south.','I use the luopan to find out where a house should stand. The needle shows the way, but you have to read the rings around it.'],
+  144:['The dragon lives in deep caves and waters. He brings rain in spring and sleeps in winter.','Follow the pearl. Where the dragon plays with its pearl, you will find wisdom. And maybe something more.'],
+  145:['You have found the clues from Shanghai to the wall, professor. Have a cup of tea before you go.','The last one lies where the magpies sat. The bird of joy shows the way, we say.']},
+ people:[
+  {id:'lin',name:'Lin Hua the student',call:'Lin Hua the student',col:'#d8e8ff',vox:[1.2,1.05],x:525,she:1,where:'by the persimmon tree in the hutong',
+   look:'A student in a pale blue high-collared blouse and a black skirt, the way the university girls dress. She has bobbed hair and books under her arm.',
+   line:'I study history. China has written down its history for over three thousand years!',
+   o:{skin:'#f0d2b6',coat:'#9cbad8',leg:'#ece8e0',shoe:'#1a1a1a',k:2.12,hair:'#141010',eye:'#1a1010',hat:br=>{nPg('#141010',[[-2.6,-25.4+br],[1.8,-26+br],[2.6,-24.6+br],[2.2,-24.2+br],[-1.2,-24.4+br],[-2.2,-21.6+br],[-2.9,-22+br]])},
+    ex:(br,s)=>{nPg('#1a1a22',[[-3.3,-10.6],[3.3,-10.6],[3.9,-5.6],[-3.9,-5.6]]);Rr('#7a9ab8',-.4,-20.6+br,2.2,.7);Rr('#8a3a2a',-3.8,-17.4+br,2.6,5);Rr('#3a5a2a',-3.9,-15.6+br,2.8,1.6)}}},
+  {id:'sun',name:'Old Sun',call:'old Sun',col:'#f0e0c0',vox:[.82,.88],x:975,where:'by the Temple of Heaven',
+   look:'An old man in a long dark gown and a black silk jacket, with a skullcap topped by a red knot. He is taking his bird for a walk in a bamboo cage.',
+   line:'Every morning I take my bird out for air. He sings best when he can see the trees.',
+   o:{skin:'#e2b894',coat:'#3a4250',leg:'#3a4250',robe:1,k:2.2,hair:null,eye:'#1a1010',shoe:'#141414',hat:br=>{X.fillStyle='#141414';X.beginPath();X.arc(.1,-24.6+br,2.3,Math.PI,Math.PI*2);X.fill();Rr('#c0202a',-.3,-27.6+br,.9,.9)},
+    ex:(br,s)=>{nPg('#141418',[[-3.2,-20+br],[3.2,-20+br],[3.5,-14.4],[-3.5,-14.4]]);for(let i=0;i<3;i++)Pp('#c8a860',.6,-19+i*1.6+br);Rr('#d8d0c0',1.2,-21+br,.7,1.2)}},
+   post:(x,fd)=>{const cx=x+fd*5,cy=208;X.strokeStyle='#8a6a3a';X.lineWidth=.5;X.beginPath();X.moveTo(cx,cy-12);X.lineTo(cx,cy-9);X.stroke();X.beginPath();X.arc(cx,cy-3,6,Math.PI,Math.PI*2);X.stroke();
+    for(let i=-2;i<=2;i++){X.beginPath();X.moveTo(cx+i*2.4,cy-3-Math.sqrt(36-(i*2.4)**2));X.lineTo(cx+i*2.4,cy+5);X.stroke()}Rr('#6a4a2a',cx-6.4,cy+5,12.8,1.4);Rr('#6a4a2a',cx-6,cy-3,12,.6);
+    const hp=Math.sin(T*2.4)>.6?1:0;fE('#c8a040',cx-.6,cy+1-hp,1.8,1.3);Pp('#141414',cx+.6,cy-hp);Rr('#e8a020',cx+1.2,cy+.4-hp,.8,.4)}},
+  {id:'gao',name:'Gao the farmer',call:'Gao the farmer',col:'#e0f0c0',vox:[.9,.95],x:3650,walk:[3620,3820],sp:22,where:'with the cabbage barrow by the market',
+   look:'A farmer in a padded black jacket with a white towel tied around his head. He pushes a wheelbarrow with one big wheel, full of winter cabbage.',
+   line:'Cabbage! Winter cabbage! Buy now, before the frost comes!',
+   o:{skin:'#d8a880',coat:'#1e1e24',leg:'#2a3048',k:2.3,belt:'#5a4a3a',hair:'#141010',eye:'#1a1010',shoe:'#2a2420',hat:br=>{nPg('#f0eee6',[[-2.6,-25.2+br],[2.6,-25.2+br],[2.8,-23.8+br],[-2.8,-23.8+br]]);nPg('#f0eee6',[[-2.6,-24.6+br],[-3.8,-23+br],[-3.2,-22.6+br]])}},
+   pre:(x,fd,w)=>{const cx=x+fd*22,mv=w&&w.v>4;X.save();X.translate(cx,0);X.scale(fd,1);
+    X.strokeStyle='#5a3a1e';X.lineWidth=1.2;X.beginPath();X.moveTo(-20,208);X.lineTo(-6,216);X.moveTo(-20,210);X.lineTo(-6,218);X.stroke();Rr('#7a5a34',-8,214,20,4);Rr('#5a3a1e',-8,218,20,1);
+    for(const [a,b,r] of[[-5,210,4],[1,209,4.2],[7,210,4],[-2,205,3.8],[4,204.6,3.8]]){fE('#cfe0a8',a,b,r,3.2);fE('#a8c078',a+r*.5,b,r*.4,2.6);Rr('#f2f0e0',a-r*.6,b+1.6,r*1.2,.8)}
+    X.lineWidth=1.3;X.beginPath();X.arc(2,227,7,0,7);X.stroke();X.save();X.translate(2,227);X.rotate(mv?w.ph*.5:0);for(let i=0;i<4;i++){X.rotate(Math.PI/4);Rr('#5a3a1e',-.4,-7,.8,14)}X.restore();
+    X.beginPath();X.moveTo(-14,224);X.lineTo(-16,234);X.moveTo(-10,222);X.lineTo(-11,234);X.stroke();X.restore()}},
+  {id:'li',name:'Lao Li the storyteller',call:'Lao Li the storyteller',col:'#ffe0c0',vox:[.9,1],x:3560,where:'at the Tianqiao market',
+   look:'A storyteller in a long grey gown behind a small table. He has a fan in his hand and a wooden block, a xingmu, that he bangs on the table when the story gets exciting.',
+   line:'Bang! Listen, everyone! I will tell you about the Monkey King who stole the peaches of heaven!',
+   o:{skin:'#e4bc98',coat:'#7a7a80',leg:'#7a7a80',robe:1,k:2.3,hair:'#141010',eye:'#1a1010',shoe:'#141414',hat:br=>{X.fillStyle='#141414';X.beginPath();X.arc(.1,-24.6+br,2.3,Math.PI,Math.PI*2);X.fill()},
+    ex:(br,s)=>{const op=Math.sin(T*1.2)>0;X.fillStyle='#f0e6c8';X.beginPath();X.moveTo(1.6,-11.8);X.arc(1.6,-11.8,op?4.6:1.4,-Math.PI*.7,-Math.PI*.1);X.closePath();X.fill();if(op){X.strokeStyle='#8a6a3a';X.lineWidth=.25;for(let i=0;i<5;i++){const a=-Math.PI*.7+i*Math.PI*.15;X.beginPath();X.moveTo(1.6,-11.8);X.lineTo(1.6+Math.cos(a)*4.6,-11.8+Math.sin(a)*4.6);X.stroke()}}}},
+   pre:(x,fd)=>{const tx=x+fd*14,hit=Math.sin(T*.9)>.97;Rr('#6a3a1e',tx-8,212,16,2.4);Rr('#4a2814',tx-7,214,1.6,20);Rr('#4a2814',tx+5.4,214,1.6,20);Rr('#c03a2a',tx-7,214,14,6);Rr('#3a2414',tx-2,hit?209:210,4,2)}},
+  {id:'lan',name:'Little Lan',call:'little Lan',col:'#ffd0e0',vox:[1.6,1.2],x:200,she:1,h:96,where:'between the houses in the hutong',
+   look:'A little girl in a red padded jacket with two braids. She kicks a jianzi, a feather shuttlecock, high into the air with her foot, again and again.',
+   line:'Twenty-one, twenty-two, twenty-three! I hold the record in the whole hutong!',
+   o:{skin:'#f2d2b8',coat:'#c0302a',leg:'#2a3a5a',shoe:'#1a1a1a',k:1.5,hair:'#141010',eye:'#1a1010',hat:br=>{Rr('#141010',-3,-23.4+br,1,5);Rr('#141010',-3.4,-18.6+br,1.6,1);Rr('#e8c040',-3.2,-19.6+br,1.2,.6)},
+    ex:(br,s)=>{for(let i=0;i<3;i++)Pp('#e8c040',.6,-19+i*2.2+br)}},
+   post:(x,fd)=>{const t=(T*1.4)%1,h=Math.sin(t*Math.PI)*30,bx=x+fd*6;Rr('#c8a050',bx-1.6,229-h,3.2,2.2);for(const [dx,c] of[[-1.6,'#e84030'],[0,'#3a8ae0'],[1.6,'#f0d040']])nPg(c,[[bx-.8,229-h],[bx+.8,229-h],[bx+dx*2.2+1,220-h],[bx+dx*2.2-1,220-h]])}},
+  {id:'qing',name:'Qingyun the Taoist priest',call:'Qingyun the Taoist priest',col:'#d0e0ff',vox:[.85,.92],x:3960,where:'by the Spirit Way',
+   look:'A Taoist priest in a long blue robe, his hair tied up in a knot with a wooden hairpin. He holds a fly whisk of white horsehair.',
+   line:'Water is the softest thing of all, yet it wears down the mountain. It says so in the Daodejing.',
+   o:{skin:'#e6c09e',coat:'#24447a',leg:'#24447a',robe:1,k:2.3,hair:'#141010',eye:'#1a1010',shoe:'#f0eee6',hat:br=>{fE('#141010',-.2,-26.4+br,1.6,1.3);Rr('#c8a060',-2.2,-26.8+br,4.4,.5);Rr('#e8e4dc',2.2,-21.2+br,.6,1.6)},
+    ex:(br,s)=>{Rr('#141418',-3.2,-20+br,6.4,.8);X.strokeStyle='#6a4a2a';X.lineWidth=.5;X.beginPath();X.moveTo(1.6,-11.8);X.lineTo(3.6,-17);X.stroke();X.strokeStyle='#f4f2ec';X.lineWidth=.35;for(let i=0;i<5;i++){X.beginPath();X.moveTo(3.6,-17);X.quadraticCurveTo(5.4+i*.2,-14,4.6+i*.4,-9+Math.sin(T*2+i)*.3);X.stroke()}}}},
+  {id:'chen',name:'Chen the tea merchant',call:'Chen the tea merchant',col:'#e8f0c8',vox:[.95,1.02],x:3150,where:'by the Drum Tower',
+   look:'A tea merchant from Hangzhou in a brown gown, black waistcoat and grey felt hat. He carries a red lacquer box of tea.',
+   line:'Tea from Hangzhou! I travel all over the country selling the best tea.',
+   o:{skin:'#e8c4a2',coat:'#6a4a2e',leg:'#6a4a2e',robe:1,k:2.3,hair:'#141010',eye:'#1a1010',shoe:'#141414',hat:br=>{fE('#6a6a70',.2,-25.2+br,3.4,.7);nPg('#6a6a70',[[-2,-25.2+br],[2.4,-25.2+br],[2.1,-27.6+br],[-1.7,-27.6+br]]);Rr('#2a2a30',-2,-25.9+br,4.4,.6)},
+    ex:(br,s)=>{nPg('#1a1a1e',[[-3.1,-20+br],[3.1,-20+br],[3.2,-13.2],[-3.2,-13.2]]);for(let i=0;i<3;i++)Pp('#c8a860',.6,-19+i*2+br);Rr('#b02a20',.4,-13.6,4,3.2);Rr('#e8c040',.4,-12.4,4,.5)}}},
+  {id:'zhou',name:'Zhou the feng shui master',call:'Zhou the feng shui master',col:'#f0e8d0',vox:[.8,.9],x:2860,where:'by the Drum Tower',
+   look:'A feng shui master in a grey gown, with round glasses and a thin beard. He holds a luopan, a round compass with many rings of signs.',
+   line:'A house should have the mountain at its back and water in front. Then qi, the life force, flows the right way.',
+   o:{skin:'#e2ba96',coat:'#5a6070',leg:'#5a6070',robe:1,k:2.25,hair:'#d8d4cc',eye:'#1a1010',shoe:'#141414',hat:br=>{X.fillStyle='#141414';X.beginPath();X.arc(.1,-24.8+br,2.2,Math.PI,Math.PI*2);X.fill();X.strokeStyle='#2a2a2a';X.lineWidth=.22;X.beginPath();X.arc(1.5,-23.5+br,.7,0,7);X.stroke();X.beginPath();X.moveTo(.8,-23.5+br);X.lineTo(-.6,-23.7+br);X.stroke()},
+    ex:(br,s)=>{nPg('#e8e4dc',[[1.2,-21.4+br],[2.2,-21.4+br],[1.8,-18.4+br]]);X.fillStyle='#b8862a';X.beginPath();X.arc(2.2,-12.6,2.6,0,7);X.fill();X.fillStyle='#c0302a';X.beginPath();X.arc(2.2,-12.6,1.8,0,7);X.fill();X.fillStyle='#e8d8a0';X.beginPath();X.arc(2.2,-12.6,1,0,7);X.fill();X.strokeStyle='#1a1a1a';X.lineWidth=.25;const a=Math.sin(T*.8)*.4;X.beginPath();X.moveTo(2.2-Math.sin(a),-12.6-Math.cos(a));X.lineTo(2.2+Math.sin(a),-12.6+Math.cos(a));X.stroke()}}}]});
+rfHook('kina');
 
 const FKP={sahara:[['ifrit',1250,232],['nasnas',1900,236],['ghul',2700,236],['kelessuf',3050,236],['aisha',3260,230]],dubai:[['khattaf',1500,206],['umduwais',2700,236],['salasil',3600,234]],usa:[['stormship',1150,196],['pukwudgie',2200,236],['jersey',2900,214],['wendigo',3500,236],['headless',4000,236]],pol:[['akhlut',2700,232],['nanurluk',3800,236],['mahaha',4300,236]],
  skott:[['selkie',2700,232],['brownie',3300,236],['cusith',4000,236]],japan:[['tanuki',2700,236],['tengu',3350,232],['yukionna',4100,232]],kina:[['huli',780,236],['pixiu',1180,236],['bixi',1960,236],['xiezhi',2380,236],['fenghuang',2750,200],['shishi',3350,236],['nian',4100,234]],
