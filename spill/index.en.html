@@ -35,7 +35,7 @@ button.on{background:var(--von);border-color:var(--gold)}@media(hover:hover){but
 <div class="ov" id="title"><canvas id="tc" style="position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:auto;background:none"></canvas><h1>Relic of the<br>Sunken Siren</h1><p>Caribbean, 1934. Professor Julian Vance is hunting the Sun Disc from the sunken temple. He is dramatically overqualified for everything except the physical stuff.</p>
 <p style="opacity:.75;font-size:14px">Tap to walk. Pick a verb, then a thing. Tap one thing in your bag and then another to combine. 👁 shows everything you can tap. Sound on!</p>
 <div id="langs" style="font-size:16px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><button data-l="no">🇳🇴 Norsk</button><button data-l="en">🇬🇧 English</button></div>
-<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Version 0.18.24 beta · 8 Dec 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)</div></div></div>
+<div><button id="bNew">New game</button> <button id="bCont" style="display:none">Continue</button> <button id="bKode">💾 I have a code</button><div id="ver" style="font:12px sans-serif;opacity:.7;margin-top:6px">Versjon 0.18.25 beta · 8. des 2026</div><div id="cred" style="font:11px sans-serif;opacity:.55;margin-top:3px">Music made with Meta MusicGen (CC-BY-NC 4.0) · Nature sounds: Freesound.org (CC0/CC BY: 1HarryH, YleArkisto, Dynamicell, sean.townsend and others)</div></div></div>
 <div id="intro" style="position:fixed;inset:0;z-index:20;background:#000;cursor:pointer"><canvas id="ic" style="width:100%;height:100%;display:block;touch-action:none"></canvas></div>
 <div class="ov" id="code" style="display:none;z-index:8;background:rgba(8,5,12,.94)"><h2 id="cT" style="color:var(--gold);margin:0"></h2><pre id="cB" style="white-space:pre-wrap;font-size:17px;line-height:1.5;max-width:560px;text-align:left;background:#1a1222;padding:12px;border-radius:8px;border:1px solid #5a4470;margin:0;max-height:45vh;overflow:auto"></pre><button id="cP" style="display:none">▶ Play the signal</button><input id="cI" autocomplete="off" autocapitalize="characters" spellcheck="false" style="font:inherit;font-size:22px;padding:10px;width:min(320px,80vw);text-align:center;text-transform:uppercase;border-radius:8px;border:2px solid var(--gold);background:#0c0810;color:var(--ink)"><div><button id="cOK">Answer</button> <button id="cH" style="background:var(--vb)">💡 Hint</button> <button id="cS" style="background:var(--vb)">🔎 Search</button> <button id="cW" style="background:var(--vb)">📖 Wikipedia</button> <button id="cN" style="background:var(--vb)">📚 Encyclopedia</button> <button id="cX" style="background:var(--vb)">Close</button></div><p id="cM" style="min-height:22px;color:#ff9a7a"></p></div>
 <div class="ov" id="globe" style="display:none;z-index:9"><h2 style="color:var(--gold);margin:0">🌍 The journey around the world</h2><canvas id="gc" style="position:static;inset:auto;width:min(260px,62vw);height:min(260px,62vw);image-rendering:pixelated;background:none;touch-action:auto"></canvas><p id="gT" style="font-size:20px;margin:0"></p><div style="width:min(320px,80vw);height:14px;background:#2a1a30;border:1px solid #5a4470;border-radius:7px;overflow:hidden"><div id="gB" style="height:100%;width:0;background:linear-gradient(90deg,#f2b544,#ffe48a)"></div></div><p id="gL" style="white-space:pre-line;font-size:14px;opacity:.85;margin:0"></p><button id="gX">Close</button></div>
@@ -3859,7 +3859,9 @@ async function rfTalk(k,id,orig){const o=RF[k],n=S.ch;if(rfOn(k)&&o.SX[n]==id&&o
 function rfHook(k){const c=MK[k];c.mark=()=>rfMark(k);const _hs=R[k].hs;R[k].hs=function(){const H=_hs.call(this),si=sahSite(),st=H.find(h=>h.id=='site'+si);
  if(st){const g=st.go;st.go=()=>rfOn(k)&&!rfDone()&&rfExpert(k)?run(async()=>{await say('P','Not yet. Someone here knows something about this place. The yellow marker shows who.');await say('P',rfHint(k))}):g()}
  c.npcs.forEach(n=>{const h=H.find(q=>q.id==n.id);if(!h)return;const own=RF[k].people.some(p=>p.id==n.id),t0=h.talk;h.talk=()=>rfTalk(k,n.id,own?null:t0);
-  if(own){const p=RF[k].people.find(q=>q.id==n.id),hh=p.h||136;h.r=[n.x*2-34,(p.y||234)*2-hh,68,hh+4];h.at=[Math.max(60,n.x*2+(P.x>n.x*2?60:-60)),482];h.go=()=>say('P','I say hello, and get a nod back.')}});return H}}
+  if(own){const p=RF[k].people.find(q=>q.id==n.id),hh=p.h||136;h.r=[n.x*2-34,(p.y||234)*2-hh,68,hh+4];h.at=[Math.max(60,n.x*2+(P.x>n.x*2?60:-60)),482];h.go=()=>say('P','I say hello, and get a nod back.')}});
+ // personer vinner over ting bak dem (hsAt leter bakfra): flytt alle personer sist, stabil rekkefølge ellers
+ const ids=new Set(c.npcs.map(n=>n.id));H.sort((a,b)=>!!(a&&ids.has(a.id))-!!(b&&ids.has(b.id)));return H}}
 // ----- dyr: skotsk blackface-sau (ca. 70 cm til skulder, kremhvit ull, svart ansikt og bein, krumme horn) og bordercollie (ca. 53 cm) -----
 function rfSheep(x,y,dir,ph,walk,gr){if(!vis(x-20,40))return;X.save();X.translate(Math.round(x),Math.round(y));X.scale(dir,1);
  Rr('rgba(0,0,0,.2)',-12,0,24,1.2);qLeg(-7,-12,12,ph,Math.PI,walk,'#141414',1.5,0,'#0a0a0a');qLeg(7,-12,12,ph,0,walk,'#141414',1.5,1,'#0a0a0a');
@@ -3944,6 +3946,82 @@ regFolk('skott',{
    o:{skin:'#e4b898',coat:'#2a3a5a',leg:'#3a3a40',k:2.4,belt:null,hair:'#5a4a3a',shoe:'#1a1a1a',hat:br=>{Rr('#1e2a40',-2.4,-27+br,5.2,1.8);Rr('#0a0a10',1.2,-25.3+br,2.6,.5)},ex:br=>{Rr('#e8e0d0',-1,-20+br,2,6);Rr('#2a3a5a',-3,-20+br,2,6);Rr('#2a3a5a',1,-20+br,2,6)}},
    pre:(x)=>{X.strokeStyle='#3a3a40';X.lineWidth=1.2;X.beginPath();X.moveTo(x+12,234);X.lineTo(x+12,222);X.lineTo(x+18,220);X.stroke();X.fillStyle='#5a5a60';X.beginPath();X.arc(x+12,222,2,0,7);X.fill()}}]});
 rfHook('skott');
+
+// ---------- JAPAN (kapittel 116–130) ----------
+// Fakta: Yokohama åpnet havnen for utlandet i 1859; Fuji 3776 m, siste utbrudd Hōei 1707, Hokusais «36 utsikter» fra 1830-årene; Kyoto var hovedstad 794–1868;
+// Kinkaku-ji ble bygd i 1397 for shogunen Ashikaga Yoshimitsu; Fushimi Inari har tusenvis av torii gitt av folk og firma, revene er Inaris budbringere;
+// bambus kan vokse nesten en meter i døgnet; hjortene i Nara regnes som gudenes budbringere og bukker for hjortekjeks; samuraistanden ble avskaffet, og sverdforbudet kom i 1876;
+// Sen no Rikyū formet teseremonien på 1500-tallet; momiji-gari (se på røde lønneblader) i november; kappaen har en vannskål på hodet og elsker agurk;
+// toro nagashi (flytende lykter) under Obon i august; femetasjers pagoder står i jordskjelv takket være den frie midtstolpen shinbashira.
+regFolk('japan',{
+ SX:{116:'kenji',117:'take',118:'josh',119:'josh',120:'aiko',121:'taro',122:'taro',123:'mori',124:'haru',125:'fumi',126:'hana',127:'aiko',128:'genji',129:'josh',130:'kenji'},
+ T:{116:'the arrival in Yokohama',117:'Mount Fuji',118:'Kyoto',119:'det gylne tempelet',120:'toriiporten',121:'bambusskogen',122:'the deer of Nara',123:'samuraiborgen',124:'tehuset',125:'sakura-hagen',126:'kappa-elva',127:'revens helligdom',128:'lanternefestivalen',129:'den skjulte pagoden',130:'the Japan fragment'},
+ where:{kenji:'ved rickshawen i landsbyen',haru:'ved tehuset'},names:{kenji:'Kenji the rickshaw puller',haru:'Haru the teahouse hostess'},she:['haru'],
+ L:{116:['Yokohama was just a fishing village before the port opened to foreigners in 1859. Now it\'s one of the biggest ports in Japan.','The rickshaw is Japanese, made here around 1869. I\'ve pulled professors before. They\'re heavier than they look.'],
+  117:['Fuji is three thousand seven hundred and seventy-six metres high. It last erupted in 1707, and the ash fell over Edo.','Hokusai made thirty-six pictures of Fuji a hundred years ago. I\'m trying to make the thirty-seventh.'],
+  118:['Kyoto was the emperor\'s capital for over a thousand years, from 794 to 1868. The city has over a thousand temples.','The streets are laid out in a grid, like a chessboard, on a Chinese pattern.'],
+  119:['Kinkaku-ji, the Golden Pavilion, was built in 1397 for the shogun Ashikaga Yoshimitsu.','The top two floors are covered in gold leaf. When the sun shines, the temple is mirrored in the pond like a second sun.'],
+  120:['The torii gate marks that you are entering holy ground. Everything inside is pure.','At Fushimi Inari in Kyoto, thousands of red gates stand in rows. People and companies give them as thanks for good fortune.'],
+  121:['Bamboo is a grass, not a tree! Some kinds grow almost a metre a day.','We make everything from bamboo: fences, flutes, chopsticks and taketombo, a propeller you spin between your hands so it flies.'],
+  122:['In Nara the deer roam freely through the town. They are the messengers of the gods, people say.','If you bow to a deer, it bows back. Then it wants a deer cracker, shika senbei.'],
+  123:['The samurai are gone. Their class was abolished, and in 1876 came the ban on carrying swords.','Now we train kendo with bamboo swords instead. This castle has stood for over three hundred years.'],
+  124:['The tea ceremony was shaped by the master Sen no Rikyū in the 1500s. Every movement has a meaning.','You turn the bowl twice before you drink, so you don\'t drink from its finest side. That side is for the hostess.'],
+  125:['Sakura, the cherry blossoms, come in April. Then all of Japan sits under the trees and celebrates hanami.','Now in November we look at red maple leaves instead. We call it momiji-gari, hunting for leaves.'],
+  126:['The kappa lives in the river and drags children in if they swim alone. He has a dish of water on his head.','Bow to him, and he bows back and spills the water. Then he loses his strength! And he loves cucumber, so we throw cucumbers in the river.'],
+  127:['Inari is the god of rice and good fortune. The foxes are her messengers, with the key to the rice store in their mouths.','The foxes love fried tofu, aburaage. That\'s why rice wrapped in tofu is called inari sushi.'],
+  128:['In August, during Obon, the ancestors come home to visit. Afterwards we set paper lanterns on the river, toro nagashi.','The lanterns float out to sea and show the souls the way back. It\'s the most beautiful thing I know.'],
+  129:['The pagoda has five roofs, one for each element: earth, water, fire, wind and sky.','In the middle stands a post, the shinbashira, that hangs free. That\'s why pagodas stay standing when the earth shakes. Hōryū-ji has stood for over a thousand years.'],
+  130:['You have found every clue from Yokohama to the castle, professor.','The last one lies where Fuji is mirrored. Hop in, I\'ll pull you there.']},
+ people:[
+  {id:'aiko',name:'Aiko the shrine maiden',call:'Aiko the shrine maiden',col:'#ffd0d0',vox:[1.25,1.05],x:780,she:1,where:'ved toriiportene',
+   look:'A miko, a shrine maiden, in a white kimono and red hakama trousers. She is sweeping with a bamboo broom.',
+   line:'I sweep the path every morning, so the gods can walk on clean ground.',
+   o:{skin:'#f2d4bc',coat:'#f6f4ee',leg:'#c02020',robe:1,k:2.15,hair:'#141010',eye:'#1a1010',hat:br=>{Rr('#141010',-2.8,-23.6+br,1.2,6);Rr('#f6f4ee',-2.9,-21.6+br,1.4,.8)},
+    ex:(br,s)=>{nPg('#c62020',[[-3.4,-12.4],[3.4,-12.4],[4.6,-1.4],[-4.6,-1.4]]);Rr('#a01818',-.3,-12,.6,10.6);X.strokeStyle='#8a6a3a';X.lineWidth=.5;X.beginPath();X.moveTo(1.6,-12);X.lineTo(4.4,-1);X.stroke();for(let i=0;i<5;i++)Rr('#b89a5a',3.6+i*.4,-1.6,.3,1.4)}}},
+  {id:'josh',name:'Jōshin the monk',call:'Jōshin the monk',col:'#f0e0b0',vox:[.8,.88],x:1290,where:'ved pagoden',
+   look:'A Buddhist monk with a shaved head, in a dark robe with an ochre kesa over his shoulder. He is counting prayer beads.',
+   line:'Patience is like bamboo. It bends, but it doesn\'t break.',
+   o:{skin:'#e4bc98',coat:'#2a2a30',leg:'#2a2a30',robe:1,k:2.3,hair:null,eye:'#1a1010',hat:br=>{Rr('#c8a080',-.6,-25.6+br,2.6,.6)},
+    ex:(br,s)=>{nPg('#c8902a',[[-3.1,-20+br],[-1,-20+br],[3.4,-8],[3.6,-3],[1.4,-3]]);X.fillStyle='#5a3a1a';for(let i=0;i<5;i++){X.beginPath();X.arc(1.6+Math.cos(i)*.8,-11.4+i*.5,.35,0,7);X.fill()}}}},
+  {id:'taro',name:'Tarō the schoolboy',call:'Tarō the schoolboy',col:'#d0f0ff',vox:[1.6,1.15],x:1500,walk:[1440,1740],sp:30,h:96,where:'on the road between the pagoda and the river',
+   look:'A schoolboy in a black uniform with gold buttons and a school cap, and a brown leather satchel on his back.',
+   line:'I\'m going to be a pilot when I grow up! Or a rickshaw puller, like Kenji.',
+   o:{skin:'#f0d0b4',coat:'#16161e',leg:'#16161e',k:1.58,hair:'#141010',eye:'#1a1010',shoe:'#2a1a10',hat:br=>{Rr('#16161e',-2.4,-26.6+br,5,1.8);Rr('#0a0a0e',1,-25,3,.5);Pp('#e8c040',0,-26+br)},
+    ex:(br,s)=>{for(let i=0;i<4;i++)Pp('#e8c040',1.6,-18.6+i*1.8+br);Rr('#7a4a22',-4.4,-19.4+br,2.6,6);Rr('#5a3414',-4.4,-19.4+br,2.6,1)}}},
+  {id:'hana',name:'Hana the farmer',call:'Hana the farmer',col:'#f0e0c0',vox:[1.15,1],x:2060,she:1,where:'ved elva',
+   look:'A farm woman in dark blue work trousers, mompe, with a white scarf on her head and a bundle of rice straw under her arm.',
+   line:'The rice is harvested and hangs drying on the racks. Now the fields rest until spring.',
+   o:{skin:'#e0b48e',coat:'#2a3a5a',leg:'#2a3a5a',k:2.1,hair:'#141010',eye:'#1a1010',shoe:'#c8a878',hat:br=>{nPg('#f4f2ea',[[-2.6,-25.4+br],[2.4,-26.6+br],[2.6,-25+br],[-1.4,-24.4+br],[-3,-22.4+br],[-3.2,-24+br]])},
+    ex:(br,s)=>{for(let i=0;i<5;i++)Rr('#d8d0b8',-3+i*1.3,-16.6+(i%2)*2.4+br,.4,.4);X.fillStyle='#d8b860';X.save();X.translate(-3.2,-14.4);X.rotate(.5);X.fillRect(-.9,-5,1.8,8);X.restore()}}},
+  {id:'take',name:'Takeo the painter',call:'Takeo the painter',col:'#e0e8ff',vox:[.95,1],x:2350,dir:1,where:'at the Fuji viewpoint',
+   look:'A painter in a dark haori jacket and hakama, in front of an easel. On the canvas stands Fuji with snow on its peak.',
+   line:'I make woodblock prints, shin-hanga. First I paint, then I carve one block for each colour.',
+   o:{skin:'#e8c4a4',coat:'#3a3a48',leg:'#5a5a64',robe:1,k:2.35,hair:'#1a1410',eye:'#1a1010',hat:br=>{fE('#2a2a34',.2,-25.6+br,2.6,1.2);Rr('#2a2a34',-.2,-27.2+br,.8,.8)},
+    ex:(br,s)=>{Rr('#3a2a20',1.8,-12.6,2.6,.5);Pp('#4060c0',4,-12.8)}},
+   post:(x)=>{const ex=x+16;X.strokeStyle='#6a4a2a';X.lineWidth=.8;X.beginPath();X.moveTo(ex-5,234);X.lineTo(ex,200);X.lineTo(ex+5,234);X.moveTo(ex,200);X.lineTo(ex+2,234);X.stroke();Rr('#f4efe0',ex-8,204,16,13);nPg('#4a5a8a',[[ex-6,215],[ex,207],[ex+6,215]]);nPg('#f4f4f4',[[ex-2,209.6],[ex,207],[ex+2,209.6]]);Rr('#c03a2a',ex+4,206,2,2)}},
+  {id:'genji',name:'Genji the potato seller',call:'Genji the potato seller',col:'#ffd8a0',vox:[.95,1.08],x:2600,walk:[2480,3220],sp:24,where:'on the road by the rice fields',
+   look:'A street-food seller in a happi coat and headband. He pulls a cart with a smoking stone oven. It smells of sweet potato.',
+   line:'Ishi-yaki imo! Sweet potatoes baked on hot stones! The best food when the evening turns cold.',
+   o:{skin:'#e0b48e',coat:'#2a4a7a',leg:'#2a2a34',k:2.3,belt:'#e8e0d0',hair:'#141010',eye:'#1a1010',shoe:'#c8a878',hat:br=>{Rr('#f4f2ea',-2.6,-25.9+br,5.2,.7);Rr('#f4f2ea',-3.2,-25.6+br,.8,1.6)},ex:br=>{Rr('#f4f2ea',-3,-20+br,.6,6);Rr('#f4f2ea',2.4,-20+br,.6,6)}},
+   pre:(x,fd,w)=>{const cx=x-fd*20,mv=w&&w.v>4;X.save();X.translate(cx,0);X.scale(fd,1);Rr('#7a5a3a',-12,214,18,10);Rr('#5a3a1a',-12,212,18,2);Rr('#4a4a50',-9,206,8,6);Rr('#3a3a40',-6,198,2,8);Rr('#7a5a3a',6,218,9,1);
+    X.strokeStyle='#3a2a1a';X.lineWidth=1.2;X.beginPath();X.arc(-3,229,5,0,7);X.stroke();X.save();X.translate(-3,229);X.rotate(mv?w.ph*.8:0);Rr('#3a2a1a',-.4,-5,.8,10);Rr('#3a2a1a',-5,-.4,10,.8);X.restore();X.restore();
+    for(let i=0;i<4;i++){const t=(T*.6+i*.25)%1;X.globalAlpha=.35*(1-t);fE('#e8e8e8',cx-fd*5+Math.sin(T+i)*2,196-t*20,2+t*4,2+t*3)}X.globalAlpha=1}},
+  {id:'fumi',name:'Fumiko the hostess',call:'Fumiko the hostess',col:'#f0c8e8',vox:[1.2,1],x:3410,she:1,where:'ved den varme kilden',
+   look:'The hostess of the hot spring, in a purple kimono with a wide obi sash and her hair pinned up. She has a white towel over her arm.',
+   line:'Hot springs come from the volcanoes beneath us. Japan has thousands of them. Welcome to the bath, professor!',
+   o:{skin:'#f2d0b4',coat:'#7a4a8a',leg:'#7a4a8a',robe:1,k:2.15,hair:'#141010',eye:'#1a1010',hat:br=>{fE('#141010',-.6,-26.4+br,2,1.4);Rr('#e8c040',-1.4,-27.4+br,.6,1.6)},
+    ex:(br,s)=>{Rr('#e8c040',-3.3,-15.4,6.8,2.6);Rr('#c0302a',-3.3,-14.4,6.8,.5);Rr('#f4f4f4',1.2,-13.6,2.2,3)}}},
+  {id:'mori',name:'Mori the kendo teacher',call:'Mori the kendo teacher',col:'#c8d8ff',vox:[.85,.92],x:3940,where:'nedenfor borgen',
+   look:'A kendo teacher in an indigo jacket and wide hakama, with a bamboo sword, a shinai, in his hand.',
+   line:'Kendo is the way of the sword. We don\'t fight each other, but our own fear.',
+   o:{skin:'#e4bc98',coat:'#1e2a5a',leg:'#14183a',robe:1,k:2.35,hair:'#141010',eye:'#1a1010',hat:br=>{fE('#141010',-1.4,-25.2+br,1.2,1)},
+    ex:(br,s)=>{X.strokeStyle='#d8c088';X.lineWidth=.9;X.beginPath();X.moveTo(1.6,-12);X.lineTo(9,-26);X.stroke();Rr('#7a4a22',1,-13,1.8,1.2)}}}]});
+// Kenji (MK.japan.ride): rickshawen tegnet trekkeren med dPer(24,..) inni en translate, men dPer sjekker vis() på verdens-x 24 -> han ble aldri tegnet.
+// Vogna var også for liten (hjul 0,5 m): skalert 1,8 gir hjul ca. 0,9 m og kalesje ca. 1,9 m. Trekkeren tegnes for seg ved skaftene: kort happi-jakke, tettsittende momohiki, jika-tabi, hachimaki og stråhatt (kasa).
+{const n=MK.japan.ride;n.draw=(x,dir,m)=>{X.save();X.translate(x,232);X.scale(1.8,1.8);X.translate(-x,-232);jRickshaw(x,dir,m);X.restore();
+ dPer(x+50*dir,232,dir,{skin:'#d8a878',coat:'#24345e',leg:'#1e2a48',shoe:'#2a2a2a',k:2.25,hair:'#141010',eye:'#1a1010',belt:'#e8e0d0',
+  hat:br=>{Rr('#e8e8e8',-2.8,-26.4+br,5.6,.9);nPg('#c8a860',[[-6.4,-26.6+br],[6.4,-26.6+br],[0,-30.8+br]]);X.strokeStyle='#8a6a30';X.lineWidth=.4;X.beginPath();X.moveTo(-6.4,-26.6+br);X.lineTo(6.4,-26.6+br);X.stroke()}},m?T*8:0,m?1:0)}}
+rfHook('japan');
 
 const FKP={sahara:[['ifrit',1250,232],['nasnas',1900,236],['ghul',2700,236],['kelessuf',3050,236],['aisha',3260,230]],dubai:[['khattaf',1500,206],['umduwais',2700,236],['salasil',3600,234]],usa:[['stormship',1150,196],['pukwudgie',2200,236],['jersey',2900,214],['wendigo',3500,236],['headless',4000,236]],pol:[['akhlut',2700,232],['nanurluk',3800,236],['mahaha',4300,236]],
  skott:[['selkie',2700,232],['brownie',3300,236],['cusith',4000,236]],japan:[['tanuki',2700,236],['tengu',3350,232],['yukionna',4100,232]],kina:[['huli',780,236],['pixiu',1180,236],['bixi',1960,236],['xiezhi',2380,236],['fenghuang',2750,200],['shishi',3350,236],['nian',4100,234]],
