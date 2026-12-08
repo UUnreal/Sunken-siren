@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.26 beta · 8. des 2026
+- Kina har fått åtte nye mennesker, så Peiping i 1934 er like levende som Norge: studenten Lin Hua fra Shanghai, gamle Sun som lufter fuglen sin i bambusbur, lille Lan som sparker jianzi i hutongen, fengshui-mester Zhou med luopan-kompasset, tehandleren Chen fra Hangzhou, fortelleren Lao Li på Tianqiao-markedet, bonden Gao med trillebåra full av vinterkål og daoistpresten Qingyun ved Åndeveien.
+- Hver av dem, sammen med teselgeren Mei og kameldriveren Lao Wang, kan noe om ett av de 15 Kina-kapitlene. Det gule merket og hint-knappen viser hvem du skal snakke med før neste gåterom åpner seg.
+- Faktasjekket: byen het Peiping fra 1928, Puyi måtte forlate Den forbudte by i 1924, og terrakottahæren var ennå ikke funnet i 1934 (den ble funnet i 1974), så Lao Li forteller bare det Sima Qian skrev om keisergraven.
+- Engelsk versjon: hintene sier nå på engelsk hvor folk står (for eksempel «by the torii gates»). Før stod stedet på norsk i Sahara, Skottland og Japan.
+
 ## 0.18.25 beta · 8. des 2026
 - Japan har fått åtte nye mennesker, så Japan er like levende som Norge: tempeljomfruen Aiko som feier ved toriiporten, munken Jōshin ved pagoden, skolegutten Tarō som går til skolen, bondekona Hana ved risåkrene, maleren Takeo ved staffeliet med Fuji, potetselgeren Genji med steinovn-vogna, vertinne Fumiko ved den varme kilden og kendo-lærer Mori nedenfor borgen.
 - Rickshawtrekkeren Kenji synes nå ved vogna (han ble aldri tegnet før), og rickshawen har riktig størrelse.
