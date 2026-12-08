@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.31 beta · 8. des 2026
+- Alle som snakker i Sahara, Skottland, Japan, Kina og Karibia har fått sin egen stemme etter kjønn og alder: barn, unge og eldre damer og menn. Alle snakker samme norsk uten påtatt aksent.
+- Sagnvesener har egne stemmer: troll og mørke vesener dype, små vesener lyse, kvinnelige ånder og vise vesener med svak klang.
+- 98 professor-replikker som manglet lyd har nå stemme.
+
 ## 0.18.29 beta · 8. des 2026
 - Fjellene i Norge er ikke lenger grå trekanter. Nå er de tegnet som ekte vinterfjell: bratte vegger og egger av grått, brunt, rustent og mørkt berg, snø i rennene og på hyllene, steinur under stupene og naken bjørkeskog i lillabrunt nederst i liene.
 - Sola står lavt i mørketida, så toppene får rosa og oransje alpeglød, mens skyggene blir blå. Fjell langt borte er blåere og lysere enn de nære, slik lufta gjør det i virkeligheten. Om natta lyser snøen svakt i måneskinnet under nordlyset.
