@@ -2,6 +2,9 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.34 beta · 9. des 2026
+- Når professoren står ved brua i Norge, flytter kameraet seg så du ser hele brutrollet. Før var halve trollet utenfor skjermen på mobil.
+
 ## 0.18.33 beta · 9. des 2026
 - Alle som snakker i Sahara, Skottland, Japan, Kina og Karibia har fått sin egen stemme etter kjønn og alder: barn, unge og eldre damer og menn. Alle snakker samme norsk uten påtatt aksent.
 - Sagnvesener har egne stemmer: troll og mørke vesener dype, små vesener lyse, kvinnelige ånder og vise vesener med svak klang.
