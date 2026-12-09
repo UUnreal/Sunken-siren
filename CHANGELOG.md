@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.32 beta · 9. des 2026
+- Bilen i Norge kjører ikke lenger superfort tvers gjennom hele bygda. Før kunne første trykk på bilen sende deg 114 meter bort til fyret, i opptil 106 km/t, i stedet for 10 meter bort til Gunda. Nå kjører bilen dit du ber om.
+- Bilen holder ekte fart for 1934. Fartsgrensa i Norge var 25 km/t i tettbygd strøk og 35 km/t ellers, så Forden kjører maks 30 km/t på vinterføret, får rolig opp farten og bremser mykt. Farten er målt mot professoren, som er 1,75 m høy. Rickshawen i Japan og muldyrvogna i Kina går i sin egen, langsommere fart.
+- Brutrollet stopper bilen. Før kunne du kjøre forbi trollet, og etterpå sto professoren bak trollet mens bilen var borte. Nå kjører bilen bare fram til brua. Er elgen med, blir det kamp. Er den ikke det, roper trollet «Ingen kjem over her!», og du får et tips.
+- Bilen blir stående der du parkerte den.
+
 ## 0.18.30 beta · 8. des 2026
 - Stormbølgene i Norge farer ikke lenger fram og tilbake. Feilen var at bølgenes fart fulgte hvert vindkast, og jo lenger du hadde spilt, jo verre ble det. Nå ruller stormdønningene tungt og jevnt inn med en periode på rundt 11 sekunder, slik ekte stormbølger gjør langs norskekysten.
 - Havet følger ikke lenger vindkastene fra sekund til sekund, men bygger seg gradvis opp når stormen kommer og legger seg igjen etterpå.
