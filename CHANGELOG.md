@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.35 beta · 9. des 2026
+- Kvinnen i skogen (huldra) er ikke lenger usynlig. Før bleknet hun bort hver gang professoren kom nær, og det var nettopp da hun var på skjermen, så på mobil fikk ingen se henne. Nå står hun alltid tydelig mellom granene, også mens hun snakker.
+- Huldra er tegnet på nytt etter folketroa: høy og fager, langt lyst hår, blågrå kjole med grønt sjal og en kuhale med dusk som så vidt titter fram under kjolen. Hun snur aldri ryggen til, for der er hun hul som et gammelt tre. Lav tåke driver langs bakken ved føttene hennes.
+- Når du går til henne, stopper professoren slik at hun er godt synlig på skjermen.
+
 ## 0.18.33 beta · 9. des 2026
 - Alle som snakker i Sahara, Skottland, Japan, Kina og Karibia har fått sin egen stemme etter kjønn og alder: barn, unge og eldre damer og menn. Alle snakker samme norsk uten påtatt aksent.
 - Sagnvesener har egne stemmer: troll og mørke vesener dype, små vesener lyse, kvinnelige ånder og vise vesener med svak klang.
