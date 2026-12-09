@@ -12218,6 +12218,9 @@ const NA_BRUX=4120;function naBruSperr(a,b){return S.room=='norge'&&naOn()&&naAi
 {const _dv=drive;drive=function(v,to){if(!naBruSperr(P.x,to))return _dv(v,to);const st=4040,d=Math.abs(st-P.x);BT.show=Math.max(BT.show,4);
  const tur=d>200?new Promise(res=>{DRV={v,x0:P.x,x1:st,t:0,dur:Math.min(8,Math.max(3,d/300)),res,dir:st>P.x?1:-1};sfx(v=='car'?'door':'blip')}):Promise.resolve();
  return tur.then(async()=>{await new Promise(r=>walkTo(4100,482,r));if(naF('elgf'))return false;BT.show=12;shake=.5;await say('brutroll','KEN E DET SOM TRIPPE PÅ MI BRU? Ingen kjem over her!');const h=naHint1();if(h)await say('P',h);return false})}}
+// Kamera ved brua (v0.18.34, Jørund 2026-12-09): står professoren ved brua før trollet er borte, flyttes bildet så både han og hele trollet synes.
+let NA_CAMB=0;{const _fc=R.norge.front;R.norge.front=function(){_fc.call(this);const vil=S.room=='norge'&&naOn()&&naAi(S.ch)==0&&!naF('bru')&&!BF.on&&!DRV&&P.x>3880&&P.x<=4130;
+ if(vil){CAMF=4196;NA_CAMB=1}else if(NA_CAMB){NA_CAMB=0;if(!BF.on)CAMF=0}}}
 // over elva går veien bare over brua: på brua holdes professoren på brudekket
 {const _f3=R.norge.front;R.norge.front=function(){_f3.call(this);if(S.room=='norge'&&P.x/2>KYST0-30&&!DRV){P.y=Math.max(466,P.y);if(P.path.length)P.path[P.path.length-1][1]=Math.max(466,P.path[P.path.length-1][1])}if(S.room=='norge'&&Math.abs(P.x/2-2150)<72&&!DRV){P.y=Math.max(466,Math.min(494,P.y));if(P.path.length)P.path[P.path.length-1][1]=Math.max(466,Math.min(494,P.path[P.path.length-1][1]))}}}
 
