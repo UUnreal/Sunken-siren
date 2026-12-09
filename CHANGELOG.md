@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.36 beta · 9. des 2026
+- Målteksten øverst på skjermen («🎯 Snakk med …») står ikke lenger der hele tiden. Den er av som standard, og du slår den av og på med den nye bryteren «🎯 Hint: AV / PÅ» oppe til venstre.
+- Valget huskes på enheten, også når spillet oppdateres. Lagringer fra alle tidligere versjoner virker som før.
+- Den gule 💡 Hint-knappen er der fortsatt: trykk på den når du står fast, så får du et tips akkurat da.
+
 ## 0.18.35 beta · 9. des 2026
 - Kvinnen i skogen (huldra) er ikke lenger usynlig. Før bleknet hun bort hver gang professoren kom nær, og det var nettopp da hun var på skjermen, så på mobil fikk ingen se henne. Nå står hun alltid tydelig mellom granene, også mens hun snakker.
 - Huldra er tegnet på nytt etter folketroa: høy og fager, langt lyst hår, blågrå kjole med grønt sjal og en kuhale med dusk som så vidt titter fram under kjolen. Hun snur aldri ryggen til, for der er hun hul som et gammelt tre. Lav tåke driver langs bakken ved føttene hennes.
