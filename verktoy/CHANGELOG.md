@@ -7,6 +7,11 @@ Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon>
 - Sagnvesener har egne stemmer: troll og mørke vesener dype, små vesener lyse, kvinnelige ånder og vise vesener med svak klang.
 - 98 professor-replikker som manglet lyd har nå stemme.
 
+## 0.18.30 beta · 8. des 2026
+- Stormbølgene i Norge farer ikke lenger fram og tilbake. Feilen var at bølgenes fart fulgte hvert vindkast, og jo lenger du hadde spilt, jo verre ble det. Nå ruller stormdønningene tungt og jevnt inn med en periode på rundt 11 sekunder, slik ekte stormbølger gjør langs norskekysten.
+- Havet følger ikke lenger vindkastene fra sekund til sekund, men bygger seg gradvis opp når stormen kommer og legger seg igjen etterpå.
+- Havørna over fjellet er tegnet på nytt: brede vinger med fingre ytterst, lyst hode, gult nebb og hvit kileformet hale. Den kretser rolig i oppvinden og vises bare om dagen og ikke i storm, slik ekte havørn oppfører seg.
+
 ## 0.18.29 beta · 8. des 2026
 - Fjellene i Norge er ikke lenger grå trekanter. Nå er de tegnet som ekte vinterfjell: bratte vegger og egger av grått, brunt, rustent og mørkt berg, snø i rennene og på hyllene, steinur under stupene og naken bjørkeskog i lillabrunt nederst i liene.
 - Sola står lavt i mørketida, så toppene får rosa og oransje alpeglød, mens skyggene blir blå. Fjell langt borte er blåere og lysere enn de nære, slik lufta gjør det i virkeligheten. Om natta lyser snøen svakt i måneskinnet under nordlyset.
