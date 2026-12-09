@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.18.33 beta · 9. des 2026
+- Alle som snakker i Sahara, Skottland, Japan, Kina og Karibia har fått sin egen stemme etter kjønn og alder: barn, unge og eldre damer og menn. Alle snakker samme norsk uten påtatt aksent.
+- Sagnvesener har egne stemmer: troll og mørke vesener dype, små vesener lyse, kvinnelige ånder og vise vesener med svak klang.
+- 98 professor-replikker som manglet lyd har nå stemme.
+- Engelsk versjon får nå også bilfiksen fra 0.18.32.
+
 ## 0.18.32 beta · 9. des 2026
 - Bilen i Norge kjører ikke lenger superfort tvers gjennom hele bygda. Før kunne første trykk på bilen sende deg 114 meter bort til fyret, i opptil 106 km/t, i stedet for 10 meter bort til Gunda. Nå kjører bilen dit du ber om.
 - Bilen holder ekte fart for 1934. Fartsgrensa i Norge var 25 km/t i tettbygd strøk og 35 km/t ellers, så Forden kjører maks 30 km/t på vinterføret, får rolig opp farten og bremser mykt. Farten er målt mot professoren, som er 1,75 m høy. Rickshawen i Japan og muldyrvogna i Kina går i sin egen, langsommere fart.
