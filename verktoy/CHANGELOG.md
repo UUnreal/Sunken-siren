@@ -2,6 +2,19 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.19.0 beta · 23. des 2026
+- Hele spillverdenen er tegnet på nytt i 3D: introen, Norge, Karibia, Sahara, Skottland, Japan og Kina. Lys og skygge følger sola, månen og været.
+- Havet har ekte 3D-bølger, rolige i stille vær og store med skum i storm. Trær, gress og flagg svaier i vinden.
+- Trollene, nøkken og draugen er bygd på nytt etter Theodor Kittelsens bilder.
+- Dyrene har fått pels, riktige mål og naturlig gange: elg, rein, hjort, kameler, høylandsfe, sikahjort, makaker og flere.
+- Hvert land har fått natur, bygninger og sagnvesener som passer til stedet og årstiden, blant annet Urquhart-borgen, Fuji, Himmelens tempel og Den kinesiske mur.
+- Kamrene i Karibia er tjue ulike rom i stedet for samme rom om og om igjen.
+- Reisene med fly, båt og bil har samme stil som resten av spillet.
+- Ny meny, nye knapper og snakkebobler som er lettere å lese på mobil. Bedre værmaskin med egne værtyper for hvert land.
+- Spillet måler farten selv og tegner litt grovere på svake telefoner. Telefoner uten WebGL2 får de gamle tegningene. Gamle lagringer virker som før.
+- Er telefonen for treg for 3D, bytter spillet selv til lett grafikk. Du kan også velge selv i menyen: «Detaljert 3D-grafikk».
+- Rettet: startet du Norge med lagringskode til kapittel 27–30, manglet lommeuret, og da kom du aldri over Saltstraumen.
+
 ## 0.18.36 beta · 9. des 2026
 - Målteksten øverst på skjermen («🎯 Snakk med …») står ikke lenger der hele tiden. Den er av som standard, og du slår den av og på med den nye bryteren «🎯 Hint: AV / PÅ» oppe til venstre.
 - Valget huskes på enheten, også når spillet oppdateres. Lagringer fra alle tidligere versjoner virker som før.
