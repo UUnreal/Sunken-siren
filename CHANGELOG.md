@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.19.1 beta · 23. des 2026
+- Spillet starter mye raskere. I 0.19.0 ble alt i 3D bygget i ett eneste bilde, og skjermen sto stille imens. Nå bygges verden litt om gangen.
+- Fjell, bakke og klipper vises med en gang og blir skarpe i løpet av noen sekunder. Det fjerner også hakk når lyset skifter utover dagen.
+- Spillsiden er halvert i størrelse. Den engelske teksten lastes bare når du velger engelsk.
+
 ## 0.19.0 beta · 23. des 2026
 - Hele spillverdenen er tegnet på nytt i 3D: introen, Norge, Karibia, Sahara, Skottland, Japan og Kina. Lys og skygge følger sola, månen og været.
 - Havet har ekte 3D-bølger, rolige i stille vær og store med skum i storm. Trær, gress og flagg svaier i vinden.
