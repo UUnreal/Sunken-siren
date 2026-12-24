@@ -91,6 +91,16 @@ def bygg_spill(fil, lang):
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + head, 1)
     if 'sw.js' not in s:
         s = s.replace('</body>', SW_REG + '</body>', 1) if '</body>' in s else s + SW_REG
+    # 3) De andre språkene ligger som tekst-blokker i den norske fila (js-en, ca. halve fila). På nettstedet hentes de fra egen fil bare når språket
+    # er valgt, så siden åpner raskere. Den tomme blokka blir stående: spillet bruker den til å se at språket finnes. Den nedlastbare fila er uendret.
+    def ut(m):
+        open(os.path.join(g, 'js-%s.js' % m.group(1)), 'w', encoding='utf-8').write(m.group(2).replace('<\\/script', '</script'))
+        return '<script type="text/plain" id="js-%s"></script>' % m.group(1)
+    s = re.sub(r'<script type="text/plain" id="js-(\w+)">(.*?)</script>', ut, s, flags=re.S)
+    gml = "var s=document.createElement('script');s.textContent=t.textContent;document.body.appendChild(s)"
+    if 'id="js-' in s:
+        if gml not in s: sys.exit('FEIL: fant ikke språklasteren')
+        s = s.replace(gml, "document.write('<script src=\"js-'+l+'.js\"><\\/script>')", 1)
     s = s.replace("window.open(u+qq,'_blank')", "window.open(u+qq,'_blank','noopener,noreferrer')")
     open(os.path.join(g, 'index%s.html' % suf), 'w', encoding='utf-8').write(s)
     return s
