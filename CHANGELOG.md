@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.19.2 beta · 24. des 2026
+- Jevnere flyt i introen og i alle land. Bildene kommer i fast takt, og langt mindre regnes ut på nytt i hvert bilde.
+- Telefoner starter ett hakk grovere og blir skarpere når farten holder. Er telefonen for treg, bytter spillet til lett grafikk av seg selv etter noen sekunder, også i introen.
+- Flyturer og reiser teller ikke lenger som «treg telefon».
+
 ## 0.19.1 beta · 23. des 2026
 - Spillet starter mye raskere. I 0.19.0 ble alt i 3D bygget i ett eneste bilde, og skjermen sto stille imens. Nå bygges verden litt om gangen.
 - Fjell, bakke og klipper vises med en gang og blir skarpe i løpet av noen sekunder. Det fjerner også hakk når lyset skifter utover dagen.
