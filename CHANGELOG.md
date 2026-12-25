@@ -2,6 +2,12 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.19.3 beta · 25. des 2026
+- Spillet starter med en gang du trykker Norsk. Det venter ikke lenger på 3D-grafikken.
+- Introen varer aldri lenger enn 66 sekunder, også på trege telefoner. Før gikk den i sakte film. Knappen «Hopp over» er større.
+- 3D-grafikken gjøres klar i bakgrunnen og slås på når telefonen har vist at den klarer det. Ellers brukes den lette grafikken.
+- Stemmene til de andre landene lastes etter introen, ikke midt i den.
+
 ## 0.19.2 beta · 24. des 2026
 - Jevnere flyt i introen og i alle land. Bildene kommer i fast takt, og langt mindre regnes ut på nytt i hvert bilde.
 - Telefoner starter ett hakk grovere og blir skarpere når farten holder. Er telefonen for treg, bytter spillet til lett grafikk av seg selv etter noen sekunder, også i introen.
