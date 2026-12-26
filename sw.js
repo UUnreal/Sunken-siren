@@ -9,10 +9,10 @@
 // - Installeringen henter bare kjernen (sidene, introen, ikoner, ca. 5 MB). Stemmer og musikk hentes i bakgrunnen etterpå.
 // - Sidene (HTML) hentes fra nettet først når det er nett, så spilleren alltid får nyeste kode. Uten nett brukes kopien.
 'use strict';
-const VERSION = '479739ccc030';
+const VERSION = '85de53e6b36a';
 const STORE = 'siren-filer';
 // sti -> hash av innholdet
-const FILES = {"./": "b7723fe6717a", "CHANGELOG.md": "7b33b9d7929e", "bilder/bibliotek.jpg": "a37cf57a32d8", "bilder/port.jpg": "57be23a74bf7", "bilder/speilsal.jpg": "f97888ca69cd", "bilder/taverna.jpg": "c69f92c8e381", "bilder/tempel.jpg": "d5e2e4acee9d", "bilder/yacht.jpg": "f8ea9cdc233a", "ikoner/apple-touch-icon.png": "627b82b5f782", "ikoner/ikon-192.png": "a7582ab3a4e6", "ikoner/ikon-512.png": "4c31f09d3bf3", "ikoner/ikon-maskable-512.png": "d0053e8505b6", "index.html": "b7723fe6717a", "manifest.webmanifest": "b5fc0ff93acb", "spill/": "ba29c8e30fd1", "spill/index.en.html": "44700b24483c", "spill/index.html": "ba29c8e30fd1", "spill/js-en.js": "7cae5ae6b74c", "spill/lyd/intro.js": "f03b9ae727d7", "spill/lyd/musikk.js": "ac36dd04c3be", "spill/lyd/stemmer-japan.js": "ae8e5f4a0bc3", "spill/lyd/stemmer-karibia.js": "4022a8ef8886", "spill/lyd/stemmer-kina.js": "ec7c306cd0b7", "spill/lyd/stemmer-norge.js": "d4e3cf34f79c", "spill/lyd/stemmer-norge2.js": "ce5b0ce95abc", "spill/lyd/stemmer-resten.js": "241b169b5f43", "spill/lyd/stemmer-sahara.js": "bdb7d8e406bd", "spill/lyd/stemmer-skott.js": "c32f0200e21c", "spill/lyd/stemmer.en.js": "5101bb96390a"};
+const FILES = {"./": "0fdbf30c1ed7", "CHANGELOG.md": "9a0cab2b0e43", "bilder/bibliotek.jpg": "a37cf57a32d8", "bilder/port.jpg": "57be23a74bf7", "bilder/speilsal.jpg": "f97888ca69cd", "bilder/taverna.jpg": "c69f92c8e381", "bilder/tempel.jpg": "d5e2e4acee9d", "bilder/yacht.jpg": "f8ea9cdc233a", "ikoner/apple-touch-icon.png": "627b82b5f782", "ikoner/ikon-192.png": "a7582ab3a4e6", "ikoner/ikon-512.png": "4c31f09d3bf3", "ikoner/ikon-maskable-512.png": "d0053e8505b6", "index.html": "0fdbf30c1ed7", "manifest.webmanifest": "b5fc0ff93acb", "spill/": "ea5dc02dc791", "spill/film/forside-bred.mp4": "5828038a06cd", "spill/film/forside-smal.mp4": "9101f1c275fc", "spill/film/intro-bred.mp4": "411172d939e8", "spill/film/intro-smal.mp4": "b17e0f5b0b41", "spill/index.en.html": "3e0226329bcd", "spill/index.html": "ea5dc02dc791", "spill/js-en.js": "125e6eb5d1c0", "spill/lyd/intro.js": "f03b9ae727d7", "spill/lyd/musikk.js": "ac36dd04c3be", "spill/lyd/stemmer-japan.js": "ae8e5f4a0bc3", "spill/lyd/stemmer-karibia.js": "4022a8ef8886", "spill/lyd/stemmer-kina.js": "ec7c306cd0b7", "spill/lyd/stemmer-norge.js": "d4e3cf34f79c", "spill/lyd/stemmer-norge2.js": "ce5b0ce95abc", "spill/lyd/stemmer-resten.js": "241b169b5f43", "spill/lyd/stemmer-sahara.js": "bdb7d8e406bd", "spill/lyd/stemmer-skott.js": "c32f0200e21c", "spill/lyd/stemmer.en.js": "5101bb96390a"};
 // Hentes under installering (lite). Resten av FILES hentes i bakgrunnen etter at den nye versjonen er i bruk.
 const CORE = ["./", "CHANGELOG.md", "bilder/bibliotek.jpg", "bilder/port.jpg", "bilder/speilsal.jpg", "bilder/taverna.jpg", "bilder/tempel.jpg", "bilder/yacht.jpg", "ikoner/apple-touch-icon.png", "ikoner/ikon-192.png", "ikoner/ikon-512.png", "ikoner/ikon-maskable-512.png", "index.html", "manifest.webmanifest", "spill/index.en.html", "spill/index.html", "spill/js-en.js", "spill/lyd/intro.js", "spill/"];
 
@@ -69,6 +69,14 @@ self.addEventListener('activate', e => {
   topUp();
 });
 
+// Film spørres etter i biter (Range). Uten nett skjæres biten ut av den lagrede kopien; Safari krever svar 206.
+async function utdrag(res, range) {
+  const b = await res.blob(), m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  const a = m[1] ? +m[1] : m[2] ? Math.max(0, b.size - m[2]) : 0, z = m[1] && m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
+  if (a >= b.size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + b.size } });
+  return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': res.headers.get('Content-Type') || 'video/mp4', 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': String(z - a + 1) } });
+}
+
 const isPage = (req, p) => req.mode === 'navigate' || (p !== null && /(\.html|\/)$/.test(p));
 
 self.addEventListener('fetch', e => {
@@ -90,10 +98,10 @@ self.addEventListener('fetch', e => {
       } catch (err) { /* uten nett eller for tregt */ }
       return saved || (await c.match(key('index.html'))) || Response.error();
     }
-    if (saved) return saved;
+    if (saved) return req.headers.has('range') ? utdrag(saved, req.headers.get('range')) : saved;
     try {
       const res = await fetch(req);
-      if (p && res.ok && res.type === 'basic') c.put(key(p), res.clone());
+      if (p && res.status === 200 && res.type === 'basic') c.put(key(p), res.clone());
       return res;
     } catch (err) { return Response.error(); }
   })());

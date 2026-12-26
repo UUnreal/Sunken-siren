@@ -69,6 +69,14 @@ self.addEventListener('activate', e => {
   topUp();
 });
 
+// Film spørres etter i biter (Range). Uten nett skjæres biten ut av den lagrede kopien; Safari krever svar 206.
+async function utdrag(res, range) {
+  const b = await res.blob(), m = /bytes=(\d*)-(\d*)/.exec(range) || [];
+  const a = m[1] ? +m[1] : m[2] ? Math.max(0, b.size - m[2]) : 0, z = m[1] && m[2] ? Math.min(+m[2], b.size - 1) : b.size - 1;
+  if (a >= b.size) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + b.size } });
+  return new Response(b.slice(a, z + 1), { status: 206, headers: { 'Content-Type': res.headers.get('Content-Type') || 'video/mp4', 'Content-Range': `bytes ${a}-${z}/${b.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': String(z - a + 1) } });
+}
+
 const isPage = (req, p) => req.mode === 'navigate' || (p !== null && /(\.html|\/)$/.test(p));
 
 self.addEventListener('fetch', e => {
@@ -90,10 +98,10 @@ self.addEventListener('fetch', e => {
       } catch (err) { /* uten nett eller for tregt */ }
       return saved || (await c.match(key('index.html'))) || Response.error();
     }
-    if (saved) return saved;
+    if (saved) return req.headers.has('range') ? utdrag(saved, req.headers.get('range')) : saved;
     try {
       const res = await fetch(req);
-      if (p && res.ok && res.type === 'basic') c.put(key(p), res.clone());
+      if (p && res.status === 200 && res.type === 'basic') c.put(key(p), res.clone());
       return res;
     } catch (err) { return Response.error(); }
   })());

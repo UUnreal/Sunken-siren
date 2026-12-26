@@ -72,6 +72,11 @@ def bygg_spill(fil, lang):
     s = open(fil, encoding='utf-8').read()
     # 1) Flytt innebygd lyd ut i egne filer som lastes async (spillet tåler at de kommer sent).
     # Intromusikken (imu) lastes med en gang i egen fil, lyd/intro.js, så den er klar når spilleren trykker start.
+    # De ferdige filmene av introen og forsiden (tegnet av 3D-motoren, se verktoy/g3/bakfilm.sh) ligger i egne filer, film/*.mp4.
+    # Den nedlastbare fila har små utgaver inni seg (<script id="film">). Dem trenger ikke nettstedet.
+    if '<script id="film">' in s:
+        s = re.sub(r'<script id="film">.*?</script>', '<script>window.FILMF=1</script>', s, count=1, flags=re.S)
+        shutil.copytree(os.path.join(here, 'film'), os.path.join(g, 'film'), dirs_exist_ok=True)
     for sid, name in (('imu', 'intro.js'), ('mu', 'musikk.js'), ('vo', 'stemmer%s.js' % suf)):
         m = re.search(r'<script id="%s">(.*?)</script>' % sid, s, re.S)
         if not m and sid == 'imu': continue
@@ -164,7 +169,7 @@ for rel in sorted(alle):
 # Kjernen (sider, intro, ikoner) hentes ved installering; stemmer og musikk (store) hentes i bakgrunnen etterpå.
 fh = {r: hashlib.sha256(open(os.path.join(out, r), 'rb').read()).hexdigest()[:12] for r in alle}
 fh['./'] = fh['index.html']; fh['spill/'] = fh['spill/index.html']
-stor = lambda r: re.match(r'spill/lyd/(stemmer[-.][\w-]+|musikk)\.js$', r)
+stor = lambda r: re.match(r'spill/(lyd/(stemmer[-.][\w-]+|musikk)\.js|film/.*)$', r)
 core = ['./'] + sorted(r for r in alle if not stor(r)) + ['spill/']
 sw = open(os.path.join(here, 'sw.js'), encoding='utf-8').read()
 sw = sw.replace('__VERSION__', h.hexdigest()[:12]).replace('__FILES__', json.dumps(dict(sorted(fh.items())))).replace('__CORE__', json.dumps(core))
@@ -176,6 +181,6 @@ open(os.path.join(out, '.nojekyll'), 'w').close()
 for root, _, files in os.walk(out):
     for n in sorted(files):
         p = os.path.join(root, n)
-        if n.endswith(('.html', '.js')): print(os.path.relpath(p, out), round(os.path.getsize(p) / 1e6, 2), 'MB')
+        if n.endswith(('.html', '.js', '.mp4')): print(os.path.relpath(p, out), round(os.path.getsize(p) / 1e6, 2), 'MB')
 print('språk:', ', '.join(sprak))
 print('ting i sekken-tabellen:', len(items))

@@ -2,6 +2,11 @@
 
 Nyeste versjon øverst. Formatet er fast fordi forsiden leser det: `## <versjon> · <dato>` og så punkter som begynner med `- `.
 
+## 0.19.4 beta · 25. des 2026
+- Den nye introen er tilbake på alle telefoner, fra første bilde. Den spilles nå av som ferdig film, så den går jevnt også på enkle telefoner
+- Forsiden viser den nye solnedgangen med skonnerten med en gang
+- Tekst, logo og hemmeligheten i introen virker som før
+
 ## 0.19.3 beta · 25. des 2026
 - Spillet starter med en gang du trykker Norsk. Det venter ikke lenger på 3D-grafikken.
 - Introen varer aldri lenger enn 66 sekunder, også på trege telefoner. Før gikk den i sakte film. Knappen «Hopp over» er større.
